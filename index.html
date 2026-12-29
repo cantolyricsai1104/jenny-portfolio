@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
     :root {
       --paper: #EFEAE0;
@@ -53,6 +54,17 @@
       z-index: 999;
       opacity: 0.04;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Interactive Three.js WebGL 3D Soundwave Canvas */
+    #threeBg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.85;
     }
 
     /* ============================================================
@@ -628,6 +640,7 @@
   </style>
 </head>
 <body>
+  <canvas id="threeBg" aria-hidden="true"></canvas>
   <div class="paper-grain" aria-hidden="true"></div>
 
   <!-- CENTERED MINIMAL NAV -->
@@ -1116,6 +1129,125 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     document.body.classList.add('lock-scroll');
+
+    /* ============================================================
+       THREE.JS WEBGL 3D SOUNDWAVE RIBBON & FLOATING PARTICLES
+       Reacts live to Music scroll velocity & cursor movement!
+    ============================================================ */
+    (function initThree() {
+      if (typeof THREE === 'undefined') return;
+      const canvas = document.getElementById('threeBg');
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      } catch (e) { return; }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 1.4, 9.5);
+
+      /* 3D Sculptural Soundwave Ribbon (Multiple Flowing Silk Lines) */
+      const waveGroup = new THREE.Group();
+      scene.add(waveGroup);
+
+      const LINE_COUNT = 14;
+      const SEGMENTS = 72;
+      const lines = [];
+
+      for (let l = 0; l < LINE_COUNT; l++) {
+        const geo = new THREE.BufferGeometry();
+        const positions = new Float32Array(SEGMENTS * 3);
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const t = l / (LINE_COUNT - 1);
+        const mat = new THREE.LineBasicMaterial({
+          color: l % 3 === 0 ? 0x3A3028 : 0x9C8C7B,
+          transparent: true,
+          opacity: 0.12 + (1 - Math.abs(t - 0.5) * 2) * 0.2
+        });
+        const line = new THREE.Line(geo, mat);
+        waveGroup.add(line);
+        lines.push({ geo, offset: l, zBase: (t - 0.5) * 4.2 });
+      }
+
+      /* 3D Floating Warm Dust / Acoustic Particles */
+      const pCount = 110;
+      const pGeo = new THREE.BufferGeometry();
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPos[i * 3]     = (Math.random() - 0.5) * 20;
+        pPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 8 - 1;
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pMat = new THREE.PointsMaterial({
+        color: 0x5C4D40,
+        size: 0.055,
+        transparent: true,
+        opacity: 0.35
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      /* Subtle 3D Rotating Vinyl/Acoustic Wireframe Ring */
+      const ringGeo = new THREE.TorusGeometry(3.2, 0.008, 12, 96);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x7A6A5B, transparent: true, opacity: 0.18 });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.position.set(0, 0.1, -2.2);
+      scene.add(ring);
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      let prevScroll = 0;
+      let scrollEnergy = 0;
+
+      function renderThree(now) {
+        const time = now * 0.0009;
+        const velocity = Math.abs(scrollCurrent - prevScroll);
+        prevScroll = scrollCurrent;
+        scrollEnergy += (Math.min(velocity * 16, 2.2) - scrollEnergy) * 0.08;
+
+        const amp = 0.55 + scrollEnergy * 0.75;
+
+        for (let l = 0; l < lines.length; l++) {
+          const item = lines[l];
+          const pos = item.geo.attributes.position.array;
+          for (let s = 0; s < SEGMENTS; s++) {
+            const u = s / (SEGMENTS - 1);
+            const x = (u - 0.5) * 20;
+            const wave1 = Math.sin(x * 0.55 + time * 1.4 + item.offset * 0.35 + scrollCurrent * 1.6) * amp;
+            const wave2 = Math.cos(x * 0.32 - time * 0.9 + item.offset * 0.25) * (amp * 0.45);
+            const y = wave1 + wave2 - 0.35;
+            const z = item.zBase + Math.sin(u * Math.PI + time + item.offset * 0.2) * 0.6;
+            pos[s * 3] = x;
+            pos[s * 3 + 1] = y;
+            pos[s * 3 + 2] = z;
+          }
+          item.geo.attributes.position.needsUpdate = true;
+        }
+
+        /* Smooth camera & ring reaction to cursor + scroll */
+        camera.position.x += (mouseNX * 0.9 - camera.position.x) * 0.04;
+        camera.position.y += (1.35 - mouseNY * 0.55 - camera.position.y) * 0.04;
+        camera.lookAt(0, 0, 0);
+
+        waveGroup.rotation.z = Math.sin(time * 0.4) * 0.06 - mouseNX * 0.04;
+        particles.rotation.y = time * 0.06 + scrollCurrent * 0.12;
+        ring.rotation.x = Math.PI * 0.38 + mouseNY * 0.18;
+        ring.rotation.y = time * 0.18 + scrollCurrent * 0.35;
+        ring.scale.setScalar(1 + scrollEnergy * 0.08);
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(renderThree);
+      }
+      requestAnimationFrame(renderThree);
+    })();
   </script>
 </body>
 </html>
