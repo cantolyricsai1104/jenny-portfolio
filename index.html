@@ -551,36 +551,31 @@
     }
     .tilt-3d {
       width: 100%;
-      transform-style: preserve-3d;
       transition: transform 0.28s var(--ease);
-      will-change: transform;
-      transform: rotateX(8deg) rotateY(-12deg);
+    }
+    .tilt-3d:hover {
+      transform: translateY(-5px);
     }
 
     .laptop-bezel {
       width: 100%;
       max-width: 520px;
       margin: 0 auto;
-      background: linear-gradient(145deg, #332C26 0%, #231E1A 100%);
+      background: #2C2621;
       border-radius: 16px 16px 4px 4px;
       padding: 13px 13px 15px;
-      box-shadow:
-        0 5px 0 #181411,
-        0 28px 54px rgba(42, 36, 31, 0.24),
-        inset 0 1px 0 rgba(255,255,255,0.18);
-      transform-style: preserve-3d;
+      box-shadow: 0 24px 48px rgba(42, 36, 31, 0.18), inset 0 1px 0 rgba(255,255,255,0.14);
     }
-    .laptop-screen { background: var(--paper-card); border-radius: 7px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); transform: translateZ(14px); }
+    .laptop-screen { background: var(--paper-card); border-radius: 7px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); }
     .laptop-base {
       width: 108%;
       max-width: 562px;
-      height: 14px;
+      height: 12px;
       margin: 0 auto;
-      background: linear-gradient(180deg, #DDD6CA 0%, #B4AAA0 100%);
+      background: linear-gradient(180deg, #D5CEC2 0%, #B7AEA1 100%);
       border-radius: 0 0 12px 12px;
-      box-shadow: 0 4px 0 #8F8579, 0 16px 28px rgba(42, 36, 31, 0.22);
+      box-shadow: 0 12px 24px rgba(42, 36, 31, 0.16);
       position: relative;
-      transform: translateZ(8px);
     }
     .laptop-base::before {
       content: "";
@@ -597,23 +592,19 @@
     .iphone-frame {
       width: 215px;
       margin: 0 auto;
-      background: linear-gradient(145deg, #342D27 0%, #211C18 100%);
+      background: #2C2621;
       border-radius: 34px;
       padding: 9px;
-      box-shadow:
-        -6px 6px 0 #171310,
-        -12px 30px 52px rgba(42, 36, 31, 0.28),
-        inset 0 0 0 1.5px rgba(255,255,255,0.2);
+      box-shadow: 0 22px 44px rgba(42, 36, 31, 0.18), inset 0 0 0 1.5px rgba(255,255,255,0.16);
       position: relative;
-      transform-style: preserve-3d;
     }
     .iphone-notch {
       position: absolute;
-      top: 15px;
+      top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateZ(18px);
-      width: 62px;
-      height: 16px;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 15px;
       background: #1C1815;
       border-radius: 999px;
       z-index: 5;
@@ -623,8 +614,8 @@
       height: 365px;
       border-radius: 26px;
       overflow: hidden;
-      background: #F5F0E6;
-      transform: translateZ(12px);
+      background: #FFFFFF;
+      padding-top: 22px;
     }
     .iphone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 
@@ -632,14 +623,10 @@
       width: 100%;
       background: var(--paper-card);
       border-radius: 12px;
-      border: 1px solid rgba(54, 47, 41, 0.16);
-      box-shadow:
-        0 24px 48px rgba(42, 36, 31, 0.18),
-        0 2px 6px rgba(42, 36, 31, 0.08);
-      position: relative;
-      transform-style: preserve-3d;
+      border: 1px solid rgba(54, 47, 41, 0.14);
+      box-shadow: 0 18px 38px rgba(42, 36, 31, 0.11), 0 2px 6px rgba(42, 36, 31, 0.05);
+      overflow: hidden;
     }
-    .browser-win .win-bar { border-radius: 12px 12px 0 0; }
     .win-bar {
       height: 30px;
       background: #EFE9DF;
@@ -692,9 +679,22 @@
     .launch-btn:hover { background: var(--espresso); color: #FAF7F2; border-color: var(--espresso); }
 
     /* ============================================================
-       PAGE 3: ABOUT
+       PAGE 3: ABOUT — Clean Frosted Paper Panel over 3D Scene (Zero Text Overlap!)
     ============================================================ */
-    .about-wrap { max-width: 920px; width: 100%; margin: 0 auto; padding: 52px 28px 48px; position: relative; z-index: 2; }
+    .about-wrap {
+      max-width: 920px;
+      width: calc(100% - 40px);
+      margin: 40px auto 44px;
+      padding: 40px 44px;
+      position: relative;
+      z-index: 4;
+      background: rgba(245, 241, 234, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(54, 47, 41, 0.14);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(42, 36, 31, 0.08);
+    }
     .about-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.4rem, 4.6vw, 3.8rem); font-weight: 400; line-height: 1.05; margin: 0 0 20px; }
     .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--hairline); }
     .credit-item { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 0.85rem; }
@@ -1053,7 +1053,7 @@
       return el;
     });
 
-    /* Extrude REAL physical 3D thickness onto AI App Devices (Laptop, iPhone, Browser Windows) */
+    /* Keep 3D slab extrusion on landscape player only (AI App devices stay crisp & clean) */
     function extrudeDevice(selector, depth, color, rimColor) {
       document.querySelectorAll(selector).forEach(el => {
         for (let z = depth; z >= 2; z -= 2) {
@@ -1065,9 +1065,6 @@
         }
       });
     }
-    extrudeDevice('.iphone-frame', 16, '#1B1714', '#9E856B');
-    extrudeDevice('.laptop-bezel', 12, '#1A1613', '#8C755E');
-    extrudeDevice('.browser-win', 14, '#D6CFC2', '#B5AA9A');
     extrudeDevice('#ytBox', 18, '#1E1916', '#B89B7A');
 
     /* ============================================================
@@ -1228,19 +1225,6 @@
       }, 420);
     }
 
-    /* Enhanced 3D Cursor Tilt on AI Apps Devices */
-    document.querySelectorAll('[data-tilt]').forEach(el => {
-      el.addEventListener('mousemove', (e) => {
-        const r = el.getBoundingClientRect();
-        const rx = (0.5 - (e.clientY - r.top) / r.height) * 18;
-        const ry = ((e.clientX - r.left) / r.width - 0.5) * 20;
-        el.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(22px)`;
-      });
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = 'rotateX(8deg) rotateY(-12deg) translateZ(0px)';
-      });
-    });
-
     /* Page Switching — Three.js 3D background ONLY active on About page */
     function showPage(name) {
       closeModal();
@@ -1294,7 +1278,8 @@
       });
       const waveMesh = new THREE.Mesh(planeGeo, planeMat);
       waveMesh.rotation.x = -Math.PI * 0.38;
-      waveMesh.position.set(0, -2.1, -2.2);
+      waveMesh.position.set(0, -3.1, -2.5);
+      planeMat.opacity = 0.2;
       scene.add(waveMesh);
       const baseZ = new Float32Array(planeGeo.attributes.position.count);
       for (let i = 0; i < baseZ.length; i++) baseZ[i] = planeGeo.attributes.position.getZ(i);
@@ -1325,20 +1310,20 @@
       label.rotation.x = Math.PI / 2;
       vinylGroup.add(label);
 
-      vinylGroup.position.set(-4.9, 1.85, -1.8);
+      vinylGroup.position.set(-6.5, 1.9, -2.2);
       scene.add(vinylGroup);
 
       /* 3. Sculptural 3D Glassy-Bronze Sound Knot (right-side depth accent) */
-      const knotGeo = new THREE.TorusKnotGeometry(1.05, 0.22, 120, 20, 2, 3);
+      const knotGeo = new THREE.TorusKnotGeometry(0.95, 0.2, 120, 20, 2, 3);
       const knotMat = new THREE.MeshStandardMaterial({
         color: 0x8f7760,
         roughness: 0.22,
         metalness: 0.72,
         transparent: true,
-        opacity: 0.88
+        opacity: 0.85
       });
       const knot = new THREE.Mesh(knotGeo, knotMat);
-      knot.position.set(5.1, -0.4, -2.0);
+      knot.position.set(6.5, -0.5, -2.2);
       scene.add(knot);
 
       /* 4. Floating 3D Metallic Beads Orbiting Gently */
