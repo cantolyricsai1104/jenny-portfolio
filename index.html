@@ -695,11 +695,10 @@
     }
     .iphone-screen {
       width: 100%;
-      height: 365px;
+      height: 392px;
       border-radius: 26px;
       overflow: hidden;
-      background: #FFFFFF;
-      padding-top: 22px;
+      background: #F4EFE4;
       position: relative;
       cursor: pointer;
     }
@@ -707,21 +706,25 @@
     .iphone-screen:hover img { transform: scale(1.03); }
     .iphone-screen:hover .preview-badge { opacity: 1; transform: translateY(0); }
 
-    /* SnapFocus Image Preview inside App Modal */
+    /* SnapFocus Multi-Screen iOS Gallery inside App Modal */
     .app-modal-img-wrap {
       flex: 1;
       display: none;
       align-items: center;
       justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
       background: #EFEAE0;
       border-radius: 10px;
       overflow: auto;
-      padding: 16px;
+      padding: 20px;
     }
     .app-modal-img-wrap img {
-      max-height: 100%;
-      max-width: 100%;
-      border-radius: 16px;
+      max-height: 92%;
+      height: min(600px, 72svh);
+      width: auto;
+      border-radius: 24px;
+      border: 6px solid #2C2621;
       box-shadow: 0 18px 40px rgba(42, 36, 31, 0.22);
       display: block;
     }
@@ -907,14 +910,14 @@
           </div>
         </div>
 
-        <!-- 02. SnapFocus iPhone (Click to View Full App Store Screencap) -->
+        <!-- 02. SnapFocus iPhone (Real Timer UI + Click to View 3-Screen iOS Gallery) -->
         <div class="device-unit">
-          <div class="tilt-3d" style="max-width:230px;" onclick="openImagePreview('02 · SnapFocus: Goals & Timer (iOS App Store · 5.0★)', 'assets/snapfocus.jpg')">
+          <div class="tilt-3d" style="max-width:230px;" onclick="openSnapFocusGallery()">
             <div class="iphone-frame">
               <div class="iphone-notch"></div>
               <div class="iphone-screen">
-                <img src="assets/snapfocus.jpg" alt="SnapFocus: Goals & Timer iOS App" />
-                <span class="preview-badge" style="right:10px; bottom:10px; font-size:0.66rem; padding:5px 10px;">View Screencap &nearr;</span>
+                <img src="assets/apps/snapfocus_timer.jpg" alt="SnapFocus: Goals & Timer iOS App" />
+                <span class="preview-badge" style="right:10px; bottom:10px; font-size:0.66rem; padding:5px 10px;">View App UI &nearr;</span>
               </div>
             </div>
           </div>
@@ -972,9 +975,7 @@
           </div>
         </div>
         <iframe id="appModalIframe" class="app-modal-frame" src="" title="Live App Preview"></iframe>
-        <div id="appModalImgWrap" class="app-modal-img-wrap">
-          <img id="appModalImg" src="" alt="App Screencap Preview" />
-        </div>
+        <div id="appModalImgWrap" class="app-modal-img-wrap"></div>
       </div>
     </div>
 
@@ -1272,14 +1273,19 @@
       frame.src = url;
       document.getElementById('appModal').classList.add('open');
     }
-    function openImagePreview(title, imgSrc) {
-      document.getElementById('appModalTitle').textContent = title;
+    function openSnapFocusGallery() {
+      document.getElementById('appModalTitle').textContent = '02 · SnapFocus: Goals & Timer (iOS App Store · 5.0★)';
       document.getElementById('appModalLink').style.display = 'none';
       const frame = document.getElementById('appModalIframe');
       frame.style.display = 'none';
       frame.src = '';
-      document.getElementById('appModalImg').src = imgSrc;
-      document.getElementById('appModalImgWrap').style.display = 'flex';
+      const wrap = document.getElementById('appModalImgWrap');
+      wrap.innerHTML = [
+        { src: 'assets/apps/snapfocus_timer.jpg', alt: 'SnapFocus Timer UI' },
+        { src: 'assets/apps/snapfocus_goals.jpg', alt: 'SnapFocus Pillars & Goals UI' },
+        { src: 'assets/snapfocus.jpg', alt: 'SnapFocus on iOS App Store' }
+      ].map(item => `<img src="${item.src}" alt="${item.alt}" />`).join('');
+      wrap.style.display = 'flex';
       document.getElementById('appModal').classList.add('open');
     }
     function closeAppPreview() {
