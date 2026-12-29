@@ -23,6 +23,9 @@
     }
 
     * { box-sizing: border-box; }
+    html {
+      scrollbar-gutter: stable;
+    }
     html, body {
       margin: 0;
       padding: 0;
@@ -38,7 +41,7 @@
       overflow: hidden;
     }
     #page-music.active {
-      height: calc(100svh - 66px);
+      height: 100svh;
       overflow: hidden;
     }
     a { color: inherit; text-decoration: none; }
@@ -72,14 +75,17 @@
     }
 
     /* ============================================================
-       TOP NAVIGATION (Draft A Centered Minimal Nav)
+       TOP NAVIGATION — Fixed Rock-Solid Header (Zero Jump Across Pages)
     ============================================================ */
     .site-header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 100;
-      background: rgba(239, 234, 224, 0.88);
-      backdrop-filter: blur(12px);
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: rgba(239, 234, 224, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--hairline);
     }
     .nav-inner {
@@ -124,7 +130,8 @@
     /* Views */
     .page-view {
       display: none;
-      min-height: calc(100svh - 66px);
+      min-height: 100svh;
+      padding-top: 66px;
       position: relative;
       animation: fadeUp 0.45s var(--ease);
     }
@@ -679,7 +686,7 @@
     .launch-btn:hover { background: var(--espresso); color: #FAF7F2; border-color: var(--espresso); }
 
     /* ============================================================
-       PAGE 3: ABOUT — Clean Frosted Paper Panel over 3D Scene (Zero Text Overlap!)
+       PAGE 3: ABOUT — True Airy Frosted Glass (半透明) over 3D Scene
     ============================================================ */
     .about-wrap {
       max-width: 920px;
@@ -688,12 +695,14 @@
       padding: 40px 44px;
       position: relative;
       z-index: 4;
-      background: rgba(245, 241, 234, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(54, 47, 41, 0.14);
-      border-radius: 22px;
-      box-shadow: 0 24px 60px rgba(42, 36, 31, 0.08);
+      background: rgba(246, 242, 235, 0.48);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: 24px;
+      box-shadow:
+        0 24px 60px rgba(42, 36, 31, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
     .about-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.4rem, 4.6vw, 3.8rem); font-weight: 400; line-height: 1.05; margin: 0 0 20px; }
     .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--hairline); }
