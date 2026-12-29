@@ -700,8 +700,31 @@
       overflow: hidden;
       background: #FFFFFF;
       padding-top: 22px;
+      position: relative;
+      cursor: pointer;
     }
-    .iphone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .iphone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.45s var(--ease); }
+    .iphone-screen:hover img { transform: scale(1.03); }
+    .iphone-screen:hover .preview-badge { opacity: 1; transform: translateY(0); }
+
+    /* SnapFocus Image Preview inside App Modal */
+    .app-modal-img-wrap {
+      flex: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #EFEAE0;
+      border-radius: 10px;
+      overflow: auto;
+      padding: 16px;
+    }
+    .app-modal-img-wrap img {
+      max-height: 100%;
+      max-width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(42, 36, 31, 0.22);
+      display: block;
+    }
 
     .browser-win {
       width: 100%;
@@ -807,8 +830,6 @@
       <button class="nav-link" data-page="apps" onclick="showPage('apps')">AI Apps</button>
       <span class="nav-sep"></span>
       <button class="nav-link" data-page="about" onclick="showPage('about')">About</button>
-      <span class="nav-sep"></span>
-      <a class="nav-link" href="assets/Jenny_Wong_CV.pdf" target="_blank">Resume</a>
     </nav>
   </header>
 
@@ -886,13 +907,14 @@
           </div>
         </div>
 
-        <!-- 02. SnapFocus iPhone -->
+        <!-- 02. SnapFocus iPhone (Click to View Full App Store Screencap) -->
         <div class="device-unit">
-          <div class="tilt-3d" style="max-width:230px;">
+          <div class="tilt-3d" style="max-width:230px;" onclick="openImagePreview('02 · SnapFocus: Goals & Timer (iOS App Store · 5.0★)', 'assets/snapfocus.jpg')">
             <div class="iphone-frame">
               <div class="iphone-notch"></div>
               <div class="iphone-screen">
                 <img src="assets/snapfocus.jpg" alt="SnapFocus: Goals & Timer iOS App" />
+                <span class="preview-badge" style="right:10px; bottom:10px; font-size:0.66rem; padding:5px 10px;">View Screencap &nearr;</span>
               </div>
             </div>
           </div>
@@ -950,6 +972,9 @@
           </div>
         </div>
         <iframe id="appModalIframe" class="app-modal-frame" src="" title="Live App Preview"></iframe>
+        <div id="appModalImgWrap" class="app-modal-img-wrap">
+          <img id="appModalImg" src="" alt="App Screencap Preview" />
+        </div>
       </div>
     </div>
 
@@ -1235,11 +1260,26 @@
       }, 420);
     }
 
-    /* Live Interactive App Preview Modal */
+    /* Live Interactive App Preview Modal (Web iframe + iOS Screencap) */
     function openAppPreview(title, url) {
       document.getElementById('appModalTitle').textContent = title;
-      document.getElementById('appModalLink').href = url;
-      document.getElementById('appModalIframe').src = url;
+      const link = document.getElementById('appModalLink');
+      link.href = url;
+      link.style.display = 'inline-block';
+      document.getElementById('appModalImgWrap').style.display = 'none';
+      const frame = document.getElementById('appModalIframe');
+      frame.style.display = 'block';
+      frame.src = url;
+      document.getElementById('appModal').classList.add('open');
+    }
+    function openImagePreview(title, imgSrc) {
+      document.getElementById('appModalTitle').textContent = title;
+      document.getElementById('appModalLink').style.display = 'none';
+      const frame = document.getElementById('appModalIframe');
+      frame.style.display = 'none';
+      frame.src = '';
+      document.getElementById('appModalImg').src = imgSrc;
+      document.getElementById('appModalImgWrap').style.display = 'flex';
       document.getElementById('appModal').classList.add('open');
     }
     function closeAppPreview() {
