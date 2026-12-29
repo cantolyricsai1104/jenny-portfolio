@@ -402,51 +402,86 @@
       font-weight: 600;
     }
 
-    /* A24 Cinema YouTube Lightbox */
-    .yt-modal {
+    /* 3D Card-Flip-to-Landscape ("打橫") YouTube Player */
+    .yt-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 480;
+      background: rgba(239, 234, 224, 0.72);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease);
+    }
+    .yt-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .yt-stage {
       position: fixed;
       inset: 0;
       z-index: 500;
-      background: rgba(20, 17, 15, 0.86);
-      backdrop-filter: blur(14px);
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      perspective: 1600px;
+      pointer-events: none;
     }
-    .yt-modal.open { display: flex; animation: fadeUp 0.25s var(--ease); }
     .yt-box {
-      width: min(860px, 100%);
-      background: #241E1A;
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+      width: min(820px, 92vw);
+      background: linear-gradient(160deg, #3C342C 0%, #241E1A 100%);
+      border-radius: 26px;
+      padding: 16px 18px 18px;
+      box-shadow:
+        0 40px 90px rgba(24, 19, 15, 0.44),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
       color: #FAF7F2;
+      position: relative;
+      transform-style: preserve-3d;
+      /* Starts rotated vertical (-90deg) like the upright Music card, then swings horizontal ("打橫")! */
+      opacity: 0;
+      transform: translate3d(0, 12px, -80px) rotateZ(-90deg) rotateY(34deg) scale(0.42);
+      transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
+      pointer-events: none;
+    }
+    .yt-stage.open .yt-box {
+      opacity: 1;
+      transform: translate3d(0, 0, 40px) rotateZ(0deg) rotateY(0deg) scale(1);
+      pointer-events: auto;
+    }
+    .yt-front {
+      position: relative;
+      z-index: 2;
+      transform-style: preserve-3d;
     }
     .yt-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 20px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      gap: 12px;
+      padding: 2px 4px 12px;
       font-size: 0.9rem;
       font-weight: 500;
     }
     .yt-close {
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #D6CBC0;
+      color: #E7DFD6;
       padding: 5px 12px;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.22);
       border-radius: 999px;
+      transition: all 0.16s ease;
     }
     .yt-close:hover { background: #FAF7F2; color: #241E1A; }
     .yt-frame-wrap {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #000;
+      background: #120F0D;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.38);
     }
     .yt-frame-wrap iframe {
       width: 100%;
@@ -719,18 +754,23 @@
     </div>
   </section>
 
-  <!-- A24 CINEMA YOUTUBE PLAYER LIGHTBOX (100% Copyright-Safe Embed) -->
-  <div class="yt-modal" id="ytModal" onclick="closeModal(event)">
-    <div class="yt-box" onclick="event.stopPropagation()">
-      <div class="yt-head">
-        <span id="ytModalTitle">Now Playing</span>
-        <div style="display:flex; gap:10px; align-items:center;">
-          <a id="ytModalLink" href="#" target="_blank" rel="noopener" class="yt-close">YouTube &nearr;</a>
-          <button class="yt-close" onclick="closeModal()">Close &times;</button>
+  <!-- 3D CARD-FLIP-TO-LANDSCAPE ("打橫") YOUTUBE PLAYER -->
+  <div class="yt-backdrop" id="ytBackdrop" onclick="closeModal()"></div>
+  <div class="yt-stage" id="ytModal">
+    <div class="yt-box" id="ytBox" onclick="event.stopPropagation()">
+      <div class="yt-front">
+        <div class="yt-head">
+          <span id="ytModalTitle">Now Playing</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="yt-close" onclick="stepExpanded(-1)" title="Previous song">&larr;</button>
+            <button class="yt-close" onclick="stepExpanded(1)" title="Next song">&rarr;</button>
+            <a id="ytModalLink" href="#" target="_blank" rel="noopener" class="yt-close">YouTube &nearr;</a>
+            <button class="yt-close" onclick="closeModal()">Flip Back &times;</button>
+          </div>
         </div>
-      </div>
-      <div class="yt-frame-wrap">
-        <iframe id="ytIframe" src="" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <div class="yt-frame-wrap">
+          <iframe id="ytIframe" src="" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
   </div>
@@ -1028,6 +1068,7 @@
     extrudeDevice('.iphone-frame', 16, '#1B1714', '#9E856B');
     extrudeDevice('.laptop-bezel', 12, '#1A1613', '#8C755E');
     extrudeDevice('.browser-win', 14, '#D6CFC2', '#B5AA9A');
+    extrudeDevice('#ytBox', 18, '#1E1916', '#B89B7A');
 
     /* ============================================================
        CONTINUOUS 3D PHYSICS ENGINE (Meech213 Float × A24 Diagonal Arc)
@@ -1127,10 +1168,19 @@
         const floatY = Math.sin(now * 0.0017 + i * 1.4) * 6.5;
         const floatRot = Math.cos(now * 0.0013 + i * 1.1) * 0.9;
 
-        /* Curved 3D A24 diagonal orbital path — strong 3D angle so 22px thickness clearly shows! */
-        const x = d * 320;
+        const isExpanded = (expandedIdx !== null);
+        if (isExpanded && i === expandedIdx) {
+          /* Hide the vertical center card seamlessly while its landscape ("打橫") twin plays */
+          el.style.visibility = 'hidden';
+          el.style.pointerEvents = 'none';
+          continue;
+        }
+
+        /* Curved 3D A24 diagonal orbital path — side cards glide outward when a card flips landscape! */
+        const spread = isExpanded ? 1.75 : 1;
+        const x = d * 320 * spread;
         const y = -d * 20 + Math.pow(absD, 1.4) * 10 + floatY;
-        const z = 45 - absD * 165;
+        const z = (isExpanded ? -180 : 45) - absD * 165;
         const rotY = -d * 36 + (isCenter ? mouseNX * 22 + 10 : 0);
         const rotX = (isCenter ? -mouseNY * 14 + 5 : 5);
         const rotZ = -d * 3.8 + floatRot;
@@ -1139,7 +1189,7 @@
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
         el.style.opacity = '1';
         el.style.zIndex = String(Math.round(50 - absD * 10));
-        el.style.pointerEvents = absD < 2.2 ? 'auto' : 'none';
+        el.style.pointerEvents = (!isExpanded && absD < 2.2) ? 'auto' : 'none';
 
         if (isCenter) {
           el.style.setProperty('--mx', `${(mouseNX * 0.5 + 0.5) * 100}%`);
@@ -1151,17 +1201,31 @@
     }
     requestAnimationFrame(animate);
 
-    /* A24 Cinema YouTube Lightbox */
+    /* 3D Card-Flip-to-Landscape ("打橫") YouTube Player */
+    let expandedIdx = null;
     function openVideo(i) {
+      expandedIdx = i;
       const t = TRACKS[i];
-      document.getElementById('ytModalTitle').textContent = `${t.title} — ${t.sub}`;
+      const numStr = String(i + 1).padStart(2, '0');
+      document.getElementById('ytModalTitle').textContent = `#${numStr} · ${t.title} — ${t.sub}`;
       document.getElementById('ytModalLink').href = `https://www.youtube.com/watch?v=${t.id}`;
       document.getElementById('ytIframe').src = `https://www.youtube-nocookie.com/embed/${t.id}?autoplay=1&rel=0`;
+      document.getElementById('ytBackdrop').classList.add('open');
       document.getElementById('ytModal').classList.add('open');
     }
+    function stepExpanded(delta) {
+      if (expandedIdx === null) return;
+      const next = (expandedIdx + delta + N) % N;
+      scrollTarget = Math.round(scrollTarget) + delta;
+      openVideo(next);
+    }
     function closeModal() {
+      expandedIdx = null;
+      document.getElementById('ytBackdrop').classList.remove('open');
       document.getElementById('ytModal').classList.remove('open');
-      document.getElementById('ytIframe').src = '';
+      setTimeout(() => {
+        if (expandedIdx === null) document.getElementById('ytIframe').src = '';
+      }, 420);
     }
 
     /* Enhanced 3D Cursor Tilt on AI Apps Devices */
