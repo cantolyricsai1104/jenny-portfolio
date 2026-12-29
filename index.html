@@ -56,7 +56,7 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Interactive Three.js WebGL 3D Soundwave Canvas */
+    /* Interactive Three.js WebGL 3D Scene Canvas */
     #threeBg {
       position: fixed;
       inset: 0;
@@ -64,7 +64,7 @@
       height: 100vh;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.85;
+      opacity: 1;
     }
 
     /* ============================================================
@@ -1131,8 +1131,8 @@
     document.body.classList.add('lock-scroll');
 
     /* ============================================================
-       THREE.JS WEBGL 3D SOUNDWAVE RIBBON & FLOATING PARTICLES
-       Reacts live to Music scroll velocity & cursor movement!
+       THREE.JS WEBGL 3D SCENE — LIT 3D VINYL, SCULPTED WAVE MESH & ORBS
+       Clearly visible, warm studio-lit 3D geometry reacting to scroll & mouse!
     ============================================================ */
     (function initThree() {
       if (typeof THREE === 'undefined') return;
@@ -1146,57 +1146,94 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 1.4, 9.5);
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 1.2, 10);
 
-      /* 3D Sculptural Soundwave Ribbon (Multiple Flowing Silk Lines) */
-      const waveGroup = new THREE.Group();
-      scene.add(waveGroup);
+      /* Warm Studio 3-Point Lighting so 3D shapes look sculptural & glossy */
+      const amb = new THREE.AmbientLight(0xfff6eb, 0.9);
+      scene.add(amb);
+      const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.9);
+      keyLight.position.set(6, 8, 7);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0xd4a373, 1.2);
+      rimLight.position.set(-7, -3, 4);
+      scene.add(rimLight);
 
-      const LINE_COUNT = 14;
-      const SEGMENTS = 72;
-      const lines = [];
-
-      for (let l = 0; l < LINE_COUNT; l++) {
-        const geo = new THREE.BufferGeometry();
-        const positions = new Float32Array(SEGMENTS * 3);
-        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        const t = l / (LINE_COUNT - 1);
-        const mat = new THREE.LineBasicMaterial({
-          color: l % 3 === 0 ? 0x3A3028 : 0x9C8C7B,
-          transparent: true,
-          opacity: 0.12 + (1 - Math.abs(t - 0.5) * 2) * 0.2
-        });
-        const line = new THREE.Line(geo, mat);
-        waveGroup.add(line);
-        lines.push({ geo, offset: l, zBase: (t - 0.5) * 4.2 });
-      }
-
-      /* 3D Floating Warm Dust / Acoustic Particles */
-      const pCount = 110;
-      const pGeo = new THREE.BufferGeometry();
-      const pPos = new Float32Array(pCount * 3);
-      for (let i = 0; i < pCount; i++) {
-        pPos[i * 3]     = (Math.random() - 0.5) * 20;
-        pPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
-        pPos[i * 3 + 2] = (Math.random() - 0.5) * 8 - 1;
-      }
-      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-      const pMat = new THREE.PointsMaterial({
-        color: 0x5C4D40,
-        size: 0.055,
+      /* 1. Sculpted 3D Undulating Soundwave Terrain Mesh (bottom-to-mid horizon) */
+      const planeGeo = new THREE.PlaneGeometry(24, 10, 48, 22);
+      const planeMat = new THREE.MeshStandardMaterial({
+        color: 0x7a6858,
+        roughness: 0.45,
+        metalness: 0.25,
+        wireframe: true,
         transparent: true,
-        opacity: 0.35
+        opacity: 0.32
       });
-      const particles = new THREE.Points(pGeo, pMat);
-      scene.add(particles);
+      const waveMesh = new THREE.Mesh(planeGeo, planeMat);
+      waveMesh.rotation.x = -Math.PI * 0.38;
+      waveMesh.position.set(0, -2.1, -2.2);
+      scene.add(waveMesh);
+      const baseZ = new Float32Array(planeGeo.attributes.position.count);
+      for (let i = 0; i < baseZ.length; i++) baseZ[i] = planeGeo.attributes.position.getZ(i);
 
-      /* Subtle 3D Rotating Vinyl/Acoustic Wireframe Ring */
-      const ringGeo = new THREE.TorusGeometry(3.2, 0.008, 12, 96);
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0x7A6A5B, transparent: true, opacity: 0.18 });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.position.set(0, 0.1, -2.2);
-      scene.add(ring);
+      /* 2. Real 3D Spinning Metallic-Espresso Vinyl Record (top-left depth accent) */
+      const vinylGroup = new THREE.Group();
+      const discGeo = new THREE.CylinderGeometry(1.75, 1.75, 0.08, 64);
+      const discMat = new THREE.MeshStandardMaterial({
+        color: 0x2c241e,
+        roughness: 0.28,
+        metalness: 0.65
+      });
+      const disc = new THREE.Mesh(discGeo, discMat);
+      disc.rotation.x = Math.PI / 2;
+      vinylGroup.add(disc);
+
+      /* Vinyl Grooves (concentric 3D rings) + Warm Champagne Center Label */
+      [1.45, 1.22, 0.98].forEach(r => {
+        const gGeo = new THREE.TorusGeometry(r, 0.012, 8, 64);
+        const gMat = new THREE.MeshStandardMaterial({ color: 0xb89b7a, roughness: 0.3, metalness: 0.8 });
+        const gMesh = new THREE.Mesh(gGeo, gMat);
+        gMesh.position.z = 0.045;
+        vinylGroup.add(gMesh);
+      });
+      const labelGeo = new THREE.CylinderGeometry(0.56, 0.56, 0.095, 48);
+      const labelMat = new THREE.MeshStandardMaterial({ color: 0xc99c72, roughness: 0.4, metalness: 0.3 });
+      const label = new THREE.Mesh(labelGeo, labelMat);
+      label.rotation.x = Math.PI / 2;
+      vinylGroup.add(label);
+
+      vinylGroup.position.set(-4.9, 1.85, -1.8);
+      scene.add(vinylGroup);
+
+      /* 3. Sculptural 3D Glassy-Bronze Sound Knot (right-side depth accent) */
+      const knotGeo = new THREE.TorusKnotGeometry(1.05, 0.22, 120, 20, 2, 3);
+      const knotMat = new THREE.MeshStandardMaterial({
+        color: 0x8f7760,
+        roughness: 0.22,
+        metalness: 0.72,
+        transparent: true,
+        opacity: 0.88
+      });
+      const knot = new THREE.Mesh(knotGeo, knotMat);
+      knot.position.set(5.1, -0.4, -2.0);
+      scene.add(knot);
+
+      /* 4. Floating 3D Metallic Beads Orbiting Gently */
+      const orbs = [];
+      const orbGeo = new THREE.SphereGeometry(0.16, 24, 24);
+      const orbCoords = [[-3.4, -1.9, -0.6], [3.6, 2.3, -1.2], [-1.8, 2.7, -2.4], [2.4, -2.2, -0.9], [0.2, 2.9, -3.0]];
+      orbCoords.forEach(([ox, oy, oz], idx) => {
+        const oMat = new THREE.MeshStandardMaterial({
+          color: idx % 2 === 0 ? 0x3a2f27 : 0xc49e76,
+          roughness: 0.2,
+          metalness: 0.78
+        });
+        const orb = new THREE.Mesh(orbGeo, oMat);
+        orb.position.set(ox, oy, oz);
+        orb.scale.setScalar(0.65 + (idx % 3) * 0.35);
+        scene.add(orb);
+        orbs.push({ mesh: orb, ox, oy, oz, phase: idx * 1.3 });
+      });
 
       window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -1208,40 +1245,44 @@
       let scrollEnergy = 0;
 
       function renderThree(now) {
-        const time = now * 0.0009;
+        const time = now * 0.001;
         const velocity = Math.abs(scrollCurrent - prevScroll);
         prevScroll = scrollCurrent;
-        scrollEnergy += (Math.min(velocity * 16, 2.2) - scrollEnergy) * 0.08;
+        scrollEnergy += (Math.min(velocity * 18, 2.5) - scrollEnergy) * 0.09;
 
-        const amp = 0.55 + scrollEnergy * 0.75;
-
-        for (let l = 0; l < lines.length; l++) {
-          const item = lines[l];
-          const pos = item.geo.attributes.position.array;
-          for (let s = 0; s < SEGMENTS; s++) {
-            const u = s / (SEGMENTS - 1);
-            const x = (u - 0.5) * 20;
-            const wave1 = Math.sin(x * 0.55 + time * 1.4 + item.offset * 0.35 + scrollCurrent * 1.6) * amp;
-            const wave2 = Math.cos(x * 0.32 - time * 0.9 + item.offset * 0.25) * (amp * 0.45);
-            const y = wave1 + wave2 - 0.35;
-            const z = item.zBase + Math.sin(u * Math.PI + time + item.offset * 0.2) * 0.6;
-            pos[s * 3] = x;
-            pos[s * 3 + 1] = y;
-            pos[s * 3 + 2] = z;
-          }
-          item.geo.attributes.position.needsUpdate = true;
+        /* Animate 3D Wave Terrain Mesh */
+        const pos = planeGeo.attributes.position;
+        const amp = 0.55 + scrollEnergy * 0.85;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const y = pos.getY(i);
+          const z = Math.sin(x * 0.55 + time * 1.5 + scrollCurrent * 1.8) * amp
+                  + Math.cos(y * 0.7 - time * 1.1) * (amp * 0.55);
+          pos.setZ(i, z);
         }
+        pos.needsUpdate = true;
+        planeGeo.computeVertexNormals();
 
-        /* Smooth camera & ring reaction to cursor + scroll */
-        camera.position.x += (mouseNX * 0.9 - camera.position.x) * 0.04;
-        camera.position.y += (1.35 - mouseNY * 0.55 - camera.position.y) * 0.04;
+        /* Spin 3D Vinyl & Sculptural Knot with Scroll + Mouse */
+        vinylGroup.rotation.z = -time * 0.9 - scrollCurrent * 1.2;
+        vinylGroup.rotation.y = 0.42 + mouseNX * 0.35;
+        vinylGroup.rotation.x = 0.25 - mouseNY * 0.25;
+        vinylGroup.position.y = 1.85 + Math.sin(time * 1.2) * 0.22;
+
+        knot.rotation.x = time * 0.45 + mouseNY * 0.4;
+        knot.rotation.y = time * 0.65 + scrollCurrent * 0.9 + mouseNX * 0.4;
+        knot.position.y = -0.4 + Math.cos(time * 1.1) * 0.25;
+        knot.scale.setScalar(1 + scrollEnergy * 0.12);
+
+        orbs.forEach(o => {
+          o.mesh.position.y = o.oy + Math.sin(time * 1.4 + o.phase) * 0.28;
+          o.mesh.position.x = o.ox + Math.cos(time * 0.9 + o.phase) * 0.2;
+        });
+
+        /* Smooth 3D Camera Orbit */
+        camera.position.x += (mouseNX * 1.15 - camera.position.x) * 0.05;
+        camera.position.y += (1.15 - mouseNY * 0.65 - camera.position.y) * 0.05;
         camera.lookAt(0, 0, 0);
-
-        waveGroup.rotation.z = Math.sin(time * 0.4) * 0.06 - mouseNX * 0.04;
-        particles.rotation.y = time * 0.06 + scrollCurrent * 0.12;
-        ring.rotation.x = Math.PI * 0.38 + mouseNY * 0.18;
-        ring.rotation.y = time * 0.18 + scrollCurrent * 0.35;
-        ring.scale.setScalar(1 + scrollEnergy * 0.08);
 
         renderer.render(scene, camera);
         requestAnimationFrame(renderThree);
