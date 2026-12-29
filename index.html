@@ -42,7 +42,7 @@
       overflow: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; background: none; border: none; color: inherit; cursor: pointer; padding: 0; }
+    button { font-family: inherit; background: none; border: none; color: inherit; cursor: pointer; padding: 0; outline: none; }
 
     /* Subtle Warm Paper Grain Texture */
     .paper-grain {
@@ -1040,32 +1040,9 @@
         if (liked.has(i)) liked.delete(i); else liked.add(i);
         e.currentTarget.classList.toggle('liked', liked.has(i));
       });
-      /* Extrude 22px of REAL physical 3D thickness behind each Music Player Card */
-      for (let z = 22; z >= 2; z -= 2) {
-        const layer = document.createElement('div');
-        layer.className = 'slab-layer';
-        const isRim = (z >= 8 && z <= 14);
-        layer.style.transform = `translateZ(-${z}px)`;
-        layer.style.background = isRim ? '#B89B7A' : (z >= 18 ? '#120F0D' : '#1E1916');
-        el.prepend(layer);
-      }
       stage.appendChild(el);
       return el;
     });
-
-    /* Keep 3D slab extrusion on landscape player only (AI App devices stay crisp & clean) */
-    function extrudeDevice(selector, depth, color, rimColor) {
-      document.querySelectorAll(selector).forEach(el => {
-        for (let z = depth; z >= 2; z -= 2) {
-          const layer = document.createElement('div');
-          layer.className = 'slab-layer';
-          layer.style.transform = `translateZ(-${z}px)`;
-          layer.style.background = (z === Math.floor(depth / 2)) ? rimColor : color;
-          el.prepend(layer);
-        }
-      });
-    }
-    extrudeDevice('#ytBox', 18, '#1E1916', '#B89B7A');
 
     /* ============================================================
        CONTINUOUS 3D PHYSICS ENGINE (Meech213 Float × A24 Diagonal Arc)
@@ -1173,19 +1150,22 @@
           continue;
         }
 
-        /* Curved 3D A24 diagonal orbital path — side cards glide outward when a card flips landscape! */
+        /* Curved A24 diagonal orbital path — sleek clean perspective without bulky slab extrusion */
         const spread = isExpanded ? 1.75 : 1;
-        const x = d * 320 * spread;
+        const x = d * 305 * spread;
         const y = -d * 20 + Math.pow(absD, 1.4) * 10 + floatY;
-        const z = (isExpanded ? -180 : 45) - absD * 165;
-        const rotY = -d * 36 + (isCenter ? mouseNX * 22 + 10 : 0);
-        const rotX = (isCenter ? -mouseNY * 14 + 5 : 5);
-        const rotZ = -d * 3.8 + floatRot;
+        const z = (isExpanded ? -180 : 45) - absD * 160;
+        const rotY = -d * 22 + (isCenter ? mouseNX * 8 : 0);
+        const rotX = (isCenter ? -mouseNY * 6 : 0);
+        const rotZ = -d * 3.6 + floatRot;
         const scale = Math.max(0.64, 1.0 - absD * 0.14);
+        const opacity = Math.max(0, 1 - Math.max(0, absD - 1.15) * 0.62);
+        const blur = absD > 1.25 ? (absD - 1.25) * 2.2 : 0;
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        el.style.opacity = '1';
+        el.style.opacity = opacity.toFixed(3);
         el.style.zIndex = String(Math.round(50 - absD * 10));
+        el.style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
         el.style.pointerEvents = (!isExpanded && absD < 2.2) ? 'auto' : 'none';
 
         if (isCenter) {
