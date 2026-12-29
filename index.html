@@ -203,7 +203,12 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      backface-visibility: visible;
+      z-index: -1;
+    }
+    .card-front {
+      position: relative;
+      z-index: 2;
+      transform-style: preserve-3d;
     }
 
     /* Rounded Espresso-Brown 3D Music Player Card — Real 18px-Thick Physical 3D Slab */
@@ -218,7 +223,7 @@
         0 34px 66px rgba(24, 19, 15, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transform-style: preserve-3d;
-      will-change: transform, opacity, filter;
+      will-change: transform;
       user-select: none;
       cursor: pointer;
     }
@@ -243,8 +248,8 @@
       position: relative;
       margin-bottom: 14px;
       background: #1A1613;
-      transform: translateZ(26px);
-      box-shadow: 0 14px 28px rgba(0,0,0,0.34), inset 0 0 0 1px rgba(255,255,255,0.12);
+      transform: translateZ(6px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,255,255,0.12);
     }
     .album-art img {
       width: 100%;
@@ -329,7 +334,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 4px;
-      transform: translateZ(18px);
+      transform: translateZ(4px);
     }
     .c-icon {
       color: #E7DFD6;
@@ -512,11 +517,10 @@
     .tilt-3d {
       width: 100%;
       transform-style: preserve-3d;
-      transition: transform 0.28s var(--ease), filter 0.35s ease;
+      transition: transform 0.28s var(--ease);
       will-change: transform;
       transform: rotateX(8deg) rotateY(-12deg);
     }
-    .tilt-3d:hover { filter: drop-shadow(0 32px 38px rgba(42, 36, 31, 0.24)); }
 
     .laptop-bezel {
       width: 100%;
@@ -964,20 +968,22 @@
       const watch = `https://www.youtube.com/watch?v=${t.id}`;
       const numStr = String(i + 1).padStart(2, '0');
       el.innerHTML = `
-        <div class="album-art">
-          <img src="${thumb}" onerror="this.onerror=null;this.src='${fallback}';" referrerpolicy="no-referrer" alt="${t.title}" />
-          <span class="art-index">#${numStr}</span>
-        </div>
-        <h3 class="track-title" title="${t.title}">${t.title}</h3>
-        <p class="track-artist">${t.sub}</p>
-        <div class="prog-bar"><div class="prog-fill"></div></div>
-        <div class="prog-times"><span>0:48</span><span>${t.dur}</span></div>
-        <div class="card-controls" onclick="event.stopPropagation()">
-          <button class="c-icon ${liked.has(i) ? 'liked' : ''}" data-like="${i}" title="Like">&#9829;</button>
-          <button class="c-icon" onclick="nudgeTrack(-1)" title="Previous">&#9198;</button>
-          <button class="c-play" onclick="openVideo(${i})" title="Play on YouTube">&#9654;</button>
-          <button class="c-icon" onclick="nudgeTrack(1)" title="Next">&#9197;</button>
-          <a class="c-icon" href="${watch}" target="_blank" rel="noopener" title="Open on YouTube">&#8599;</a>
+        <div class="card-front">
+          <div class="album-art">
+            <img src="${thumb}" onerror="this.onerror=null;this.src='${fallback}';" referrerpolicy="no-referrer" alt="${t.title}" />
+            <span class="art-index">#${numStr}</span>
+          </div>
+          <h3 class="track-title" title="${t.title}">${t.title}</h3>
+          <p class="track-artist">${t.sub}</p>
+          <div class="prog-bar"><div class="prog-fill"></div></div>
+          <div class="prog-times"><span>0:48</span><span>${t.dur}</span></div>
+          <div class="card-controls" onclick="event.stopPropagation()">
+            <button class="c-icon ${liked.has(i) ? 'liked' : ''}" data-like="${i}" title="Like">&#9829;</button>
+            <button class="c-icon" onclick="nudgeTrack(-1)" title="Previous">&#9198;</button>
+            <button class="c-play" onclick="openVideo(${i})" title="Play on YouTube">&#9654;</button>
+            <button class="c-icon" onclick="nudgeTrack(1)" title="Next">&#9197;</button>
+            <a class="c-icon" href="${watch}" target="_blank" rel="noopener" title="Open on YouTube">&#8599;</a>
+          </div>
         </div>
       `;
       el.addEventListener('click', () => {
@@ -994,14 +1000,14 @@
         if (liked.has(i)) liked.delete(i); else liked.add(i);
         e.currentTarget.classList.toggle('liked', liked.has(i));
       });
-      /* Extrude 18px of REAL physical 3D thickness behind each Music Player Card */
-      for (let z = 2; z <= 18; z += 2) {
+      /* Extrude 22px of REAL physical 3D thickness behind each Music Player Card */
+      for (let z = 22; z >= 2; z -= 2) {
         const layer = document.createElement('div');
         layer.className = 'slab-layer';
-        const isRim = (z === 8 || z === 10);
+        const isRim = (z >= 8 && z <= 14);
         layer.style.transform = `translateZ(-${z}px)`;
-        layer.style.background = isRim ? '#8F7760' : (z === 18 ? '#15120F' : '#1E1916');
-        el.appendChild(layer);
+        layer.style.background = isRim ? '#B89B7A' : (z >= 18 ? '#120F0D' : '#1E1916');
+        el.prepend(layer);
       }
       stage.appendChild(el);
       return el;
@@ -1010,12 +1016,12 @@
     /* Extrude REAL physical 3D thickness onto AI App Devices (Laptop, iPhone, Browser Windows) */
     function extrudeDevice(selector, depth, color, rimColor) {
       document.querySelectorAll(selector).forEach(el => {
-        for (let z = 2; z <= depth; z += 2) {
+        for (let z = depth; z >= 2; z -= 2) {
           const layer = document.createElement('div');
           layer.className = 'slab-layer';
           layer.style.transform = `translateZ(-${z}px)`;
           layer.style.background = (z === Math.floor(depth / 2)) ? rimColor : color;
-          el.appendChild(layer);
+          el.prepend(layer);
         }
       });
     }
@@ -1107,11 +1113,12 @@
         const el = cardEls[i];
         const absD = Math.abs(d);
 
-        if (absD > 3.2) {
-          el.style.opacity = '0';
+        if (absD > 2.5) {
+          el.style.visibility = 'hidden';
           el.style.pointerEvents = 'none';
           continue;
         }
+        el.style.visibility = 'visible';
 
         const isCenter = absD < 0.45;
         el.classList.toggle('is-active', isCenter);
@@ -1120,21 +1127,18 @@
         const floatY = Math.sin(now * 0.0017 + i * 1.4) * 6.5;
         const floatRot = Math.cos(now * 0.0013 + i * 1.1) * 0.9;
 
-        /* Curved 3D A24 diagonal orbital path — strong 3D angle so thickness clearly shows! */
-        const x = d * 310;
+        /* Curved 3D A24 diagonal orbital path — strong 3D angle so 22px thickness clearly shows! */
+        const x = d * 320;
         const y = -d * 20 + Math.pow(absD, 1.4) * 10 + floatY;
         const z = 45 - absD * 165;
-        const rotY = -d * 34 + (isCenter ? mouseNX * 22 + 8 : 0);
-        const rotX = (isCenter ? -mouseNY * 14 + 4 : 4);
+        const rotY = -d * 36 + (isCenter ? mouseNX * 22 + 10 : 0);
+        const rotX = (isCenter ? -mouseNY * 14 + 5 : 5);
         const rotZ = -d * 3.8 + floatRot;
         const scale = Math.max(0.64, 1.0 - absD * 0.14);
-        const opacity = Math.max(0, 1 - Math.max(0, absD - 1.15) * 0.62);
-        const blur = absD > 1.25 ? (absD - 1.25) * 2.2 : 0;
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        el.style.opacity = opacity.toFixed(3);
+        el.style.opacity = '1';
         el.style.zIndex = String(Math.round(50 - absD * 10));
-        el.style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
         el.style.pointerEvents = absD < 2.2 ? 'auto' : 'none';
 
         if (isCenter) {
