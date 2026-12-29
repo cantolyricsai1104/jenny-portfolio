@@ -197,20 +197,26 @@
       transform-style: preserve-3d;
     }
 
-    /* Rounded Espresso-Brown 3D Music Player Card — Real 3D Slab Thickness & Inner Pop-Out */
+    /* Real 3D Extruded Thickness Layers (makes cards & devices physically thick when rotated!) */
+    .slab-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      backface-visibility: visible;
+    }
+
+    /* Rounded Espresso-Brown 3D Music Player Card — Real 18px-Thick Physical 3D Slab */
     .music-card {
       position: absolute;
       width: clamp(210px, 28svh, 270px);
-      background: linear-gradient(160deg, #3A322B 0%, #241E1A 100%);
+      background: linear-gradient(160deg, #3C342C 0%, #241E1A 100%);
       color: #FAF7F2;
       border-radius: 24px;
       padding: 14px 14px 16px;
       box-shadow:
-        0 6px 0 #191512,
-        0 10px 0 rgba(25, 21, 18, 0.35),
-        0 32px 62px rgba(24, 19, 15, 0.36),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+        0 34px 66px rgba(24, 19, 15, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transform-style: preserve-3d;
       will-change: transform, opacity, filter;
       user-select: none;
@@ -508,7 +514,7 @@
       transform-style: preserve-3d;
       transition: transform 0.28s var(--ease), filter 0.35s ease;
       will-change: transform;
-      transform: rotateX(4deg) rotateY(-4deg);
+      transform: rotateX(8deg) rotateY(-12deg);
     }
     .tilt-3d:hover { filter: drop-shadow(0 32px 38px rgba(42, 36, 31, 0.24)); }
 
@@ -589,12 +595,12 @@
       border-radius: 12px;
       border: 1px solid rgba(54, 47, 41, 0.16);
       box-shadow:
-        0 5px 0 rgba(54, 47, 41, 0.14),
-        0 24px 48px rgba(42, 36, 31, 0.16),
+        0 24px 48px rgba(42, 36, 31, 0.18),
         0 2px 6px rgba(42, 36, 31, 0.08);
-      overflow: hidden;
+      position: relative;
       transform-style: preserve-3d;
     }
+    .browser-win .win-bar { border-radius: 12px 12px 0 0; }
     .win-bar {
       height: 30px;
       background: #EFE9DF;
@@ -988,9 +994,34 @@
         if (liked.has(i)) liked.delete(i); else liked.add(i);
         e.currentTarget.classList.toggle('liked', liked.has(i));
       });
+      /* Extrude 18px of REAL physical 3D thickness behind each Music Player Card */
+      for (let z = 2; z <= 18; z += 2) {
+        const layer = document.createElement('div');
+        layer.className = 'slab-layer';
+        const isRim = (z === 8 || z === 10);
+        layer.style.transform = `translateZ(-${z}px)`;
+        layer.style.background = isRim ? '#8F7760' : (z === 18 ? '#15120F' : '#1E1916');
+        el.appendChild(layer);
+      }
       stage.appendChild(el);
       return el;
     });
+
+    /* Extrude REAL physical 3D thickness onto AI App Devices (Laptop, iPhone, Browser Windows) */
+    function extrudeDevice(selector, depth, color, rimColor) {
+      document.querySelectorAll(selector).forEach(el => {
+        for (let z = 2; z <= depth; z += 2) {
+          const layer = document.createElement('div');
+          layer.className = 'slab-layer';
+          layer.style.transform = `translateZ(-${z}px)`;
+          layer.style.background = (z === Math.floor(depth / 2)) ? rimColor : color;
+          el.appendChild(layer);
+        }
+      });
+    }
+    extrudeDevice('.iphone-frame', 16, '#1B1714', '#9E856B');
+    extrudeDevice('.laptop-bezel', 12, '#1A1613', '#8C755E');
+    extrudeDevice('.browser-win', 14, '#D6CFC2', '#B5AA9A');
 
     /* ============================================================
        CONTINUOUS 3D PHYSICS ENGINE (Meech213 Float × A24 Diagonal Arc)
@@ -1089,12 +1120,12 @@
         const floatY = Math.sin(now * 0.0017 + i * 1.4) * 6.5;
         const floatRot = Math.cos(now * 0.0013 + i * 1.1) * 0.9;
 
-        /* Curved 3D A24 diagonal orbital path */
-        const x = d * 305;
+        /* Curved 3D A24 diagonal orbital path — strong 3D angle so thickness clearly shows! */
+        const x = d * 310;
         const y = -d * 20 + Math.pow(absD, 1.4) * 10 + floatY;
         const z = 45 - absD * 165;
-        const rotY = -d * 26 + (isCenter ? mouseNX * 16 : 0);
-        const rotX = (isCenter ? -mouseNY * 12 : 0);
+        const rotY = -d * 34 + (isCenter ? mouseNX * 22 + 8 : 0);
+        const rotX = (isCenter ? -mouseNY * 14 + 4 : 4);
         const rotZ = -d * 3.8 + floatRot;
         const scale = Math.max(0.64, 1.0 - absD * 0.14);
         const opacity = Math.max(0, 1 - Math.max(0, absD - 1.15) * 0.62);
@@ -1138,7 +1169,7 @@
         el.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(22px)`;
       });
       el.addEventListener('mouseleave', () => {
-        el.style.transform = 'rotateX(4deg) rotateY(-4deg) translateZ(0px)';
+        el.style.transform = 'rotateX(8deg) rotateY(-12deg) translateZ(0px)';
       });
     });
 
