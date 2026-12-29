@@ -573,7 +573,84 @@
       padding: 13px 13px 15px;
       box-shadow: 0 24px 48px rgba(42, 36, 31, 0.18), inset 0 1px 0 rgba(255,255,255,0.14);
     }
-    .laptop-screen { background: var(--paper-card); border-radius: 7px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); }
+    .laptop-screen {
+      background: var(--paper-card);
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      aspect-ratio: 16 / 10;
+      position: relative;
+      cursor: pointer;
+    }
+    .laptop-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.5s var(--ease);
+    }
+    .laptop-screen:hover img { transform: scale(1.025); }
+    .preview-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(36, 30, 26, 0.84);
+      color: #FAF7F2;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .laptop-screen:hover .preview-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Live Interactive App Preview Modal */
+    .app-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 520;
+      background: rgba(24, 20, 17, 0.78);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .app-modal.open { display: flex; animation: fadeUp 0.28s var(--ease); }
+    .app-modal-box {
+      width: min(1160px, 95vw);
+      height: min(760px, 88svh);
+      background: #241E1A;
+      border-radius: 18px;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 36px 90px rgba(0,0,0,0.48);
+      color: #FAF7F2;
+    }
+    .app-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 4px 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .app-modal-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: #FAF7F2;
+    }
     .laptop-base {
       width: 108%;
       max-width: 562px;
@@ -792,38 +869,13 @@
       <div class="watermark wm-apps">AI PRODUCTS // BUILT IN HK</div>
 
       <div class="apps-row-top">
-        <!-- 01. Cantolyrics AI Laptop -->
+        <!-- 01. Cantolyrics AI Laptop (Real Live Screenshot + Click to Preview Live UI) -->
         <div class="device-unit">
-          <div class="tilt-3d" data-tilt>
+          <div class="tilt-3d" onclick="openAppPreview('01 · Cantolyrics AI', 'https://cantolyricsai.com/')">
             <div class="laptop-bezel">
               <div class="laptop-screen">
-                <div class="win-bar">
-                  <div class="win-dots"><i></i><i></i><i></i></div>
-                  <span class="win-title">Cantolyrics AI &mdash; 0243 Tone Engine</span>
-                  <span class="win-pill"></span>
-                </div>
-                <div class="screen-body canto-ui">
-                  <div class="ui-panel">
-                    <div class="lyric-line"><span>歲月如歌寫下香港故事</span><span class="tone-badge">0 2 4 3</span></div>
-                    <div class="lyric-line"><span>零二四三協音精準配對</span><span class="tone-badge">0 2 4 3</span></div>
-                    <div class="lyric-line"><span>廣東話填詞人工智能引擎</span><span class="tone-badge">AUTO</span></div>
-                    <div class="lyric-line" style="border:none;"><span>2,500+ Users &middot; B2B Licensed</span><span class="tone-badge">LIVE</span></div>
-                  </div>
-                  <div style="display:flex; flex-direction:column; gap:10px;">
-                    <div class="ui-panel">
-                      <div style="font-size:0.65rem; color:var(--muted); margin-bottom:6px;">TONE WAVEFORM</div>
-                      <div class="wave-bars">
-                        <span style="height:10px;"></span><span style="height:22px;"></span><span style="height:14px;"></span>
-                        <span style="height:26px;"></span><span style="height:18px;"></span><span style="height:12px;"></span>
-                        <span style="height:24px;"></span><span style="height:15px;"></span><span style="height:20px;"></span>
-                      </div>
-                    </div>
-                    <div class="ui-panel" style="font-size:0.68rem; color:var(--muted); line-height:1.45;">
-                      <strong style="color:var(--ink); display:block; margin-bottom:2px;">Gemini + RAG</strong>
-                      React &middot; FastAPI &middot; Supabase &middot; Stripe
-                    </div>
-                  </div>
-                </div>
+                <img src="assets/apps/cantolyrics.png" alt="Cantolyrics AI live web app" />
+                <span class="preview-badge">Click to View Live UI &nearr;</span>
               </div>
             </div>
             <div class="laptop-base"></div>
@@ -836,7 +888,7 @@
 
         <!-- 02. SnapFocus iPhone -->
         <div class="device-unit">
-          <div class="tilt-3d" data-tilt style="max-width:230px;">
+          <div class="tilt-3d" style="max-width:230px;">
             <div class="iphone-frame">
               <div class="iphone-notch"></div>
               <div class="iphone-screen">
@@ -851,37 +903,16 @@
       </div>
 
       <div class="apps-row-bot">
-        <!-- 03. Canto101 -->
+        <!-- 03. Canto101 Laptop (Real Live Screenshot + Click to Preview Live UI) -->
         <div class="device-unit">
-          <div class="tilt-3d" data-tilt>
-            <div class="browser-win">
-              <div class="win-bar">
-                <div class="win-dots"><i></i><i></i><i></i></div>
-                <span class="win-title">Canto101</span>
-                <span class="win-pill"></span>
-              </div>
-              <div class="screen-body c101-ui">
-                <div class="ui-panel" style="text-align:center; display:flex; flex-direction:column; justify-content:center;">
-                  <div style="font-size:0.62rem; letter-spacing:0.1em; color:var(--muted);">SPOKEN &middot; A1</div>
-                  <div style="font-size:1.75rem; font-weight:600; margin:6px 0 2px;">食飯</div>
-                  <div style="font-size:0.74rem; color:var(--muted);">sik6 faan6 &middot; Have a meal</div>
-                  <div class="wave-bars" style="margin-top:10px; height:18px;">
-                    <span style="height:8px;"></span><span style="height:16px;"></span><span style="height:11px;"></span>
-                    <span style="height:18px;"></span><span style="height:9px;"></span><span style="height:14px;"></span>
-                  </div>
-                </div>
-                <div class="ui-panel" style="display:flex; flex-direction:column; justify-content:space-between; font-size:0.72rem;">
-                  <div style="background:#FAF7F2; padding:8px 10px; border-radius:8px; margin-bottom:8px;">
-                    <strong style="display:block; font-size:0.66rem; color:var(--muted);">AI DIALOGUE</strong>
-                    你食咗飯未呀？ (Have you eaten yet?)
-                  </div>
-                  <div style="background:#E6DEC9; padding:8px 10px; border-radius:8px; align-self:flex-end;">
-                    啱啱食完！多謝關心
-                  </div>
-                  <div style="font-size:0.66rem; color:var(--muted); margin-top:8px;">EN &middot; 繁體 &middot; 简体 &middot; ID &middot; Tagalog &middot; Karaoke</div>
-                </div>
+          <div class="tilt-3d" onclick="openAppPreview('03 · Canto101', 'https://www.canto101.com/')">
+            <div class="laptop-bezel">
+              <div class="laptop-screen">
+                <img src="assets/apps/canto101.png" alt="Canto101 live web app" />
+                <span class="preview-badge">Click to View Live UI &nearr;</span>
               </div>
             </div>
+            <div class="laptop-base"></div>
           </div>
           <div class="device-caption">
             <span><strong>03 &middot; Canto101</strong> &mdash; 5-Language Cantonese Learning Platform</span>
@@ -889,46 +920,36 @@
           </div>
         </div>
 
-        <!-- 04. BizMatch -->
+        <!-- 04. BizMatch Laptop (Real Live Screenshot + Click to Preview Live UI) -->
         <div class="device-unit">
-          <div class="tilt-3d" data-tilt>
-            <div class="browser-win">
-              <div class="win-bar">
-                <div class="win-dots"><i></i><i></i><i></i></div>
-                <span class="win-title">BizMatch</span>
-                <span class="win-pill"></span>
-              </div>
-              <div class="screen-body biz-ui">
-                <div class="ui-panel" style="text-align:center;">
-                  <div style="font-size:0.65rem; color:var(--muted);">Digital Business Card</div>
-                  <div class="qr-mini" aria-hidden="true">
-                    <i></i><i></i><i class="w"></i><i></i><i></i>
-                    <i></i><i class="w"></i><i></i><i class="w"></i><i></i>
-                    <i class="w"></i><i></i><i></i><i></i><i class="w"></i>
-                    <i></i><i class="w"></i><i class="w"></i><i></i><i></i>
-                    <i></i><i></i><i></i><i class="w"></i><i></i>
-                  </div>
-                  <div style="font-size:0.74rem; font-weight:600;">Jenny Wong</div>
-                  <div style="font-size:0.64rem; color:var(--muted);">Multi-Identity QR Pass</div>
-                </div>
-                <div style="display:flex; flex-direction:column; gap:10px;">
-                  <div class="ui-panel" style="font-size:0.72rem;">
-                    <strong style="display:block; margin-bottom:4px;">Networking Matches</strong>
-                    <span style="color:var(--muted);">Bilingual EN/繁 contact organizer &amp; opportunity matching.</span>
-                  </div>
-                  <div class="ui-panel" style="font-size:0.72rem;">
-                    <strong style="display:block; margin-bottom:4px;">Follow-Up CRM</strong>
-                    <span style="color:var(--muted);">Track leads, notes &amp; warm introductions in one hub.</span>
-                  </div>
-                </div>
+          <div class="tilt-3d" onclick="openAppPreview('04 · BizMatch', 'https://bizmatch-v2.vercel.app/')">
+            <div class="laptop-bezel">
+              <div class="laptop-screen">
+                <img src="assets/apps/bizmatch.png" alt="BizMatch live web app" />
+                <span class="preview-badge">Click to View Live UI &nearr;</span>
               </div>
             </div>
+            <div class="laptop-base"></div>
           </div>
           <div class="device-caption">
             <span><strong>04 &middot; BizMatch</strong> &mdash; Bilingual Digital Pass &amp; Networking</span>
             <a href="https://bizmatch-v2.vercel.app/" target="_blank" rel="noopener" class="launch-btn">Visit &nearr;</a>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Live Interactive App UI Modal -->
+    <div class="app-modal" id="appModal" onclick="closeAppPreview()">
+      <div class="app-modal-box" onclick="event.stopPropagation()">
+        <div class="app-modal-head">
+          <span id="appModalTitle">Live Preview</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <a id="appModalLink" href="#" target="_blank" rel="noopener" class="yt-close">Open Full Site &nearr;</a>
+            <button class="yt-close" onclick="closeAppPreview()">Close &times;</button>
+          </div>
+        </div>
+        <iframe id="appModalIframe" class="app-modal-frame" src="" title="Live App Preview"></iframe>
       </div>
     </div>
 
@@ -1110,7 +1131,7 @@
 
     /* Keyboard Arrow Controls */
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key === 'Escape') { closeModal(); closeAppPreview(); return; }
       if (!document.getElementById('page-music').classList.contains('active')) return;
       if (e.key === 'ArrowRight') nudgeTrack(1);
       if (e.key === 'ArrowLeft') nudgeTrack(-1);
@@ -1214,9 +1235,22 @@
       }, 420);
     }
 
+    /* Live Interactive App Preview Modal */
+    function openAppPreview(title, url) {
+      document.getElementById('appModalTitle').textContent = title;
+      document.getElementById('appModalLink').href = url;
+      document.getElementById('appModalIframe').src = url;
+      document.getElementById('appModal').classList.add('open');
+    }
+    function closeAppPreview() {
+      document.getElementById('appModal').classList.remove('open');
+      document.getElementById('appModalIframe').src = '';
+    }
+
     /* Page Switching — Three.js 3D background ONLY active on About page */
     function showPage(name) {
       closeModal();
+      closeAppPreview();
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + name).classList.add('active');
       document.querySelectorAll('.nav-link[data-page]').forEach(l => l.classList.toggle('active', l.dataset.page === name));
