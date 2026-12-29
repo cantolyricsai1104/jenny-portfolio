@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jenny Wong — Music &amp; AI Apps</title>
+  <meta name="description" content="Jenny Wong (Wong Sum Yu) — Hong Kong AI Product Builder & Cantonese Songwriter/Rapper. 101+ songs on YouTube, 34K+ IG followers, and 4 shipped AI & iOS apps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EFEAE0;
+      --paper-card: #FAF7F2;
+      --espresso: #322B25;
+      --espresso-deep: #221D19;
+      --ink: #2A241F;
+      --muted: #786E65;
+      --watermark: rgba(135, 122, 108, 0.15);
+      --hairline: rgba(54, 47, 41, 0.16);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.lock-scroll {
+      height: 100svh;
+      overflow: hidden;
+    }
+    #page-music.active {
+      height: calc(100svh - 66px);
+      overflow: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; color: inherit; cursor: pointer; padding: 0; }
+
+    /* Subtle Warm Paper Grain Texture */
+    .paper-grain {
+      position: fixed;
+      inset: -20%;
+      width: 140%;
+      height: 140%;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ============================================================
+       TOP NAVIGATION (Draft A Centered Minimal Nav)
+    ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(239, 234, 224, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      height: 66px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .nav-brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+    .nav-sep { width: 1px; height: 15px; background: var(--hairline); }
+    .nav-link {
+      position: relative;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--muted);
+      padding: 4px 2px;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--ink); font-weight: 600; }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      transform: translateX(-50%);
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--espresso);
+    }
+
+    /* Views */
+    .page-view {
+      display: none;
+      min-height: calc(100svh - 66px);
+      position: relative;
+      animation: fadeUp 0.45s var(--ease);
+    }
+    .page-view.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Parallax Editorial Serif Watermark */
+    .watermark {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--watermark);
+      line-height: 0.95;
+      z-index: 0;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    /* ============================================================
+       PAGE 1: MUSIC — CONTINUOUS 3D PHYSICS ORBITAL CAROUSEL
+    ============================================================ */
+    .music-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 16px 14px;
+      overflow: hidden;
+      cursor: grab;
+    }
+    .music-wrap:active { cursor: grabbing; }
+    .wm-music-top {
+      top: 16px;
+      right: -20px;
+      font-size: clamp(3rem, 6vw, 5.4rem);
+      text-align: right;
+    }
+    .wm-music-bot {
+      bottom: 22px;
+      left: -12px;
+      font-size: clamp(2.8rem, 5.2vw, 4.6rem);
+    }
+
+    .carousel-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1280px;
+      height: min(465px, 60svh);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1500px;
+      transform-style: preserve-3d;
+    }
+
+    /* Rounded Espresso-Brown 3D Music Player Card */
+    .music-card {
+      position: absolute;
+      width: 284px;
+      background: linear-gradient(160deg, #352E28 0%, #241E1A 100%);
+      color: #FAF7F2;
+      border-radius: 26px;
+      padding: 16px 16px 18px;
+      box-shadow:
+        0 30px 64px rgba(24, 19, 15, 0.34),
+        0 6px 16px rgba(24, 19, 15, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+      user-select: none;
+      cursor: pointer;
+    }
+    .music-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(255,255,255,0.14), transparent 60%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .music-card.is-active:hover::after { opacity: 1; }
+
+    /* Real YouTube Thumbnail Cover Art */
+    .album-art {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 14px;
+      background: #1A1613;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .album-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease);
+    }
+    .music-card.is-active:hover .album-art img {
+      transform: scale(1.05);
+    }
+    .art-index {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(24, 19, 15, 0.72);
+      color: #F5EFE6;
+      padding: 4px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .track-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0 0 3px;
+      color: #FAF7F2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-artist {
+      font-size: 0.75rem;
+      color: #BDB2A7;
+      margin: 0 0 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prog-bar {
+      width: 100%;
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #FAF7F2;
+      width: 34%;
+      position: relative;
+    }
+    .prog-fill::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #FAF7F2;
+    }
+    .prog-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: #A89D93;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 13px;
+    }
+
+    .card-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+    .c-icon {
+      color: #E7DFD6;
+      font-size: 0.92rem;
+      opacity: 0.84;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, opacity 0.15s ease, color 0.15s ease;
+    }
+    .c-icon:hover { opacity: 1; transform: scale(1.15); }
+    .c-icon.liked { color: #E07A5F; opacity: 1; }
+    .c-play {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #FAF7F2;
+      color: var(--espresso);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+      transition: transform 0.18s ease;
+    }
+    .c-play:hover { transform: scale(1.1); }
+
+    /* Under-Carousel Stats & Controls */
+    .music-caption {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .music-stats {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+    .music-stats a:hover { text-decoration: underline; }
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hint-btn {
+      font-size: 0.86rem;
+      padding: 2px 8px;
+      color: var(--ink);
+      opacity: 0.72;
+      transition: opacity 0.15s ease;
+    }
+    .hint-btn:hover { opacity: 1; }
+    .track-counter {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* A24 Cinema YouTube Lightbox */
+    .yt-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(20, 17, 15, 0.86);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .yt-modal.open { display: flex; animation: fadeUp 0.25s var(--ease); }
+    .yt-box {
+      width: min(860px, 100%);
+      background: #241E1A;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+      color: #FAF7F2;
+    }
+    .yt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .yt-close {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #D6CBC0;
+      padding: 5px 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+    }
+    .yt-close:hover { background: #FAF7F2; color: #241E1A; }
+    .yt-frame-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .yt-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Bottom Strip */
+    .bottom-strip {
+      position: relative;
+      z-index: 5;
+      border-top: 1px solid var(--hairline);
+      background: rgba(239, 234, 224, 0.92);
+      padding: 13px 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .bottom-strip strong { color: var(--ink); font-weight: 600; letter-spacing: 0.04em; }
+    .bottom-strip button, .bottom-strip a { color: var(--ink); font-weight: 500; }
+    .bottom-strip button:hover, .bottom-strip a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       PAGE 2: AI APPS — 3D LAPTOP, IPHONE & BROWSER SHOWCASE
+    ============================================================ */
+    .apps-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 28px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .wm-apps {
+      top: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(3.4rem, 7.6vw, 7rem);
+      letter-spacing: 0.06em;
+    }
+    .apps-row-top {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 44px;
+      align-items: end;
+      margin-bottom: 42px;
+    }
+    .apps-row-bot {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .device-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1300px;
+    }
+    .tilt-3d {
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease), filter 0.35s ease;
+      will-change: transform;
+    }
+    .tilt-3d:hover { filter: drop-shadow(0 28px 34px rgba(42, 36, 31, 0.18)); }
+
+    .laptop-bezel {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      background: #2C2621;
+      border-radius: 16px 16px 4px 4px;
+      padding: 13px 13px 15px;
+      box-shadow: 0 26px 52px rgba(42, 36, 31, 0.2), inset 0 1px 0 rgba(255,255,255,0.14);
+    }
+    .laptop-screen { background: var(--paper-card); border-radius: 7px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); }
+    .laptop-base {
+      width: 108%;
+      max-width: 562px;
+      height: 12px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #D5CEC2 0%, #B7AEA1 100%);
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 12px 24px rgba(42, 36, 31, 0.18);
+      position: relative;
+    }
+    .laptop-base::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 4px;
+      background: #9E9487;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .iphone-frame {
+      width: 215px;
+      margin: 0 auto;
+      background: #2C2621;
+      border-radius: 34px;
+      padding: 9px;
+      box-shadow: -6px 26px 48px rgba(42, 36, 31, 0.22), inset 0 0 0 1.5px rgba(255,255,255,0.16);
+      position: relative;
+    }
+    .iphone-notch {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 62px;
+      height: 16px;
+      background: #1C1815;
+      border-radius: 999px;
+      z-index: 5;
+    }
+    .iphone-screen {
+      width: 100%;
+      height: 365px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #F5F0E6;
+    }
+    .iphone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+    .browser-win {
+      width: 100%;
+      background: var(--paper-card);
+      border-radius: 12px;
+      border: 1px solid rgba(54, 47, 41, 0.14);
+      box-shadow: 0 20px 44px rgba(42, 36, 31, 0.12), 0 2px 6px rgba(42, 36, 31, 0.06);
+      overflow: hidden;
+    }
+    .win-bar {
+      height: 30px;
+      background: #EFE9DF;
+      border-bottom: 1px solid rgba(54, 47, 41, 0.1);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots i { width: 8px; height: 8px; border-radius: 50%; background: #C4B9AA; display: inline-block; }
+    .win-title { font-size: 0.72rem; font-weight: 600; color: var(--ink); }
+    .win-pill { width: 34px; height: 10px; border-radius: 4px; background: #8B7D6F; }
+
+    .screen-body { padding: 16px; display: grid; gap: 12px; }
+    .canto-ui { grid-template-columns: 1.25fr 0.75fr; min-height: 220px; }
+    .c101-ui, .biz-ui { grid-template-columns: 0.85fr 1.15fr; min-height: 195px; }
+    .ui-panel { background: #F3EEE5; border: 1px solid rgba(54, 47, 41, 0.08); border-radius: 8px; padding: 12px; }
+    .lyric-line { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; padding: 4px 0; border-bottom: 1px dashed rgba(54,47,41,0.1); }
+    .tone-badge { font-size: 0.65rem; font-weight: 600; background: #E2D9CB; color: var(--espresso); padding: 1px 6px; border-radius: 4px; }
+    .wave-bars { display: flex; align-items: center; gap: 3px; height: 26px; justify-content: center; }
+    .wave-bars span { width: 3px; border-radius: 2px; background: #8D7F70; }
+    .qr-mini { width: 56px; height: 56px; margin: 10px auto 8px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 5px; background: #FFF; border: 1px solid rgba(54,47,41,0.14); border-radius: 6px; }
+    .qr-mini i { background: var(--espresso); border-radius: 1px; }
+    .qr-mini i.w { background: transparent; }
+
+    .device-caption {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .device-caption strong { color: var(--ink); font-weight: 600; }
+    .launch-btn {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border: 1px solid rgba(54, 47, 41, 0.35);
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: rgba(255,255,255,0.45);
+      transition: all 0.18s ease;
+    }
+    .launch-btn:hover { background: var(--espresso); color: #FAF7F2; border-color: var(--espresso); }
+
+    /* ============================================================
+       PAGE 3: ABOUT
+    ============================================================ */
+    .about-wrap { max-width: 920px; width: 100%; margin: 0 auto; padding: 52px 28px 48px; position: relative; z-index: 2; }
+    .about-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.4rem, 4.6vw, 3.8rem); font-weight: 400; line-height: 1.05; margin: 0 0 20px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--hairline); }
+    .credit-item { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 0.85rem; }
+    .credit-item span { color: var(--muted); }
+    .credit-item strong { color: var(--ink); text-align: right; font-weight: 500; }
+
+    @media (max-width: 940px) {
+      .apps-row-top, .apps-row-bot, .about-grid { grid-template-columns: 1fr; }
+      .nav-inner { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- CENTERED MINIMAL NAV -->
+  <header class="site-header">
+    <nav class="nav-inner">
+      <button class="nav-brand" onclick="showPage('music')">JENNY WONG</button>
+      <span class="nav-sep"></span>
+      <button class="nav-link active" data-page="music" onclick="showPage('music')">Music</button>
+      <span class="nav-sep"></span>
+      <button class="nav-link" data-page="apps" onclick="showPage('apps')">AI Apps</button>
+      <span class="nav-sep"></span>
+      <button class="nav-link" data-page="about" onclick="showPage('about')">About</button>
+      <span class="nav-sep"></span>
+      <a class="nav-link" href="assets/Jenny_Wong_CV.pdf" target="_blank">Resume</a>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       PAGE 1: MUSIC — CONTINUOUS 3D PHYSICS ORBITAL CAROUSEL
+  ============================================================ -->
+  <section id="page-music" class="page-view active">
+    <div class="music-wrap" id="musicWrap">
+      <div class="watermark wm-music-top" id="wmTop">JENNY WONG // SOUND &amp; CODE<br/>101 SONGS &amp; AI</div>
+      <div class="watermark wm-music-bot" id="wmBot">CANTOLYRICS<br/>MUSIC &amp; AI</div>
+
+      <div class="carousel-stage" id="carouselStage"></div>
+
+      <div class="music-caption">
+        <div class="music-stats">
+          <a href="https://www.instagram.com/song4song._/" target="_blank" rel="noopener">@song4song._</a>
+          &nbsp;&middot;&nbsp;
+          <a href="https://www.instagram.com/xwxsxyx/" target="_blank" rel="noopener">@xwxsxyx</a>
+          &nbsp;&middot;&nbsp; 34K+ Followers &nbsp;&middot;&nbsp;
+          <a href="https://www.youtube.com/playlist?list=PLpx2vocKsA0AgmRb8Cbn1pWz3PT84rLvX" target="_blank" rel="noopener">All 101 Songs on YouTube &nearr;</a>
+        </div>
+        <div class="scroll-hint">
+          <button class="hint-btn" onclick="nudgeTrack(-1)" aria-label="Previous track">&larr;</button>
+          <span class="track-counter" id="trackCounter">01 / 16</span>
+          <span>Scroll or Drag to Spin &middot; Click &#9654; to Play</span>
+          <button class="hint-btn" onclick="nudgeTrack(1)" aria-label="Next track">&rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <strong>04 SHIPPED AI &amp; iOS APPS</strong> &mdash;
+      <button onclick="showPage('apps')">Cantolyrics AI (2,500+)</button> &middot;
+      <button onclick="showPage('apps')">SnapFocus iOS (5.0&#9733;)</button> &middot;
+      <button onclick="showPage('apps')">Canto101</button> &middot;
+      <button onclick="showPage('apps')">BizMatch</button>
+    </div>
+  </section>
+
+  <!-- A24 CINEMA YOUTUBE PLAYER LIGHTBOX (100% Copyright-Safe Embed) -->
+  <div class="yt-modal" id="ytModal" onclick="closeModal(event)">
+    <div class="yt-box" onclick="event.stopPropagation()">
+      <div class="yt-head">
+        <span id="ytModalTitle">Now Playing</span>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a id="ytModalLink" href="#" target="_blank" rel="noopener" class="yt-close">YouTube &nearr;</a>
+          <button class="yt-close" onclick="closeModal()">Close &times;</button>
+        </div>
+      </div>
+      <div class="yt-frame-wrap">
+        <iframe id="ytIframe" src="" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAGE 2: AI APPS — 3D COMPUTER & IPHONE DEVICE SHOWCASE
+  ============================================================ -->
+  <section id="page-apps" class="page-view">
+    <div class="apps-wrap">
+      <div class="watermark wm-apps">AI PRODUCTS // BUILT IN HK</div>
+
+      <div class="apps-row-top">
+        <!-- 01. Cantolyrics AI Laptop -->
+        <div class="device-unit">
+          <div class="tilt-3d" data-tilt>
+            <div class="laptop-bezel">
+              <div class="laptop-screen">
+                <div class="win-bar">
+                  <div class="win-dots"><i></i><i></i><i></i></div>
+                  <span class="win-title">Cantolyrics AI &mdash; 0243 Tone Engine</span>
+                  <span class="win-pill"></span>
+                </div>
+                <div class="screen-body canto-ui">
+                  <div class="ui-panel">
+                    <div class="lyric-line"><span>歲月如歌寫下香港故事</span><span class="tone-badge">0 2 4 3</span></div>
+                    <div class="lyric-line"><span>零二四三協音精準配對</span><span class="tone-badge">0 2 4 3</span></div>
+                    <div class="lyric-line"><span>廣東話填詞人工智能引擎</span><span class="tone-badge">AUTO</span></div>
+                    <div class="lyric-line" style="border:none;"><span>2,500+ Users &middot; B2B Licensed</span><span class="tone-badge">LIVE</span></div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div class="ui-panel">
+                      <div style="font-size:0.65rem; color:var(--muted); margin-bottom:6px;">TONE WAVEFORM</div>
+                      <div class="wave-bars">
+                        <span style="height:10px;"></span><span style="height:22px;"></span><span style="height:14px;"></span>
+                        <span style="height:26px;"></span><span style="height:18px;"></span><span style="height:12px;"></span>
+                        <span style="height:24px;"></span><span style="height:15px;"></span><span style="height:20px;"></span>
+                      </div>
+                    </div>
+                    <div class="ui-panel" style="font-size:0.68rem; color:var(--muted); line-height:1.45;">
+                      <strong style="color:var(--ink); display:block; margin-bottom:2px;">Gemini + RAG</strong>
+                      React &middot; FastAPI &middot; Supabase &middot; Stripe
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+          <div class="device-caption">
+            <span><strong>01 &middot; Cantolyrics AI</strong> &mdash; 2,500+ Users &middot; B2B Licensed &middot; RTHK</span>
+            <a href="https://cantolyricsai.com/" target="_blank" rel="noopener" class="launch-btn">Launch &nearr;</a>
+          </div>
+        </div>
+
+        <!-- 02. SnapFocus iPhone -->
+        <div class="device-unit">
+          <div class="tilt-3d" data-tilt style="max-width:230px;">
+            <div class="iphone-frame">
+              <div class="iphone-notch"></div>
+              <div class="iphone-screen">
+                <img src="assets/snapfocus.jpg" alt="SnapFocus: Goals & Timer iOS App" />
+              </div>
+            </div>
+          </div>
+          <div class="device-caption" style="max-width:340px; justify-content:center; text-align:center;">
+            <span><strong>02 &middot; SnapFocus</strong> &mdash; iOS App Store &middot; 5.0&#9733; &middot; Dream Lab Technology</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="apps-row-bot">
+        <!-- 03. Canto101 -->
+        <div class="device-unit">
+          <div class="tilt-3d" data-tilt>
+            <div class="browser-win">
+              <div class="win-bar">
+                <div class="win-dots"><i></i><i></i><i></i></div>
+                <span class="win-title">Canto101</span>
+                <span class="win-pill"></span>
+              </div>
+              <div class="screen-body c101-ui">
+                <div class="ui-panel" style="text-align:center; display:flex; flex-direction:column; justify-content:center;">
+                  <div style="font-size:0.62rem; letter-spacing:0.1em; color:var(--muted);">SPOKEN &middot; A1</div>
+                  <div style="font-size:1.75rem; font-weight:600; margin:6px 0 2px;">食飯</div>
+                  <div style="font-size:0.74rem; color:var(--muted);">sik6 faan6 &middot; Have a meal</div>
+                  <div class="wave-bars" style="margin-top:10px; height:18px;">
+                    <span style="height:8px;"></span><span style="height:16px;"></span><span style="height:11px;"></span>
+                    <span style="height:18px;"></span><span style="height:9px;"></span><span style="height:14px;"></span>
+                  </div>
+                </div>
+                <div class="ui-panel" style="display:flex; flex-direction:column; justify-content:space-between; font-size:0.72rem;">
+                  <div style="background:#FAF7F2; padding:8px 10px; border-radius:8px; margin-bottom:8px;">
+                    <strong style="display:block; font-size:0.66rem; color:var(--muted);">AI DIALOGUE</strong>
+                    你食咗飯未呀？ (Have you eaten yet?)
+                  </div>
+                  <div style="background:#E6DEC9; padding:8px 10px; border-radius:8px; align-self:flex-end;">
+                    啱啱食完！多謝關心
+                  </div>
+                  <div style="font-size:0.66rem; color:var(--muted); margin-top:8px;">EN &middot; 繁體 &middot; 简体 &middot; ID &middot; Tagalog &middot; Karaoke</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="device-caption">
+            <span><strong>03 &middot; Canto101</strong> &mdash; 5-Language Cantonese Learning Platform</span>
+            <a href="https://www.canto101.com/" target="_blank" rel="noopener" class="launch-btn">Visit &nearr;</a>
+          </div>
+        </div>
+
+        <!-- 04. BizMatch -->
+        <div class="device-unit">
+          <div class="tilt-3d" data-tilt>
+            <div class="browser-win">
+              <div class="win-bar">
+                <div class="win-dots"><i></i><i></i><i></i></div>
+                <span class="win-title">BizMatch</span>
+                <span class="win-pill"></span>
+              </div>
+              <div class="screen-body biz-ui">
+                <div class="ui-panel" style="text-align:center;">
+                  <div style="font-size:0.65rem; color:var(--muted);">Digital Business Card</div>
+                  <div class="qr-mini" aria-hidden="true">
+                    <i></i><i></i><i class="w"></i><i></i><i></i>
+                    <i></i><i class="w"></i><i></i><i class="w"></i><i></i>
+                    <i class="w"></i><i></i><i></i><i></i><i class="w"></i>
+                    <i></i><i class="w"></i><i class="w"></i><i></i><i></i>
+                    <i></i><i></i><i></i><i class="w"></i><i></i>
+                  </div>
+                  <div style="font-size:0.74rem; font-weight:600;">Jenny Wong</div>
+                  <div style="font-size:0.64rem; color:var(--muted);">Multi-Identity QR Pass</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="ui-panel" style="font-size:0.72rem;">
+                    <strong style="display:block; margin-bottom:4px;">Networking Matches</strong>
+                    <span style="color:var(--muted);">Bilingual EN/繁 contact organizer &amp; opportunity matching.</span>
+                  </div>
+                  <div class="ui-panel" style="font-size:0.72rem;">
+                    <strong style="display:block; margin-bottom:4px;">Follow-Up CRM</strong>
+                    <span style="color:var(--muted);">Track leads, notes &amp; warm introductions in one hub.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="device-caption">
+            <span><strong>04 &middot; BizMatch</strong> &mdash; Bilingual Digital Pass &amp; Networking</span>
+            <a href="https://bizmatch-v2.vercel.app/" target="_blank" rel="noopener" class="launch-btn">Visit &nearr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <strong>ENTERPRISE &amp; AWARDS</strong> &mdash;
+      Heng An Standard Life (UX &amp; GenAI Workshops) &middot; Global AI Tinkerers #2 &middot; RTHK Speaker &middot; ByteDance Trae Fellow
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 3: ABOUT
+  ============================================================ -->
+  <section id="page-about" class="page-view">
+    <div class="about-wrap">
+      <div style="font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;">Hong Kong &middot; AI Product Builder &amp; Cantonese Songwriter</div>
+      <h1 class="about-title">Building AI products from 0 &rarr; 1, and writing 101+ Cantonese songs for 34K+ people.</h1>
+
+      <div class="about-grid">
+        <div>
+          <p style="font-size:0.96rem; line-height:1.7; color:var(--ink); margin:0 0 22px;">
+            Hi, I&rsquo;m <strong>Wong Sum Yu, Jenny</strong>. I combine full-stack Generative AI product building (4 shipped web &amp; iOS apps), 1.5 years of enterprise digital transformation &amp; corporate GenAI training at <strong>Heng An Standard Life</strong>, and bilingual creative storytelling across <strong>@song4song._</strong>, <strong>@xwxsxyx</strong>, and YouTube (101+ tracks, 34K+ followers, 1.8M+ organic views).
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="assets/Jenny_Wong_CV.pdf" target="_blank" class="launch-btn" style="padding:9px 18px; background:var(--espresso); color:#FAF7F2; border-color:var(--espresso);">Download Resume (PDF) &nearr;</a>
+            <a href="mailto:wongsumyujenny@gmail.com" class="launch-btn" style="padding:9px 18px;">wongsumyujenny@gmail.com</a>
+            <a href="https://www.linkedin.com/in/jenny-wong" target="_blank" rel="noopener" class="launch-btn" style="padding:9px 18px;">LinkedIn &nearr;</a>
+            <a href="https://www.instagram.com/song4song._/" target="_blank" rel="noopener" class="launch-btn" style="padding:9px 18px;">@song4song._</a>
+            <a href="https://www.instagram.com/xwxsxyx/" target="_blank" rel="noopener" class="launch-btn" style="padding:9px 18px;">@xwxsxyx</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="credit-item"><span>Enterprise UX &amp; AI</span><strong>Heng An Standard Life (1.5 Yrs)</strong></div>
+          <div class="credit-item"><span>Global Award</span><strong>Global AI Tinkerers Runner-Up</strong></div>
+          <div class="credit-item"><span>Media Feature</span><strong>RTHK Featured AI Speaker</strong></div>
+          <div class="credit-item"><span>Community</span><strong>AI Dream Lab (150+) &middot; Trae Fellow</strong></div>
+          <div class="credit-item"><span>Youth Org</span><strong>Hibefriend Founder (20+ Events)</strong></div>
+          <div class="credit-item"><span>Education</span><strong>BA Creative &amp; Prof. Writing, HKBU</strong></div>
+          <div class="credit-item" style="border:none;"><span>Languages</span><strong>Cantonese &middot; English &middot; Mandarin</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      &copy; 2026 Wong Sum Yu, Jenny &middot; Crafted in Hong Kong
+    </div>
+  </section>
+
+  <script>
+    /* ============================================================
+       16 CURATED REAL TRACKS FROM JENNY'S YOUTUBE PLAYLIST (101 TOTAL)
+       Real titles, real YouTube thumbnails, real durations & watch links!
+    ============================================================ */
+    const TRACKS = [
+      { id: "whIkfmfbbT4", title: "《戀愛鈴》AI MV", sub: "Jenny Wong · AI Music Video", dur: "3:01" },
+      { id: "_eohONupg4Q", title: "《Shadow》lyrics by ChatGPT", sub: "Jenny Wong · AI × Songwriting", dur: "1:25" },
+      { id: "tzxq8a7DXrg", title: "《容貌焦慮》", sub: "改自: You First - Jeremy · @song4song._", dur: "3:14" },
+      { id: "i9cNeoljpmg", title: "《IG情歌》", sub: "改自: 泰國情哥 - 黃明志 · @song4song._", dur: "2:42" },
+      { id: "mz3LZoCl-nc", title: "《Single Bell》Rap Version", sub: "Jingle Bells Remix · Cantonese Rap", dur: "3:00" },
+      { id: "Vy5lVhwsmsw", title: "《友誼頌》", sub: "Jenny Wong · Original Cantonese", dur: "3:51" },
+      { id: "QB8d09_Ki2E", title: "《月亮失約了》", sub: "Jenny Wong · @song4song._", dur: "3:37" },
+      { id: "c3mQnC0WSK4", title: "《Y2K》", sub: "Jenny Wong · #Y2K #Rap", dur: "1:55" },
+      { id: "3JgKh0sGLSg", title: "《Really Like You》廣東話改詞版", sub: "Cantonese Lyric Rewrite · @song4song._", dur: "3:02" },
+      { id: "XcZizXCFcR8", title: "《青花瓷》粵語版", sub: "Cantonese Adaptation · @song4song._", dur: "0:42" },
+      { id: "In4SSFCqw0Q", title: "《IG沉船記》2", sub: "Jenny Wong · @song4song._", dur: "3:01" },
+      { id: "7KWJwyTdXBQ", title: "《DREAM》", sub: "Jenny Wong · Original", dur: "3:30" },
+      { id: "U4VHTEYdMAE", title: "《我的mk年代》", sub: "Jenny Wong · Hong Kong Nostalgia", dur: "3:14" },
+      { id: "ue0vUk6dFxE", title: "《淨係想瞓》", sub: "Jenny Wong · @song4song._", dur: "2:25" },
+      { id: "AtqpHud8LFE", title: "《戀愛腦》告白氣球 Remix", sub: "Cantonese Remix · @song4song._", dur: "3:34" },
+      { id: "AhgodOkABg4", title: "《給十年後的自己》", sub: "Jenny Wong · @song4song._", dur: "2:42" }
+    ];
+
+    const N = TRACKS.length;
+    const liked = new Set([0, 1]);
+    const stage = document.getElementById('carouselStage');
+    const wmTop = document.getElementById('wmTop');
+    const wmBot = document.getElementById('wmBot');
+    const counterEl = document.getElementById('trackCounter');
+
+    /* Build Card DOM Once — Animate Continuously via requestAnimationFrame! */
+    const cardEls = TRACKS.map((t, i) => {
+      const el = document.createElement('article');
+      el.className = 'music-card';
+      const thumb = `assets/thumbs/${t.id}.jpg`;
+      const fallback = `https://i.ytimg.com/vi/${t.id}/hqdefault.jpg`;
+      const watch = `https://www.youtube.com/watch?v=${t.id}`;
+      const numStr = String(i + 1).padStart(2, '0');
+      el.innerHTML = `
+        <div class="album-art">
+          <img src="${thumb}" onerror="this.onerror=null;this.src='${fallback}';" referrerpolicy="no-referrer" alt="${t.title}" />
+          <span class="art-index">#${numStr}</span>
+        </div>
+        <h3 class="track-title" title="${t.title}">${t.title}</h3>
+        <p class="track-artist">${t.sub}</p>
+        <div class="prog-bar"><div class="prog-fill"></div></div>
+        <div class="prog-times"><span>0:48</span><span>${t.dur}</span></div>
+        <div class="card-controls" onclick="event.stopPropagation()">
+          <button class="c-icon ${liked.has(i) ? 'liked' : ''}" data-like="${i}" title="Like">&#9829;</button>
+          <button class="c-icon" onclick="nudgeTrack(-1)" title="Previous">&#9198;</button>
+          <button class="c-play" onclick="openVideo(${i})" title="Play on YouTube">&#9654;</button>
+          <button class="c-icon" onclick="nudgeTrack(1)" title="Next">&#9197;</button>
+          <a class="c-icon" href="${watch}" target="_blank" rel="noopener" title="Open on YouTube">&#8599;</a>
+        </div>
+      `;
+      el.addEventListener('click', () => {
+        if (dragMoved) return;
+        const currNearest = Math.round(scrollTarget);
+        const currMod = ((currNearest % N) + N) % N;
+        let diff = i - currMod;
+        if (diff > N / 2) diff -= N;
+        if (diff < -N / 2) diff += N;
+        if (diff === 0) openVideo(i);
+        else scrollTarget = currNearest + diff;
+      });
+      el.querySelector(`[data-like="${i}"]`).addEventListener('click', (e) => {
+        if (liked.has(i)) liked.delete(i); else liked.add(i);
+        e.currentTarget.classList.toggle('liked', liked.has(i));
+      });
+      stage.appendChild(el);
+      return el;
+    });
+
+    /* ============================================================
+       CONTINUOUS 3D PHYSICS ENGINE (Meech213 Float × A24 Diagonal Arc)
+    ============================================================ */
+    let scrollCurrent = 0;
+    let scrollTarget = 0;
+    let snapTimer = null;
+    let mouseNX = 0, mouseNY = 0;
+    let isDragging = false, dragStartX = 0, dragStartTarget = 0, dragMoved = false;
+
+    function scheduleSnap() {
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(() => {
+        scrollTarget = Math.round(scrollTarget);
+      }, 170);
+    }
+
+    function nudgeTrack(delta) {
+      scrollTarget = Math.round(scrollTarget) + delta;
+    }
+
+    /* Smooth Wheel / Trackpad Momentum — Prevent Vertical Page Scroll on Music */
+    window.addEventListener('wheel', (e) => {
+      if (!document.getElementById('page-music').classList.contains('active')) return;
+      if (document.getElementById('ytModal').classList.contains('open')) return;
+      e.preventDefault();
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      scrollTarget += delta * 0.0028;
+      scheduleSnap();
+    }, { passive: false });
+
+    /* Smooth Click-and-Drag / Touch Swipe */
+    const musicWrap = document.getElementById('musicWrap');
+    musicWrap.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a')) return;
+      isDragging = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragStartTarget = scrollTarget;
+      clearTimeout(snapTimer);
+    });
+    window.addEventListener('pointermove', (e) => {
+      mouseNX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseNY = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      scrollTarget = dragStartTarget - dx * 0.0042;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      scrollTarget = Math.round(scrollTarget);
+      setTimeout(() => { dragMoved = false; }, 50);
+    });
+
+    /* Keyboard Arrow Controls */
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (!document.getElementById('page-music').classList.contains('active')) return;
+      if (e.key === 'ArrowRight') nudgeTrack(1);
+      if (e.key === 'ArrowLeft') nudgeTrack(-1);
+    });
+
+    /* 60fps Animation Loop */
+    function animate(now) {
+      scrollCurrent += (scrollTarget - scrollCurrent) * 0.09;
+
+      const activeMod = ((Math.round(scrollCurrent) % N) + N) % N;
+      counterEl.textContent = `${String(activeMod + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+
+      /* Subtle parallax drift on background watermarks */
+      const wmShift = (scrollCurrent * 28) % 240;
+      wmTop.style.transform = `translate3d(${-wmShift * 0.45 - mouseNX * 12}px, ${-mouseNY * 8}px, 0)`;
+      wmBot.style.transform = `translate3d(${wmShift * 0.35 + mouseNX * 10}px, ${mouseNY * 8}px, 0)`;
+
+      /* Position every card continuously along a 3D diagonal orbital arc + Meech213 float */
+      for (let i = 0; i < N; i++) {
+        let d = (i - scrollCurrent) % N;
+        if (d > N / 2) d -= N;
+        if (d < -N / 2) d += N;
+
+        const el = cardEls[i];
+        const absD = Math.abs(d);
+
+        if (absD > 3.2) {
+          el.style.opacity = '0';
+          el.style.pointerEvents = 'none';
+          continue;
+        }
+
+        const isCenter = absD < 0.45;
+        el.classList.toggle('is-active', isCenter);
+
+        /* Organic floating sine wave (Meech213 feel) */
+        const floatY = Math.sin(now * 0.0017 + i * 1.4) * 6.5;
+        const floatRot = Math.cos(now * 0.0013 + i * 1.1) * 0.9;
+
+        /* Curved 3D A24 diagonal orbital path */
+        const x = d * 325;
+        const y = -d * 28 + Math.pow(absD, 1.4) * 14 + floatY;
+        const z = 110 - absD * 175;
+        const rotY = -d * 22 + (isCenter ? mouseNX * 8 : 0);
+        const rotX = (isCenter ? -mouseNY * 6 : 0);
+        const rotZ = -d * 3.8 + floatRot;
+        const scale = Math.max(0.64, 1.04 - absD * 0.14);
+        const opacity = Math.max(0, 1 - Math.max(0, absD - 1.15) * 0.62);
+        const blur = absD > 1.25 ? (absD - 1.25) * 2.2 : 0;
+
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.zIndex = String(Math.round(50 - absD * 10));
+        el.style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
+        el.style.pointerEvents = absD < 2.2 ? 'auto' : 'none';
+
+        if (isCenter) {
+          el.style.setProperty('--mx', `${(mouseNX * 0.5 + 0.5) * 100}%`);
+          el.style.setProperty('--my', `${(mouseNY * 0.5 + 0.5) * 100}%`);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    /* A24 Cinema YouTube Lightbox */
+    function openVideo(i) {
+      const t = TRACKS[i];
+      document.getElementById('ytModalTitle').textContent = `${t.title} — ${t.sub}`;
+      document.getElementById('ytModalLink').href = `https://www.youtube.com/watch?v=${t.id}`;
+      document.getElementById('ytIframe').src = `https://www.youtube-nocookie.com/embed/${t.id}?autoplay=1&rel=0`;
+      document.getElementById('ytModal').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('ytModal').classList.remove('open');
+      document.getElementById('ytIframe').src = '';
+    }
+
+    /* 3D Cursor Tilt on AI Apps Devices */
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const rx = (0.5 - (e.clientY - r.top) / r.height) * 12;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 14;
+        el.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(14px)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+      });
+    });
+
+    /* Page Switching */
+    function showPage(name) {
+      closeModal();
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      document.querySelectorAll('.nav-link[data-page]').forEach(l => l.classList.toggle('active', l.dataset.page === name));
+      document.body.classList.toggle('lock-scroll', name === 'music');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.body.classList.add('lock-scroll');
+  </script>
+</body>
+</html>
