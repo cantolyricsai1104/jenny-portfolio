@@ -1078,7 +1078,7 @@
     }
     .kpi-card.is-dark .kpi-lbl { color: #D4C9BC; }
 
-    /* Draft 1 Bottom Row: Horizontal Scrollable Top 10 Reels */
+    /* Draft 1 Bottom Row: Clean 5x2 Grid Displaying All 10 Reels / Episodes */
     .reels-section {
       position: relative;
       z-index: 3;
@@ -1098,58 +1098,19 @@
       color: var(--muted);
       font-weight: 600;
     }
-    .reels-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .reels-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 15px;
     }
-    .reels-scroll-hint {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-right: 4px;
-    }
-    .reels-arrow-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid rgba(54, 47, 41, 0.22);
-      background: rgba(250, 247, 242, 0.92);
-      color: var(--ink);
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.18s ease;
-    }
-    .reels-arrow-btn:hover {
-      background: var(--espresso);
-      color: #FAF7F2;
-      border-color: var(--espresso);
-    }
-    .reels-track {
-      display: flex;
-      gap: 18px;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      scroll-behavior: smooth;
-      padding: 4px 2px 14px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(54, 47, 41, 0.28) transparent;
-    }
-    .reels-track::-webkit-scrollbar { height: 6px; }
-    .reels-track::-webkit-scrollbar-track { background: transparent; }
-    .reels-track::-webkit-scrollbar-thumb { background: rgba(54, 47, 41, 0.22); border-radius: 999px; }
-    .reels-track::-webkit-scrollbar-thumb:hover { background: rgba(54, 47, 41, 0.4); }
     .reel-frame {
-      flex: 0 0 calc((100% - 54px) / 4);
-      min-width: 220px;
-      scroll-snap-align: start;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       background: rgba(250, 247, 242, 0.96);
       border: 1px solid rgba(54, 47, 41, 0.14);
       border-radius: 16px;
-      padding: 9px 9px 14px;
+      padding: 8px 8px 12px;
       box-shadow: 0 14px 32px rgba(42, 36, 31, 0.06);
       transition: transform 0.28s var(--ease), box-shadow 0.28s ease;
     }
@@ -1159,9 +1120,18 @@
     }
     .reel-media {
       position: relative;
-      aspect-ratio: 9 / 12.2;
+      aspect-ratio: 9 / 11.5;
       border-radius: 11px;
       overflow: hidden;
+      background: #241E1A;
+      margin-bottom: 10px;
+    }
+    .reel-media.is-wide {
+      aspect-ratio: 16 / 10;
+    }
+    .reel-media.is-wide img {
+      object-position: center center;
+    }
       background: #241E1A;
       margin-bottom: 11px;
     }
@@ -1169,7 +1139,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center center;
       display: block;
       transition: transform 0.5s var(--ease);
     }
@@ -1245,7 +1215,7 @@
       .apps-row-top, .apps-row-bot, .about-grid, .social-hero { grid-template-columns: 1fr; }
       .d1-comp { grid-template-columns: 1fr; }
       .d1-portrait { max-width: 180px; }
-      .reel-frame { flex: 0 0 220px; }
+      .reels-grid-5 { grid-template-columns: repeat(2, 1fr); }
       .nav-inner { gap: 14px; }
     }
   </style>
@@ -1263,7 +1233,7 @@
       <span class="nav-sep"></span>
       <button class="nav-link" data-page="apps" onclick="showPage('apps')">AI Apps</button>
       <span class="nav-sep"></span>
-      <button class="nav-link" data-page="social" onclick="showPage('social')">Social</button>
+      <button class="nav-link" data-page="social" onclick="showPage('social')">Media Kit</button>
       <span class="nav-sep"></span>
       <button class="nav-link" data-page="about" onclick="showPage('about')">About</button>
     </nav>
@@ -1286,6 +1256,8 @@
           <a href="https://www.instagram.com/xwxsxyx/" target="_blank" rel="noopener">@xwxsxyx</a>
           &nbsp;&middot;&nbsp; <span data-live-followers-short>42K+</span> Followers &nbsp;&middot;&nbsp;
           <a href="https://www.youtube.com/playlist?list=PLpx2vocKsA0AgmRb8Cbn1pWz3PT84rLvX" target="_blank" rel="noopener">All 101 Songs on YouTube &nearr;</a>
+          &nbsp;&middot;&nbsp;
+          <a href="https://open.spotify.com/artist/4NB6MnJ9Lafmk9COCPxDLC?si=zFUgVaU7SmifnqFhwRYGpw&utm_source=copy-link" target="_blank" rel="noopener">Spotify &nearr;</a>
         </div>
         <div class="scroll-hint">
           <button class="hint-btn" onclick="nudgeTrack(-1)" aria-label="Previous track">&larr;</button>
@@ -1429,16 +1401,17 @@
   </section>
 
   <!-- ============================================================
-       PAGE 2.5: SOCIAL — DRAFT 1 EDITORIAL COMP CARD + 4 VIRAL REELS
+       PAGE 2.5: MEDIA KIT — @SONG4SONG._, @XWXSXYX & PODCAST
   ============================================================ -->
   <section id="page-social" class="page-view">
     <div class="social-wrap">
-      <div class="watermark wm-social">CREATOR // MEDIA KIT</div>
+      <div class="watermark wm-social">MEDIA KIT // CREATOR</div>
 
       <div class="acct-switch-row">
-        <div class="acct-tabs" role="tablist" aria-label="Instagram Accounts">
+        <div class="acct-tabs" role="tablist" aria-label="Creator Channels">
           <button class="acct-tab active" id="tab-song4song" onclick="switchSocial('song4song')">@song4song._ &middot; 33.2K</button>
           <button class="acct-tab" id="tab-xwxsxyx" onclick="switchSocial('xwxsxyx')">@xwxsxyx &middot; 8.9K</button>
+          <button class="acct-tab" id="tab-podcast" onclick="switchSocial('podcast')">Podcast &middot; @jkpodcast_1102</button>
         </div>
         <div class="combined-pill" id="combinedPill">Est. Total Reels Views: <strong>5.0M+</strong></div>
       </div>
@@ -1449,17 +1422,12 @@
         <div class="kpi-grid-2x2" id="kpiGrid"></div>
       </div>
 
-      <!-- Bottom Row: Scrollable Top 10 Most-Viewed & Liked Reels -->
+      <!-- Bottom Row: Clean 5x2 Grid Displaying All 10 Reels / Episodes -->
       <div class="reels-section">
         <div class="reels-head">
           <div class="reels-eyebrow" id="reelsEyebrow">VIRAL HIGHLIGHTS // TOP 10 REELS &middot; @SONG4SONG._</div>
-          <div class="reels-nav">
-            <span class="reels-scroll-hint">Scroll to view all 10</span>
-            <button class="reels-arrow-btn" onclick="scrollReels(-1)" aria-label="Scroll left">&larr;</button>
-            <button class="reels-arrow-btn" onclick="scrollReels(1)" aria-label="Scroll right">&rarr;</button>
-          </div>
         </div>
-        <div class="reels-track" id="reelsGrid"></div>
+        <div class="reels-grid-5" id="reelsGrid"></div>
       </div>
     </div>
   </section>
@@ -1904,15 +1872,19 @@
         handle: "@song4song._",
         portrait: "assets/reels/avatar_song4song.jpg",
         igUrl: "https://www.instagram.com/song4song._/",
+        extraBtn: {
+          label: "Spotify ↗",
+          url: "https://open.spotify.com/artist/4NB6MnJ9Lafmk9COCPxDLC?si=zFUgVaU7SmifnqFhwRYGpw&utm_source=copy-link"
+        },
         rows: [
-          { label: "Channels", val: "@song4song._ · YouTube (101+ Songs) · @cantolyricsai" },
+          { label: "Channels", val: "@song4song._ · Spotify · YouTube (101+ Songs) · @cantolyricsai" },
           { label: "Focus", val: "Cantonese Songwriting · Rap · Lyric Rewrites · AI × Music" },
           { label: "Press & Collabs", val: "SSwagger Future Leaders 2026 🏆 · RTHK · ByteDance Trae Fellow · Global AI Tinkerers #2" }
         ],
         kpis: [
           { val: "33.2K", lbl: "IG Followers", dark: true, tip: "33,239 followers" },
-          { val: "3.64M+", lbl: "Top 10 Reels Views", tip: "Sum of top 10 most-viewed Reels on @song4song._" },
-          { val: "48.6K", lbl: "Top Reel Likes", tip: "Highest liked Reel (579K views)" },
+          { val: "3.16M+", lbl: "Top 10 Reels Views", tip: "Sum of top 10 non-overlapping Reels on @song4song._" },
+          { val: "45.7K", lbl: "Top Reel Likes", tip: "Highest liked Reel (770K views)" },
           { val: "258", lbl: "Posts & Reels" }
         ],
         reels: [
@@ -1925,16 +1897,8 @@
             url: "https://www.instagram.com/song4song._/reel/DP1MsLgCZkE/"
           },
           {
-            title: "當你意識到是最後一次見面",
-            sub: "#02 · 65 Comments · w/ @xwxsxyx",
-            views: "579K Views",
-            likes: "♥ 48.6K",
-            img: "assets/reels/DZmyfT1JIsz.jpg",
-            url: "https://www.instagram.com/song4song._/reel/DZmyfT1JIsz/"
-          },
-          {
             title: "《酒局》Cantonese Rap Remix",
-            sub: "#03 · 83 Comments · Original: 落坊",
+            sub: "#02 · 83 Comments · Original: 落坊",
             views: "502K Views",
             likes: "♥ 25.2K",
             img: "assets/reels/DF-Q2_gSxyp.jpg",
@@ -1942,7 +1906,7 @@
           },
           {
             title: "女仔一定要識得撒嬌嗎？",
-            sub: "#04 · 206 Comments · Viral Reel",
+            sub: "#03 · 206 Comments · Viral Reel",
             views: "463K Views",
             likes: "♥ 27.9K",
             img: "assets/reels/DQO2uDeifcQ.jpg",
@@ -1950,7 +1914,7 @@
           },
           {
             title: "《速食愛情gang》Cantonese Rewrite",
-            sub: "#05 · 107 Comments · Private Party",
+            sub: "#04 · 107 Comments · Private Party",
             views: "438K Views",
             likes: "♥ 26.1K",
             img: "assets/reels/DHYaB0lJRgr.jpg",
@@ -1958,7 +1922,7 @@
           },
           {
             title: "當我不再強迫自己在每個場合都化妝",
-            sub: "#06 · 35 Comments · w/ @xwxsxyx",
+            sub: "#05 · 35 Comments · Self-Acceptance",
             views: "365K Views",
             likes: "♥ 10.8K",
             img: "assets/reels/Db8AeadoJ20.jpg",
@@ -1966,7 +1930,7 @@
           },
           {
             title: "《曖昧のdate》Live Session",
-            sub: "#07 · 35 Comments · Original Trio",
+            sub: "#06 · 35 Comments · Original Trio",
             views: "160K Views",
             likes: "♥ 9.1K",
             img: "assets/reels/DRZZwaCib-O.jpg",
@@ -1974,7 +1938,7 @@
           },
           {
             title: "女仔一定要識得撒嬌嗎？(Pt. 2)",
-            sub: "#08 · 47 Comments · Vocal Cut",
+            sub: "#07 · 47 Comments · Vocal Cut",
             views: "126K Views",
             likes: "♥ 7.2K",
             img: "assets/reels/DQPkXVREofG.jpg",
@@ -1982,7 +1946,7 @@
           },
           {
             title: "粵語填詞AI 0243轉譯器正式上線 ✨",
-            sub: "#09 · 1.2K Comments · Cantolyrics AI",
+            sub: "#08 · 1.2K Comments · Cantolyrics AI",
             views: "122K Views",
             likes: "♥ 4.0K",
             img: "assets/reels/DZcuQBTPxv5.jpg",
@@ -1990,11 +1954,19 @@
           },
           {
             title: "第一次唱廣東話改詞 + 跳舞 XD",
-            sub: "#10 · 12 Comments · 原曲: 一點點",
+            sub: "#09 · 12 Comments · 原曲: 一點點",
             views: "113K Views",
             likes: "♥ 2.5K",
             img: "assets/reels/DQeEKjHkrDd.jpg",
             url: "https://www.instagram.com/song4song._/reel/DQeEKjHkrDd/"
+          },
+          {
+            title: "《分手只需一人同意》x Jenny",
+            sub: "#10 · 47 Comments · Rap Collab",
+            views: "101K Views",
+            likes: "♥ 3.7K",
+            img: "assets/reels/DPwDa0oE12b.jpg",
+            url: "https://www.instagram.com/song4song._/reel/DPwDa0oE12b/"
           }
         ],
         ctaLabel: "Visit @song4song._ ↗"
@@ -2005,8 +1977,8 @@
         portrait: "assets/reels/avatar_xwxsxyx.jpg",
         igUrl: "https://www.instagram.com/xwxsxyx/",
         rows: [
-          { label: "Channels", val: "@xwxsxyx · Podcast @jkpodcast_1102 · @song4song._" },
-          { label: "Focus", val: "Personal Brand · Hong Kong Lifestyle · Stage & Founder Diary" },
+          { label: "Channels", val: "@xwxsxyx · Podcast @jkpodcast_1102" },
+          { label: "Focus", val: "Personal Brand · 共鳴小劇場 · Hong Kong Lifestyle · Stage & Founder Diary" },
           { label: "Community & Press", val: "AI Dream Lab (150+) · Hibefriend (20+ Events) · SSwagger Future Leaders 2026 🏆" }
         ],
         kpis: [
@@ -2098,6 +2070,111 @@
           }
         ],
         ctaLabel: "Visit @xwxsxyx ↗"
+      },
+      podcast: {
+        eyebrow: "PODCAST & INTERVIEWS // 《JK PODCAST》 × 《採訪100個JENNY欣賞的人》",
+        handle: "@jkpodcast_1102",
+        portrait: "assets/podcast/TKiLxUyDTSg.jpg",
+        igUrl: "https://www.youtube.com/playlist?list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV",
+        extraBtn: {
+          label: "《採訪100人》Playlist ↗",
+          url: "https://www.youtube.com/playlist?list=PLpx2vocKsA0Ca8J2EVevczlPgSXtvJIYI"
+        },
+        rows: [
+          { label: "Channels", val: "Podcast @jkpodcast_1102 · YouTube Video Podcasts" },
+          { label: "Series", val: "《JK Podcast》(Co-hosted w/ Kelly) · 《採訪100個Jenny欣賞的人》" },
+          { label: "Topics", val: "Cantonese 0243 & Music · AI × Careers · Founders & Creators" }
+        ],
+        kpis: [
+          { val: "19", lbl: "Video Episodes", dark: true, tip: "9 JK Podcast + 10 Interview episodes on YouTube" },
+          { val: "2", lbl: "Podcast Series" },
+          { val: "9 Eps", lbl: "《JK Podcast》" },
+          { val: "10 Eps", lbl: "《100 Inspiring People》" }
+        ],
+        wideMedia: true,
+        reels: [
+          {
+            title: "0243理論原創者黃志華老師專訪｜拆解廣東歌嘅秘密",
+            sub: "JK Podcast Ep.8 · Cantopop Master",
+            views: "JK Ep.8",
+            likes: "▶ Watch",
+            img: "assets/podcast/nF_B1vjUcTM.jpg",
+            url: "https://www.youtube.com/watch?v=nF_B1vjUcTM&list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV"
+          },
+          {
+            title: "《JK Podcast》Ep.7｜社工會被AI取代嗎？Apple Sir專訪",
+            sub: "JK Podcast Ep.7 · AI & Social Work",
+            views: "JK Ep.7",
+            likes: "▶ Watch",
+            img: "assets/podcast/akfrmwZbJZ4.jpg",
+            url: "https://www.youtube.com/watch?v=akfrmwZbJZ4&list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV"
+          },
+          {
+            title: "獨立歌手 Alfred — 在夢想與現實的夾縫中尋找聲音",
+            sub: "JK Podcast Ep.6 · Indie Singer",
+            views: "JK Ep.6",
+            likes: "▶ Watch",
+            img: "assets/podcast/rFxCbj3F2sk.jpg",
+            url: "https://www.youtube.com/watch?v=rFxCbj3F2sk&list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV"
+          },
+          {
+            title: "【Jenny & Kelly】主持人幕後真心話！成長全紀錄",
+            sub: "JK Podcast Ep.5 · Co-Host Special",
+            views: "JK Ep.5",
+            likes: "▶ Watch",
+            img: "assets/podcast/TKiLxUyDTSg.jpg",
+            url: "https://www.youtube.com/watch?v=TKiLxUyDTSg&list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV"
+          },
+          {
+            title: "【電競職涯】資深電競主持人｜控場藝術到賽事分析",
+            sub: "JK Podcast Ep.4 · Esports Host",
+            views: "JK Ep.4",
+            likes: "▶ Watch",
+            img: "assets/podcast/s8475UJyum0.jpg",
+            url: "https://www.youtube.com/watch?v=s8475UJyum0&list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV"
+          },
+          {
+            title: "【行銷職涯】資深 Digital Marketing 從業員生存之道",
+            sub: "JK Podcast Ep.3 · Marketing",
+            views: "JK Ep.3",
+            likes: "▶ Watch",
+            img: "assets/podcast/iK0jnDHWR7A.jpg",
+            url: "https://www.youtube.com/watch?v=iK0jnDHWR7A&list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV"
+          },
+          {
+            title: "【Fresh Grad】職場小白分享｜CV & 面試小技巧",
+            sub: "JK Podcast Ep.1 · Career Prep",
+            views: "JK Ep.1",
+            likes: "▶ Watch",
+            img: "assets/podcast/EieNLujUHvY.jpg",
+            url: "https://www.youtube.com/watch?v=EieNLujUHvY&list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV"
+          },
+          {
+            title: "《採訪100人》Ep.2 | Alpha《逃出香港》創辦人",
+            sub: "100 Inspiring People · Founder",
+            views: "100人 Ep.2",
+            likes: "▶ Watch",
+            img: "assets/podcast/u7nKd3VRPBg.jpg",
+            url: "https://www.youtube.com/watch?v=u7nKd3VRPBg&list=PLpx2vocKsA0Ca8J2EVevczlPgSXtvJIYI"
+          },
+          {
+            title: "《採訪100人》Ep.1 | Stephen 英譽教育集團創辦人",
+            sub: "100 Inspiring People · Education",
+            views: "100人 Ep.1",
+            likes: "▶ Watch",
+            img: "assets/podcast/3rWy4zwO858.jpg",
+            url: "https://www.youtube.com/watch?v=3rWy4zwO858&list=PLpx2vocKsA0Ca8J2EVevczlPgSXtvJIYI"
+          },
+          {
+            title: "【The Lit Show】Hinnge 的 Hiphop 態度｜Rapper 專訪",
+            sub: "100 Inspiring People · Hip-Hop",
+            views: "Interview",
+            likes: "▶ Watch",
+            img: "assets/podcast/lhfo4sbnU74.jpg",
+            url: "https://www.youtube.com/watch?v=lhfo4sbnU74&list=PLpx2vocKsA0Ca8J2EVevczlPgSXtvJIYI"
+          }
+        ],
+        ctaLabel: "《JK Podcast》Playlist ↗"
       }
     };
 
@@ -2116,18 +2193,13 @@
       return m ? m[1] : null;
     }
 
-    function scrollReels(dir) {
-      const track = document.getElementById('reelsGrid');
-      if (!track) return;
-      track.scrollBy({ left: dir * Math.max(track.clientWidth * 0.72, 260), behavior: 'smooth' });
-    }
-
     function switchSocial(key) {
       const data = SOCIAL_ACCOUNTS[key];
       if (!data) return;
       currentSocialKey = key;
       document.getElementById('tab-song4song').classList.toggle('active', key === 'song4song');
       document.getElementById('tab-xwxsxyx').classList.toggle('active', key === 'xwxsxyx');
+      document.getElementById('tab-podcast').classList.toggle('active', key === 'podcast');
       document.getElementById('reelsEyebrow').textContent = data.eyebrow;
 
       document.getElementById('d1Comp').innerHTML = `
@@ -2143,6 +2215,7 @@
           `).join('')}
           <div class="d1-actions">
             <a href="${data.igUrl}" target="_blank" rel="noopener" class="d1-btn">${data.ctaLabel}</a>
+            ${data.extraBtn ? `<a href="${data.extraBtn.url}" target="_blank" rel="noopener" class="d1-btn d1-btn-ghost">${data.extraBtn.label}</a>` : ''}
             <a href="mailto:wongsumyujenny@gmail.com?subject=Brand%20%2F%20Speaking%20Inquiry%20(${encodeURIComponent(data.handle)})" class="d1-btn d1-btn-ghost">Brand &amp; Speaking Inquiries &nearr;</a>
           </div>
         </div>
@@ -2155,10 +2228,9 @@
         </div>
       `).join('');
 
-      const track = document.getElementById('reelsGrid');
-      track.innerHTML = data.reels.map(r => `
+      document.getElementById('reelsGrid').innerHTML = data.reels.map(r => `
         <a class="reel-frame" href="${r.url}" target="_blank" rel="noopener">
-          <div class="reel-media">
+          <div class="reel-media ${data.wideMedia ? 'is-wide' : ''}">
             <img src="${r.img}" alt="${r.title}" ${r.pos ? `style="object-position:${r.pos};"` : ''} />
             <span class="reel-badge">&#9654; ${r.views}</span>
             <span class="reel-badge reel-badge-like">${r.likes}</span>
@@ -2169,22 +2241,8 @@
           </div>
         </a>
       `).join('');
-      track.scrollLeft = 0;
     }
     switchSocial('song4song');
-
-    /* Allow vertical mouse wheel on the Top 10 Reels strip to scroll horizontally */
-    document.getElementById('reelsGrid').addEventListener('wheel', (e) => {
-      const el = e.currentTarget;
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) {
-        const atStart = el.scrollLeft <= 1 && e.deltaY < 0;
-        const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 && e.deltaY > 0;
-        if (!atStart && !atEnd) {
-          e.preventDefault();
-          el.scrollLeft += e.deltaY;
-        }
-      }
-    }, { passive: false });
 
     /* Real-Time Instagram Stats Hydration via Vercel Serverless API (/api/ig-stats) */
     (async function loadLiveIgStats() {
@@ -2268,13 +2326,16 @@
     }
     document.body.classList.add('lock-scroll');
 
-    /* Support direct deep links (#social, #social-xwxsxyx, #apps, #about) */
+    /* Support direct deep links (#mediakit, #social, #social-xwxsxyx, #podcast, #apps, #about) */
     (function applyInitialHash() {
       const h = (location.hash || '').replace('#', '').toLowerCase();
-      if (h === 'social-xwxsxyx') {
+      if (h === 'social-xwxsxyx' || h === 'xwxsxyx') {
         switchSocial('xwxsxyx');
         showPage('social', true);
-      } else if (h === 'social' || h === 'social-song4song') {
+      } else if (h === 'podcast') {
+        switchSocial('podcast');
+        showPage('social', true);
+      } else if (h === 'social' || h === 'social-song4song' || h === 'mediakit' || h === 'media-kit') {
         switchSocial('song4song');
         showPage('social', true);
       } else if (h === 'apps' || h === 'about') {
