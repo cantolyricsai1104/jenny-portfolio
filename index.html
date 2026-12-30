@@ -918,6 +918,9 @@
       box-shadow: 0 6px 18px rgba(36, 31, 27, 0.22);
     }
     .combined-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 0.75rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -929,6 +932,19 @@
       border: 1px solid var(--hairline);
     }
     .combined-pill strong { color: var(--ink); }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2f8f5b;
+      box-shadow: 0 0 0 0 rgba(47, 143, 91, 0.55);
+      animation: livePulse 2.2s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(47, 143, 91, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(47, 143, 91, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(47, 143, 91, 0); }
+    }
 
     /* Draft 1 Top Row: Structured Editorial Comp Card (Left) + 2x2 KPI Cards (Right) */
     .social-hero {
@@ -1216,7 +1232,7 @@
           <a href="https://www.instagram.com/song4song._/" target="_blank" rel="noopener">@song4song._</a>
           &nbsp;&middot;&nbsp;
           <a href="https://www.instagram.com/xwxsxyx/" target="_blank" rel="noopener">@xwxsxyx</a>
-          &nbsp;&middot;&nbsp; 42K+ Followers &nbsp;&middot;&nbsp;
+          &nbsp;&middot;&nbsp; <span data-live-followers-short>42K+</span> Followers &nbsp;&middot;&nbsp;
           <a href="https://www.youtube.com/playlist?list=PLpx2vocKsA0AgmRb8Cbn1pWz3PT84rLvX" target="_blank" rel="noopener">All 101 Songs on YouTube &nearr;</a>
         </div>
         <div class="scroll-hint">
@@ -1372,7 +1388,7 @@
           <button class="acct-tab active" id="tab-song4song" onclick="switchSocial('song4song')">@song4song._ &middot; 33.2K</button>
           <button class="acct-tab" id="tab-xwxsxyx" onclick="switchSocial('xwxsxyx')">@xwxsxyx &middot; 8.9K</button>
         </div>
-        <div class="combined-pill">Combined IG Network: <strong>42.1K+ Followers</strong> &middot; <strong>351 Posts</strong></div>
+        <div class="combined-pill" id="combinedPill">Combined IG Network: <strong>42.1K+ Followers</strong> &middot; <strong>351 Posts</strong></div>
       </div>
 
       <!-- Top Row: Editorial Comp Card (Left) + 2x2 KPI Grid (Right) -->
@@ -1400,12 +1416,12 @@
   <section id="page-about" class="page-view">
     <div class="about-wrap">
       <div style="font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;">Hong Kong &middot; AI Product Builder &amp; Cantonese Songwriter</div>
-      <h1 class="about-title">Building AI products from 0 &rarr; 1, and writing 101+ Cantonese songs for 42K+ people.</h1>
+      <h1 class="about-title">Building AI products from 0 &rarr; 1, and writing 101+ Cantonese songs for <span data-live-followers-short>42K+</span> people.</h1>
 
       <div class="about-grid">
         <div>
           <p style="font-size:0.98rem; line-height:1.72; color:var(--ink); margin:0 0 22px;">
-            Hi, I&rsquo;m <strong>Jenny Wong</strong> &mdash; a Hong Kong AI product builder and Cantonese songwriter turning code and culture into things people actually love. I&rsquo;ve shipped <strong>4 live web &amp; iOS apps</strong> (including <strong>Cantolyrics AI</strong> with <strong>2,500+ users</strong> at $0 ad spend), released <strong>101+ songs</strong> for <strong>42K+ followers (1.8M+ views)</strong>, and been featured on <strong>RTHK</strong> as a <strong>Global AI Tinkerers Runner-Up</strong>.
+            Hi, I&rsquo;m <strong>Jenny Wong</strong> &mdash; a Hong Kong AI product builder and Cantonese songwriter turning code and culture into things people actually love. I&rsquo;ve shipped <strong>4 live web &amp; iOS apps</strong> (including <strong>Cantolyrics AI</strong> with <strong>2,500+ users</strong> at $0 ad spend), released <strong>101+ songs</strong> for <strong><span data-live-followers-short>42K+</span> followers (1.8M+ views)</strong>, and been featured on <strong>RTHK</strong> as a <strong>Global AI Tinkerers Runner-Up</strong>.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <a href="assets/Jenny_Wong_CV.pdf" target="_blank" class="launch-btn" style="padding:9px 18px; background:var(--espresso); color:#FAF7F2; border-color:var(--espresso);">Download Resume (PDF) &nearr;</a>
@@ -1928,9 +1944,25 @@
       }
     };
 
+    let currentSocialKey = 'song4song';
+
+    function formatCompact(n) {
+      if (typeof n !== 'number' || !isFinite(n)) return '';
+      if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (n >= 10000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+      return n.toLocaleString();
+    }
+
+    function extractIgCode(url) {
+      const m = String(url || '').match(/\/(?:p|reel|tv)\/([^/?#]+)/i);
+      return m ? m[1] : null;
+    }
+
     function switchSocial(key) {
       const data = SOCIAL_ACCOUNTS[key];
       if (!data) return;
+      currentSocialKey = key;
       document.getElementById('tab-song4song').classList.toggle('active', key === 'song4song');
       document.getElementById('tab-xwxsxyx').classList.toggle('active', key === 'xwxsxyx');
       document.getElementById('reelsEyebrow').textContent = data.eyebrow;
@@ -1954,7 +1986,7 @@
       `;
 
       document.getElementById('kpiGrid').innerHTML = data.kpis.map(k => `
-        <div class="kpi-card ${k.dark ? 'is-dark' : ''}">
+        <div class="kpi-card ${k.dark ? 'is-dark' : ''}" ${k.tip ? `title="${k.tip}"` : ''}>
           <div class="kpi-val">${k.val}</div>
           <div class="kpi-lbl">${k.lbl}</div>
         </div>
@@ -1974,6 +2006,72 @@
       `).join('');
     }
     switchSocial('song4song');
+
+    /* Real-Time Instagram Stats Hydration via Vercel Serverless API (/api/ig-stats) */
+    (async function loadLiveIgStats() {
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      try {
+        const res = await fetch('/api/ig-stats');
+        if (!res.ok) return;
+        const payload = await res.json();
+        if (!payload || !payload.accounts) return;
+
+        const s = payload.accounts.song4song;
+        const x = payload.accounts.xwxsxyx;
+        const combinedCount = payload.combined && payload.combined.followers_count;
+        const combinedPosts = payload.combined && payload.combined.media_count;
+        const combinedStr = formatCompact(combinedCount) + '+';
+        const combinedShort = Math.floor(combinedCount / 1000) + 'K+';
+
+        if (s && typeof s.followers_count === 'number') {
+          const sFmt = formatCompact(s.followers_count);
+          SOCIAL_ACCOUNTS.song4song.kpis[0].val = sFmt;
+          SOCIAL_ACCOUNTS.song4song.kpis[0].tip = `${s.followers_count.toLocaleString()} followers`;
+          SOCIAL_ACCOUNTS.song4song.kpis[2].val = s.media_count.toLocaleString();
+          document.getElementById('tab-song4song').innerHTML = `@song4song._ &middot; ${sFmt}`;
+        }
+
+        if (x && typeof x.followers_count === 'number') {
+          const xFmt = formatCompact(x.followers_count);
+          SOCIAL_ACCOUNTS.xwxsxyx.kpis[0].val = xFmt;
+          SOCIAL_ACCOUNTS.xwxsxyx.kpis[0].tip = `${x.followers_count.toLocaleString()} followers`;
+          SOCIAL_ACCOUNTS.xwxsxyx.kpis[1].val = x.media_count.toLocaleString();
+          SOCIAL_ACCOUNTS.xwxsxyx.kpis[2].val = combinedStr;
+          SOCIAL_ACCOUNTS.xwxsxyx.kpis[2].tip = `${combinedCount.toLocaleString()} combined IG followers`;
+          document.getElementById('tab-xwxsxyx').innerHTML = `@xwxsxyx &middot; ${xFmt}`;
+        }
+
+        /* Refresh live likes on featured Reels if Meta returned their shortcode */
+        const mergedMedia = Object.assign({}, (s && s.mediaByCode) || {}, (x && x.mediaByCode) || {});
+        ['song4song', 'xwxsxyx'].forEach(acctKey => {
+          SOCIAL_ACCOUNTS[acctKey].reels.forEach(reel => {
+            const code = extractIgCode(reel.url);
+            const liveItem = code && mergedMedia[code];
+            if (liveItem && typeof liveItem.like_count === 'number') {
+              reel.badge = `♥ ${formatCompact(liveItem.like_count)} Likes`;
+            }
+          });
+        });
+
+        /* Update Combined IG Pill + subtle green Live Sync indicator */
+        const pill = document.getElementById('combinedPill');
+        if (pill && combinedCount) {
+          const liveBadge = payload.live ? '<span class="live-dot" title="Synced live with Meta Instagram API"></span>Live · ' : '';
+          pill.innerHTML = `${liveBadge}Combined IG: <strong>${combinedStr} Followers</strong> &middot; <strong>${combinedPosts.toLocaleString()} Posts</strong>`;
+        }
+
+        /* Keep Music & About totals synced automatically */
+        if (combinedCount) {
+          document.querySelectorAll('[data-live-followers-short]').forEach(el => {
+            el.textContent = combinedShort;
+          });
+        }
+
+        switchSocial(currentSocialKey);
+      } catch (_) {
+        // Silent graceful fallback to static verified metrics
+      }
+    })();
 
     /* Page Switching — Three.js 3D background ONLY active on About page */
     function showPage(name, skipHash) {
