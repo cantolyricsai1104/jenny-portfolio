@@ -408,6 +408,79 @@
       color: var(--ink);
       font-weight: 600;
     }
+    .tracklist-btn {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid rgba(54, 47, 41, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.48);
+      transition: all 0.16s ease;
+    }
+    .tracklist-btn:hover { background: var(--espresso); color: #FAF7F2; border-color: var(--espresso); }
+
+    /* Sleek Tracklist Search & Jump Drawer */
+    .tl-drawer {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      width: min(520px, calc(100vw - 32px));
+      max-height: min(440px, 60svh);
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(54, 47, 41, 0.2);
+      border-radius: 18px;
+      box-shadow: 0 28px 68px rgba(36, 31, 27, 0.22);
+      z-index: 260;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .tl-drawer.open { display: flex; animation: fadeUp 0.22s var(--ease); }
+    .tl-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .tl-search {
+      flex: 1;
+      border: 1px solid rgba(54, 47, 41, 0.2);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      background: #FFF;
+      color: var(--ink);
+      outline: none;
+    }
+    .tl-search:focus { border-color: var(--espresso); }
+    .tl-list {
+      overflow-y: auto;
+      flex: 1;
+      padding: 6px;
+    }
+    .tl-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 0.83rem;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .tl-item:hover, .tl-item.active { background: var(--espresso); color: #FAF7F2; }
+    .tl-item .tl-num { font-size: 0.72rem; opacity: 0.65; font-variant-numeric: tabular-nums; min-width: 26px; }
+    .tl-item .tl-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tl-item .tl-dur { font-size: 0.72rem; opacity: 0.68; font-variant-numeric: tabular-nums; }
 
     /* 3D Card-Flip-to-Landscape ("打橫") YouTube Player */
     .yt-backdrop {
@@ -856,11 +929,21 @@
         </div>
         <div class="scroll-hint">
           <button class="hint-btn" onclick="nudgeTrack(-1)" aria-label="Previous track">&larr;</button>
-          <span class="track-counter" id="trackCounter">01 / 16</span>
-          <span>Scroll or Drag to Spin &middot; Click &#9654; to Play</span>
+          <span class="track-counter" id="trackCounter">01 / 94</span>
+          <button class="tracklist-btn" id="tracklistBtn" onclick="toggleTracklist()">Tracklist (94) &#9662;</button>
+          <span>Scroll or Drag &middot; Click &#9654; to Play</span>
           <button class="hint-btn" onclick="nudgeTrack(1)" aria-label="Next track">&rarr;</button>
         </div>
       </div>
+    </div>
+
+    <!-- Tracklist Search & Jump Popover -->
+    <div class="tl-drawer" id="tlDrawer" onclick="event.stopPropagation()">
+      <div class="tl-top">
+        <input type="text" class="tl-search" id="tlSearch" placeholder="Search 94 Cantonese songs &amp; raps..." oninput="renderTracklist(this.value)" />
+        <button class="tracklist-btn" onclick="toggleTracklist()">Close &times;</button>
+      </div>
+      <div class="tl-list" id="tlList"></div>
     </div>
   </section>
 
@@ -1026,8 +1109,8 @@
 
   <script>
     /* ============================================================
-       16 CURATED REAL TRACKS FROM JENNY'S YOUTUBE PLAYLIST (101 TOTAL)
-       Real titles, real YouTube thumbnails, real durations & watch links!
+       94 CLEAN TRACKS FROM JENNY'S YOUTUBE PLAYLIST (HR-SAFE CURATION)
+       Best 16 featured first, followed by all 78 remaining clean songs!
     ============================================================ */
     const TRACKS = [
       { id: "whIkfmfbbT4", title: "《戀愛鈴》AI MV", sub: "Jenny Wong · AI Music Video", dur: "3:01" },
@@ -1045,7 +1128,85 @@
       { id: "U4VHTEYdMAE", title: "《我的mk年代》", sub: "Jenny Wong · Hong Kong Nostalgia", dur: "3:14" },
       { id: "ue0vUk6dFxE", title: "《淨係想瞓》", sub: "Jenny Wong · @song4song._", dur: "2:25" },
       { id: "AtqpHud8LFE", title: "《戀愛腦》告白氣球 Remix", sub: "Cantonese Remix · @song4song._", dur: "3:34" },
-      { id: "AhgodOkABg4", title: "《給十年後的自己》", sub: "Jenny Wong · @song4song._", dur: "2:42" }
+      { id: "AhgodOkABg4", title: "《給十年後的自己》", sub: "Jenny Wong · @song4song._", dur: "2:42" },
+      { id: "vo4VPVGBHZo", title: "《爛好人Yesman》", sub: "Jenny Wong · @song4song._", dur: "2:18" },
+      { id: "JGUZTz0adCc", title: "小清新MV (Kelly & Jenny)", sub: "Cover MV · @song4song._", dur: "3:36" },
+      { id: "Z0rnLxnzPdA", title: "《3D男孩想要愛》 (Bootleg)", sub: "Jenny Wong · Remix", dur: "1:58" },
+      { id: "JhudAnYilnk", title: "《結束了》", sub: "Jenny Wong · @song4song._", dur: "2:09" },
+      { id: "SAAQVfDAezw", title: "《白衣少年》", sub: "Jenny Wong · @song4song._", dur: "3:10" },
+      { id: "dqpElMbnXV8", title: "《電話詐騙》廣東話版", sub: "Cantonese Rap · @song4song._", dur: "0:53" },
+      { id: "hIBqgCi206w", title: "《杜拜 (杜絕拜年)》", sub: "Jenny Wong · Cantonese Rap", dur: "3:26" },
+      { id: "WE84CVf0xTY", title: "《怎樣才是愛一個人》", sub: "Jenny Wong · @song4song._", dur: "4:23" },
+      { id: "3vN8nY5EvlM", title: "左肩 Cover", sub: "Vocal Cover · @song4song._", dur: "3:23" },
+      { id: "WPvCiidvYfI", title: "《詐騙夠未》", sub: "Jenny Wong · Cantonese Rap", dur: "1:22" },
+      { id: "0eqyHCmqJ1M", title: "《姐姐 今夜我不關心人類 我只想你》", sub: "Jenny Wong · @song4song._", dur: "2:02" },
+      { id: "4dZ4S_8p1wA", title: "《阿茲海默的少年》", sub: "Jenny Wong · @song4song._", dur: "3:48" },
+      { id: "JG8uLm4Hy1U", title: "《容貌焦慮》Original Cut", sub: "Jenny Wong · @song4song._", dur: "2:52" },
+      { id: "HQo0iQMtqEU", title: "Say Yes Remix MV (Cnga & Jenny)", sub: "Music Video · @song4song._", dur: "3:40" },
+      { id: "1OYITVFBQhI", title: "《Kenny Ball》", sub: "Jenny Wong · @song4song._", dur: "2:51" },
+      { id: "kamiPe_yep0", title: "《？？？》ft. 高登神獸", sub: "Jenny Wong · Collab", dur: "3:37" },
+      { id: "1IRKPp-t9Bg", title: "《邱比特之箭》", sub: "Jenny Wong · @song4song._", dur: "2:57" },
+      { id: "0Bup8QGzMv4", title: "虛偽派 (低調系改)", sub: "Cantonese Rewrite · @song4song._", dur: "3:38" },
+      { id: "kF8F-OcksLw", title: "《負卿》一個和尚和紅衣女子的故事", sub: "Storytelling · @song4song._", dur: "3:59" },
+      { id: "g8dwT8kN3no", title: "《速食愛情gang》", sub: "Original: Private Party · @song4song._", dur: "2:56" },
+      { id: "TzpXePoLcvs", title: "《思念無聲》", sub: "Beat: July - Fly a Letter to the Wind", dur: "4:04" },
+      { id: "_laetMFLwO4", title: "《898》", sub: "Jenny Wong · @song4song._", dur: "3:23" },
+      { id: "kxgVcCjB91w", title: "《Virtual love》", sub: "Jenny Wong · @song4song._", dur: "3:05" },
+      { id: "nhJ--gfAAws", title: "《暗戀》", sub: "原曲: Everybody Dies in Their Nightmares", dur: "1:17" },
+      { id: "TFtflzu-nYw", title: "《Freerider》", sub: "原曲: 潮共 · Cantonese Rap", dur: "1:45" },
+      { id: "p3dQ-EaRstA", title: "《難道喜歡天蠍座》", sub: "原曲: 難道喜歡處女座 · @song4song._", dur: "3:06" },
+      { id: "dYxjmibszyQ", title: "《EB's policy》", sub: "Jenny Wong · @song4song._", dur: "2:58" },
+      { id: "C5KZThfzIIM", title: "《Your Face Your Fate》", sub: "Jenny Wong · @song4song._", dur: "3:06" },
+      { id: "SeUdQwNmqfk", title: "《廣東話》", sub: "Jenny Wong · Cantonese", dur: "1:20" },
+      { id: "ph5Q1LtoPLA", title: "《A0 vs A100》", sub: "Jenny Wong · @song4song._", dur: "1:11" },
+      { id: "t0eT76m5wRg", title: "《酒局》改自落坊", sub: "Jenny Wong · Cantonese Rewrite", dur: "3:13" },
+      { id: "2cvnxIiW4uE", title: "《曖昧のdate》", sub: "Jenny Wong · @song4song._", dur: "2:40" },
+      { id: "8tUkucBM1bA", title: "《戀愛鈴》", sub: "Jenny Wong · Original", dur: "3:24" },
+      { id: "OH3T5-PKAIc", title: "《The Show》Lenka Cover", sub: "Vocal Cover · @song4song._", dur: "2:17" },
+      { id: "0dJ3XPN-3hE", title: "《病嬌之歌》", sub: "Jenny Wong · @song4song._", dur: "2:49" },
+      { id: "LgHfhsDi3fQ", title: "糟糕 我陷得比你早 你愛得比我少", sub: "Short Cut · @song4song._", dur: "0:28" },
+      { id: "R3cS9ifDs3M", title: "和8年前的自己合唱《有點甜》", sub: "Duet · @song4song._", dur: "3:28" },
+      { id: "HGE3FOME8wk", title: "《負評天使同惡魔》", sub: "Jenny Wong · @song4song._", dur: "2:20" },
+      { id: "_gix1QV7IeY", title: "《斑馬 斑馬》Cover", sub: "Vocal Cover · @song4song._", dur: "2:23" },
+      { id: "uzLNH1O9RDU", title: "《不合格孩子》", sub: "改自《爸爸爸爸我愛你》· @song4song._", dur: "3:31" },
+      { id: "4m5mge8-yog", title: "Like I Do Remix |《陪我等到尾班車》", sub: "Cantonese Remix · @song4song._", dur: "2:30" },
+      { id: "jUZOyBPeopY", title: "《自作多情》改", sub: "Cantonese Rewrite · @song4song._", dur: "5:20" },
+      { id: "pGMcl3RrEDM", title: "《酒局》", sub: "Jenny Wong · @song4song._", dur: "3:12" },
+      { id: "SAaDkTHKdlE", title: "《Last Xmas》", sub: "Christmas Special · @song4song._", dur: "3:05" },
+      { id: "mYpG7-PjKJo", title: "《分分鐘需要你》Cover", sub: "Cantopop Cover · @song4song._", dur: "1:50" },
+      { id: "CC4SYQOdhyU", title: "《陪我等到尾班車》MV", sub: "Music Video · @song4song._", dur: "2:30" },
+      { id: "X1ceFEaxmsw", title: "《我喜歡你雖然你是天蠍座》", sub: "Jenny Wong · @song4song._", dur: "3:01" },
+      { id: "i4tQID1cduQ", title: "《Y2K》Rap Cut", sub: "Jenny Wong · #y2k #rap", dur: "1:38" },
+      { id: "tNHR_hbcq1Y", title: "《E先生與I小姐》", sub: "Jenny Wong · @song4song._", dur: "3:13" },
+      { id: "4NhVCcJNCGY", title: "《送給我學生的歌》", sub: "Jenny Wong · Original", dur: "3:43" },
+      { id: "4qXOfTiW2_E", title: "《傳銷老千》改自《瞎妹》", sub: "Anti-Scam Cantonese Rap", dur: "1:43" },
+      { id: "TEAfY42yVjo", title: "《賭徒的自白》", sub: "Jenny Wong · Storytelling", dur: "4:19" },
+      { id: "6dFYvSLMLz4", title: "《速食愛情gang》Full Ver.", sub: "Original: Private Party", dur: "3:01" },
+      { id: "lEuGKp25tHE", title: "《曖昧のdate》(Subtitled)", sub: "Jenny Wong · @song4song._", dur: "2:40" },
+      { id: "T_0HdSvynxY", title: "《情人咒》", sub: "Jenny Wong · @song4song._", dur: "3:02" },
+      { id: "ccf53eFQ5jg", title: "《電話詐騙》Call Center Remix", sub: "#hkrap · @song4song._", dur: "0:52" },
+      { id: "h8C87umwmqc", title: "《我冇醉》", sub: "Jenny Wong · @song4song._", dur: "3:11" },
+      { id: "ErI9xZlSi9g", title: "《人比黃花瘦》", sub: "Jenny Wong · @song4song._", dur: "2:31" },
+      { id: "Quwjrhnx-pw", title: "《負卿》原曲: 牽絲戲", sub: "Cantonese Adaptation · @song4song._", dur: "2:59" },
+      { id: "lH2H5o-UoSA", title: "《卻把青梅嗅》", sub: "Jenny Wong · @song4song._", dur: "1:42" },
+      { id: "QyrOLzrNNuE", title: "《曖昧のdate》Studio Cut", sub: "Jenny Wong · @song4song._", dur: "2:31" },
+      { id: "f1z2_MCodjA", title: "Say Yes Remix Cover", sub: "Vocal Cover · @song4song._", dur: "3:34" },
+      { id: "Eo9gFLXGzYQ", title: "《IG沉船記》", sub: "Jenny Wong · @song4song._", dur: "2:16" },
+      { id: "nyy3ngaRcws", title: "《思念無聲》Vocal Ver.", sub: "Jenny Wong · @song4song._", dur: "3:25" },
+      { id: "FTH-gNVR5zI", title: "《戀愛腦》", sub: "Jenny Wong · @song4song._", dur: "2:51" },
+      { id: "LEGeaib7Xm4", title: "《跳樓機》Remix", sub: "Cantonese Remix · @song4song._", dur: "1:03" },
+      { id: "S5jnLKqssa8", title: "《IG沉船記》Full Ver.", sub: "Jenny Wong · @song4song._", dur: "3:15" },
+      { id: "Xu0YnQ8bYNE", title: "《戀愛鈴》+《單身的原因》", sub: "Medley · @song4song._", dur: "3:20" },
+      { id: "g2FNmZxqYoo", title: "《同Best friend絕交》", sub: "Jenny Wong · @song4song._", dur: "1:58" },
+      { id: "RqHTJsvPClU", title: "《他與我在自修室》", sub: "Jenny Wong · @song4song._", dur: "1:59" },
+      { id: "ohnjELk4bGE", title: "《跟悲傷結了帳》Remix", sub: "Cantonese Remix · @song4song._", dur: "3:02" },
+      { id: "HkXswvw6VbQ", title: "女仔一定要識撒嬌咩", sub: "Jenny Wong · @song4song._", dur: "3:02" },
+      { id: "F9ImzafYcTM", title: "每碌一次我哋嘅對話紀錄，就好似重新愛多一次", sub: "Jenny Wong · @song4song._", dur: "3:02" },
+      { id: "5G2dofqaDgo", title: "《容貌焦慮》Live 版", sub: "Live Session · @song4song._", dur: "3:03" },
+      { id: "GL8zY_-GQBk", title: "《酒局》Original: Private Party", sub: "Cantonese Rewrite · @song4song._", dur: "3:02" },
+      { id: "asyHEAutKos", title: "《Your Face Your Fate》Ver. 2", sub: "Jenny Wong · @song4song._", dur: "3:05" },
+      { id: "YsDZwRbnAGw", title: "戀愛六個階段", sub: "Jenny Wong · @song4song._", dur: "3:01" },
+      { id: "rz7I3e-p7R4", title: "《友誼頌》Studio Ver.", sub: "Jenny Wong · @song4song._", dur: "3:02" }
     ];
 
     const N = TRACKS.length;
@@ -1055,7 +1216,7 @@
     const wmBot = document.getElementById('wmBot');
     const counterEl = document.getElementById('trackCounter');
 
-    /* Build Card DOM Once — Animate Continuously via requestAnimationFrame! */
+    /* Build Card DOM Once — Lazy-Load Local HD Thumbnails Only Near Viewport! */
     const cardEls = TRACKS.map((t, i) => {
       const el = document.createElement('article');
       el.className = 'music-card';
@@ -1066,7 +1227,7 @@
       el.innerHTML = `
         <div class="card-front">
           <div class="album-art">
-            <img src="${thumb}" onerror="this.onerror=null;this.src='${fallback}';" referrerpolicy="no-referrer" alt="${t.title}" />
+            <img data-src="${thumb}" onerror="this.onerror=null;this.src='${fallback}';" referrerpolicy="no-referrer" alt="${t.title}" />
             <span class="art-index">#${numStr}</span>
           </div>
           <h3 class="track-title" title="${t.title}">${t.title}</h3>
@@ -1100,6 +1261,41 @@
       return el;
     });
 
+    /* Tracklist Search & Jump Popover */
+    function renderTracklist(query = '') {
+      const q = query.trim().toLowerCase();
+      const activeMod = ((Math.round(scrollTarget) % N) + N) % N;
+      const list = document.getElementById('tlList');
+      list.innerHTML = TRACKS
+        .map((t, i) => ({ t, i }))
+        .filter(({ t }) => !q || t.title.toLowerCase().includes(q) || t.sub.toLowerCase().includes(q))
+        .map(({ t, i }) => `
+          <button class="tl-item ${i === activeMod ? 'active' : ''}" onclick="jumpToTrack(${i})">
+            <span class="tl-num">#${String(i + 1).padStart(2, '0')}</span>
+            <span class="tl-name">${t.title}</span>
+            <span class="tl-dur">${t.dur}</span>
+          </button>
+        `).join('');
+    }
+    function toggleTracklist() {
+      const drawer = document.getElementById('tlDrawer');
+      const willOpen = !drawer.classList.contains('open');
+      drawer.classList.toggle('open', willOpen);
+      if (willOpen) {
+        renderTracklist(document.getElementById('tlSearch').value);
+        document.getElementById('tlSearch').focus();
+      }
+    }
+    function jumpToTrack(i) {
+      const currNearest = Math.round(scrollTarget);
+      const currMod = ((currNearest % N) + N) % N;
+      let diff = i - currMod;
+      if (diff > N / 2) diff -= N;
+      if (diff < -N / 2) diff += N;
+      scrollTarget = currNearest + diff;
+      document.getElementById('tlDrawer').classList.remove('open');
+    }
+
     /* ============================================================
        CONTINUOUS 3D PHYSICS ENGINE (Meech213 Float × A24 Diagonal Arc)
     ============================================================ */
@@ -1124,6 +1320,7 @@
     window.addEventListener('wheel', (e) => {
       if (!document.getElementById('page-music').classList.contains('active')) return;
       if (document.getElementById('ytModal').classList.contains('open')) return;
+      if (e.target.closest('#tlDrawer')) return;
       e.preventDefault();
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       scrollTarget += delta * 0.0028;
@@ -1157,7 +1354,8 @@
 
     /* Keyboard Arrow Controls */
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeModal(); closeAppPreview(); return; }
+      if (e.key === 'Escape') { closeModal(); closeAppPreview(); document.getElementById('tlDrawer').classList.remove('open'); return; }
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
       if (!document.getElementById('page-music').classList.contains('active')) return;
       if (e.key === 'ArrowRight') nudgeTrack(1);
       if (e.key === 'ArrowLeft') nudgeTrack(-1);
@@ -1184,6 +1382,13 @@
         const el = cardEls[i];
         const absD = Math.abs(d);
 
+        if (absD < 4.5) {
+          const img = el.querySelector('img[data-src]');
+          if (img && !img.dataset.loaded) {
+            img.src = img.dataset.src;
+            img.dataset.loaded = '1';
+          }
+        }
         if (absD > 2.5) {
           el.style.visibility = 'hidden';
           el.style.pointerEvents = 'none';
