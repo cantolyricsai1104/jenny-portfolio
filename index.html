@@ -1120,20 +1120,14 @@
     }
     .reel-media {
       position: relative;
-      aspect-ratio: 9 / 11.5;
+      aspect-ratio: 1 / 1;
       border-radius: 11px;
       overflow: hidden;
       background: #241E1A;
       margin-bottom: 10px;
     }
     .reel-media.is-wide {
-      aspect-ratio: 16 / 10;
-    }
-    .reel-media.is-wide img {
-      object-position: center center;
-    }
-      background: #241E1A;
-      margin-bottom: 11px;
+      aspect-ratio: 16 / 9;
     }
     .reel-media img {
       width: 100%;
@@ -1146,23 +1140,23 @@
     .reel-frame:hover .reel-media img { transform: scale(1.05); }
     .reel-badge {
       position: absolute;
-      top: 9px;
-      left: 9px;
+      top: 7px;
+      left: 7px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
+      gap: 3px;
+      padding: 3px 7px;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.61rem;
       font-weight: 600;
       color: #FAF7F2;
-      background: rgba(24, 19, 15, 0.74);
+      background: rgba(24, 19, 15, 0.76);
       backdrop-filter: blur(8px);
     }
     .reel-badge-like {
       left: auto;
-      right: 9px;
-      background: rgba(54, 47, 41, 0.72);
+      right: 7px;
+      background: rgba(54, 47, 41, 0.74);
     }
     .reel-caption {
       padding: 0 5px;
@@ -1411,7 +1405,7 @@
         <div class="acct-tabs" role="tablist" aria-label="Creator Channels">
           <button class="acct-tab active" id="tab-song4song" onclick="switchSocial('song4song')">@song4song._ &middot; 33.2K</button>
           <button class="acct-tab" id="tab-xwxsxyx" onclick="switchSocial('xwxsxyx')">@xwxsxyx &middot; 8.9K</button>
-          <button class="acct-tab" id="tab-podcast" onclick="switchSocial('podcast')">Podcast &middot; @jkpodcast_1102</button>
+          <button class="acct-tab" id="tab-podcast" onclick="switchSocial('podcast')">Podcast</button>
         </div>
         <div class="combined-pill" id="combinedPill">Est. Total Reels Views: <strong>5.0M+</strong></div>
       </div>
@@ -1428,6 +1422,31 @@
           <div class="reels-eyebrow" id="reelsEyebrow">VIRAL HIGHLIGHTS // TOP 10 REELS &middot; @SONG4SONG._</div>
         </div>
         <div class="reels-grid-5" id="reelsGrid"></div>
+      </div>
+    </div>
+
+    <!-- Brand & Speaking Inquiry Modal -->
+    <div class="app-modal" id="contactModal" onclick="closeContactModal()">
+      <div class="app-modal-box" style="max-width:520px; height:auto; padding:0;" onclick="event.stopPropagation()">
+        <div class="app-modal-head">
+          <span id="contactModalTitle">Brand &amp; Speaking Inquiries</span>
+          <button class="yt-close" onclick="closeContactModal()">Close &times;</button>
+        </div>
+        <div style="padding:24px 26px 26px; background:var(--paper-card); color:var(--ink);">
+          <p style="font-size:0.9rem; line-height:1.6; color:var(--muted); margin:0 0 18px;">
+            For brand collaborations, music &amp; AI talks, podcast appearances, or media inquiries, reach out directly:
+          </p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border:1px solid var(--hairline); border-radius:10px; background:rgba(255,255,255,0.65); margin-bottom:16px;">
+            <span style="font-size:0.88rem; font-weight:600;">wongsumyujenny@gmail.com</span>
+            <button id="copyEmailBtn" class="d1-btn" style="padding:6px 12px;" onclick="copyEmail()">Copy Email</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a id="contactMailto" href="mailto:wongsumyujenny@gmail.com" class="d1-btn">Open Email App &nearr;</a>
+            <a href="https://www.instagram.com/song4song._/" target="_blank" rel="noopener" class="d1-btn d1-btn-ghost">DM @song4song._ &nearr;</a>
+            <a href="https://www.instagram.com/xwxsxyx/" target="_blank" rel="noopener" class="d1-btn d1-btn-ghost">DM @xwxsxyx &nearr;</a>
+            <a href="https://www.linkedin.com/in/jenny-wong" target="_blank" rel="noopener" class="d1-btn d1-btn-ghost">LinkedIn &nearr;</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1893,7 +1912,7 @@
             sub: "#01 · 224 Comments · Oct 2025",
             views: "770K Views",
             likes: "♥ 45.7K",
-            img: "assets/reels/DP1MsLgCZkE.jpg",
+            img: "assets/thumbs/F9ImzafYcTM.jpg",
             url: "https://www.instagram.com/song4song._/reel/DP1MsLgCZkE/"
           },
           {
@@ -1979,7 +1998,7 @@
         rows: [
           { label: "Channels", val: "@xwxsxyx · Podcast @jkpodcast_1102" },
           { label: "Focus", val: "Personal Brand · 共鳴小劇場 · Hong Kong Lifestyle · Stage & Founder Diary" },
-          { label: "Community & Press", val: "AI Dream Lab (150+) · Hibefriend (20+ Events) · SSwagger Future Leaders 2026 🏆" }
+          { label: "Community & Press", val: "AI Dream Lab (150+) · Hibefriend (20+ Events)" }
         ],
         kpis: [
           { val: "8.9K", lbl: "IG Followers", dark: true, tip: "8,857 followers" },
@@ -2073,23 +2092,23 @@
       },
       podcast: {
         eyebrow: "PODCAST & INTERVIEWS // 《JK PODCAST》 × 《採訪100個JENNY欣賞的人》",
-        handle: "@jkpodcast_1102",
-        portrait: "assets/podcast/TKiLxUyDTSg.jpg",
+        handle: "Podcast",
+        portrait: "assets/podcast/u7nKd3VRPBg.jpg",
         igUrl: "https://www.youtube.com/playlist?list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV",
         extraBtn: {
-          label: "《採訪100人》Playlist ↗",
+          label: "《採訪100個Jenny欣賞的人》↗",
           url: "https://www.youtube.com/playlist?list=PLpx2vocKsA0Ca8J2EVevczlPgSXtvJIYI"
         },
         rows: [
-          { label: "Channels", val: "Podcast @jkpodcast_1102 · YouTube Video Podcasts" },
+          { label: "Channels", val: "YouTube: Jenny's Channel | IG: @jkpodcast_1102" },
           { label: "Series", val: "《JK Podcast》(Co-hosted w/ Kelly) · 《採訪100個Jenny欣賞的人》" },
           { label: "Topics", val: "Cantonese 0243 & Music · AI × Careers · Founders & Creators" }
         ],
         kpis: [
           { val: "19", lbl: "Video Episodes", dark: true, tip: "9 JK Podcast + 10 Interview episodes on YouTube" },
-          { val: "2", lbl: "Podcast Series" },
+          { val: "100", lbl: "Guest Goal · 採訪100人", tip: "Interviewing 100 inspiring founders & creators in Hong Kong" },
           { val: "9 Eps", lbl: "《JK Podcast》" },
-          { val: "10 Eps", lbl: "《100 Inspiring People》" }
+          { val: "10 Eps", lbl: "《採訪100個Jenny欣賞的人》" }
         ],
         wideMedia: true,
         reels: [
@@ -2216,7 +2235,7 @@
           <div class="d1-actions">
             <a href="${data.igUrl}" target="_blank" rel="noopener" class="d1-btn">${data.ctaLabel}</a>
             ${data.extraBtn ? `<a href="${data.extraBtn.url}" target="_blank" rel="noopener" class="d1-btn d1-btn-ghost">${data.extraBtn.label}</a>` : ''}
-            <a href="mailto:wongsumyujenny@gmail.com?subject=Brand%20%2F%20Speaking%20Inquiry%20(${encodeURIComponent(data.handle)})" class="d1-btn d1-btn-ghost">Brand &amp; Speaking Inquiries &nearr;</a>
+            <button type="button" onclick="openContactModal('${data.handle}')" class="d1-btn d1-btn-ghost">Brand &amp; Speaking Inquiries &nearr;</button>
           </div>
         </div>
       `;
@@ -2243,6 +2262,20 @@
       `).join('');
     }
     switchSocial('song4song');
+
+    function openContactModal(handle) {
+      document.getElementById('contactModalTitle').textContent = `Brand & Speaking Inquiries (${handle})`;
+      document.getElementById('contactMailto').href = `mailto:wongsumyujenny@gmail.com?subject=${encodeURIComponent('Brand / Speaking Inquiry (' + handle + ')')}`;
+      document.getElementById('copyEmailBtn').textContent = 'Copy Email';
+      document.getElementById('contactModal').classList.add('open');
+    }
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.remove('open');
+    }
+    function copyEmail() {
+      if (navigator.clipboard) navigator.clipboard.writeText('wongsumyujenny@gmail.com');
+      document.getElementById('copyEmailBtn').textContent = 'Copied ✓';
+    }
 
     /* Real-Time Instagram Stats Hydration via Vercel Serverless API (/api/ig-stats) */
     (async function loadLiveIgStats() {
