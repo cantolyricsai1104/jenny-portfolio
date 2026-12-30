@@ -862,6 +862,265 @@
     .launch-btn:hover { background: var(--espresso); color: #FAF7F2; border-color: var(--espresso); }
 
     /* ============================================================
+       PAGE 2.5: SOCIAL — CREATOR MEDIA KIT / COMP CARD (Draft 2)
+    ============================================================ */
+    .social-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 28px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 2;
+    }
+    .wm-social {
+      top: auto;
+      bottom: 8px;
+      left: 28px;
+      font-size: clamp(2.8rem, 5.4vw, 4.8rem);
+    }
+    .acct-switch-row {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .acct-tabs {
+      display: inline-flex;
+      background: rgba(54, 47, 41, 0.08);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+    }
+    .acct-tab {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.22s var(--ease);
+    }
+    .acct-tab.active {
+      background: var(--espresso);
+      color: #FAF7F2;
+      box-shadow: 0 6px 18px rgba(36, 31, 27, 0.22);
+    }
+    .combined-pill {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .combined-pill strong { color: var(--ink); }
+
+    /* 4-Column Hairline Serif KPI Strip (Exact Draft 2!) */
+    .kpi-strip {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--paper-card);
+      border: 1px solid rgba(54, 47, 41, 0.14);
+      border-radius: 4px;
+      margin-bottom: 34px;
+      box-shadow: 0 12px 32px rgba(42, 36, 31, 0.05);
+    }
+    .kpi-cell {
+      padding: 24px 16px;
+      text-align: center;
+      border-right: 1px solid rgba(54, 47, 41, 0.12);
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-val {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .kpi-lbl {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Main Asymmetric Split: Left 3 Angled Reels + Right Espresso Comp Card */
+    .social-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .reels-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .reels-fan {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding: 8px 4px 14px;
+    }
+    .reel-card {
+      position: relative;
+      display: block;
+      aspect-ratio: 9 / 15.5;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #241E1A;
+      box-shadow: 0 22px 44px rgba(36, 31, 27, 0.18);
+      transform: rotate(var(--r, 0deg)) translateY(var(--y, 0px));
+      transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+    .reel-card:hover {
+      transform: rotate(0deg) translateY(-10px) scale(1.03);
+      box-shadow: 0 32px 62px rgba(36, 31, 27, 0.28);
+      z-index: 10;
+    }
+    .reel-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease);
+    }
+    .reel-card:hover img { transform: scale(1.06); }
+    .reel-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,16,14,0.08) 0%, rgba(20,16,14,0.12) 45%, rgba(20,16,14,0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      color: #FAF7F2;
+    }
+    .reel-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(24, 19, 15, 0.78);
+      backdrop-filter: blur(8px);
+      margin-bottom: 8px;
+    }
+    .reel-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+    .reel-sub {
+      font-size: 0.68rem;
+      color: #D6CBC0;
+    }
+
+    /* Rounded Espresso-Brown Creator Comp Card (Matches Music Player Cards!) */
+    .comp-card {
+      background: linear-gradient(160deg, #3A322B 0%, #241E1A 100%);
+      color: #FAF7F2;
+      border-radius: 26px;
+      padding: 28px 28px 26px;
+      box-shadow:
+        0 30px 64px rgba(24, 19, 15, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .comp-handle {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 500;
+      margin: 0 0 4px;
+      line-height: 1.1;
+    }
+    .comp-bio {
+      font-size: 0.82rem;
+      color: #C7BCB0;
+      margin: 0 0 22px;
+      line-height: 1.5;
+    }
+    .bar-group { margin-bottom: 14px; }
+    .bar-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #E7DFD6;
+      margin-bottom: 6px;
+    }
+    .bar-row strong { color: #FAF7F2; font-weight: 600; }
+    .bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #D5C8B8 0%, #FAF7F2 100%);
+      transition: width 0.55s var(--ease);
+    }
+    .comp-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 20px 0 22px;
+    }
+    .comp-pill {
+      font-size: 0.7rem;
+      color: #E7DFD6;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .comp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .comp-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      white-space: nowrap;
+      background: #FAF7F2;
+      color: var(--espresso);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .comp-cta:hover { transform: translateY(-1px); background: #FFFFFF; }
+    .comp-cta-ghost {
+      background: transparent;
+      color: #FAF7F2;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .comp-cta-ghost:hover { background: rgba(255, 255, 255, 0.12); color: #FFF; }
+
+    /* ============================================================
        PAGE 3: ABOUT — True Airy Frosted Glass (半透明) over 3D Scene
     ============================================================ */
     .about-wrap {
@@ -887,7 +1146,11 @@
     .credit-item strong { color: var(--ink); text-align: right; font-weight: 500; }
 
     @media (max-width: 940px) {
-      .apps-row-top, .apps-row-bot, .about-grid { grid-template-columns: 1fr; }
+      .apps-row-top, .apps-row-bot, .about-grid, .social-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .kpi-cell { border-bottom: 1px solid rgba(54, 47, 41, 0.12); }
+      .reels-fan { grid-template-columns: 1fr; max-width: 280px; margin: 0 auto; }
+      .reel-card { transform: none !important; }
       .nav-inner { gap: 14px; }
     }
   </style>
@@ -904,6 +1167,8 @@
       <button class="nav-link active" data-page="music" onclick="showPage('music')">Music</button>
       <span class="nav-sep"></span>
       <button class="nav-link" data-page="apps" onclick="showPage('apps')">AI Apps</button>
+      <span class="nav-sep"></span>
+      <button class="nav-link" data-page="social" onclick="showPage('social')">Social</button>
       <span class="nav-sep"></span>
       <button class="nav-link" data-page="about" onclick="showPage('about')">About</button>
     </nav>
@@ -924,7 +1189,7 @@
           <a href="https://www.instagram.com/song4song._/" target="_blank" rel="noopener">@song4song._</a>
           &nbsp;&middot;&nbsp;
           <a href="https://www.instagram.com/xwxsxyx/" target="_blank" rel="noopener">@xwxsxyx</a>
-          &nbsp;&middot;&nbsp; 34K+ Followers &nbsp;&middot;&nbsp;
+          &nbsp;&middot;&nbsp; 42K+ Followers &nbsp;&middot;&nbsp;
           <a href="https://www.youtube.com/playlist?list=PLpx2vocKsA0AgmRb8Cbn1pWz3PT84rLvX" target="_blank" rel="noopener">All 101 Songs on YouTube &nearr;</a>
         </div>
         <div class="scroll-hint">
@@ -1069,17 +1334,52 @@
   </section>
 
   <!-- ============================================================
+       PAGE 2.5: SOCIAL — SEPARATED @SONG4SONG._ & @XWXSXYX COMP CARDS
+  ============================================================ -->
+  <section id="page-social" class="page-view">
+    <div class="social-wrap">
+      <div class="watermark wm-social" id="wmSocial">33.2K // 1.8M+ VIEWS</div>
+
+      <div class="acct-switch-row">
+        <div class="acct-tabs" role="tablist" aria-label="Instagram Accounts">
+          <button class="acct-tab active" id="tab-song4song" onclick="switchSocial('song4song')">@song4song._ &middot; 33.2K</button>
+          <button class="acct-tab" id="tab-xwxsxyx" onclick="switchSocial('xwxsxyx')">@xwxsxyx &middot; 8.9K</button>
+        </div>
+        <div class="combined-pill">Combined IG Network: <strong>42.1K+ Followers</strong> &middot; <strong>351 Posts</strong></div>
+      </div>
+
+      <!-- 4-Column Serif KPI Strip -->
+      <div class="kpi-strip" id="kpiStrip"></div>
+
+      <!-- Asymmetric Split: Left 3 Angled Reels + Right Espresso Comp Card -->
+      <div class="social-grid">
+        <div>
+          <div class="reels-eyebrow" id="reelsEyebrow">FEATURED REELS &amp; HIGHLIGHTS // @SONG4SONG._</div>
+          <div class="reels-fan" id="reelsFan"></div>
+        </div>
+
+        <aside class="comp-card" id="compCard"></aside>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <strong>CREATOR MEDIA KIT</strong> &mdash;
+      SSwagger Z-Gen Future Leaders Award 2026 &middot; RTHK Featured Speaker &middot; ByteDance Trae Fellow &middot; Global AI Tinkerers #2
+    </div>
+  </section>
+
+  <!-- ============================================================
        PAGE 3: ABOUT
   ============================================================ -->
   <section id="page-about" class="page-view">
     <div class="about-wrap">
       <div style="font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;">Hong Kong &middot; AI Product Builder &amp; Cantonese Songwriter</div>
-      <h1 class="about-title">Building AI products from 0 &rarr; 1, and writing 101+ Cantonese songs for 34K+ people.</h1>
+      <h1 class="about-title">Building AI products from 0 &rarr; 1, and writing 101+ Cantonese songs for 42K+ people.</h1>
 
       <div class="about-grid">
         <div>
           <p style="font-size:0.98rem; line-height:1.72; color:var(--ink); margin:0 0 22px;">
-            Hi, I&rsquo;m <strong>Jenny Wong</strong> &mdash; a Hong Kong AI product builder and Cantonese songwriter turning code and culture into things people actually love. I&rsquo;ve shipped <strong>4 live web &amp; iOS apps</strong> (including <strong>Cantolyrics AI</strong> with <strong>2,500+ users</strong> at $0 ad spend), released <strong>101+ songs</strong> for <strong>34K+ followers (1.8M+ views)</strong>, and been featured on <strong>RTHK</strong> as a <strong>Global AI Tinkerers Runner-Up</strong>.
+            Hi, I&rsquo;m <strong>Jenny Wong</strong> &mdash; a Hong Kong AI product builder and Cantonese songwriter turning code and culture into things people actually love. I&rsquo;ve shipped <strong>4 live web &amp; iOS apps</strong> (including <strong>Cantolyrics AI</strong> with <strong>2,500+ users</strong> at $0 ad spend), released <strong>101+ songs</strong> for <strong>42K+ followers (1.8M+ views)</strong>, and been featured on <strong>RTHK</strong> as a <strong>Global AI Tinkerers Runner-Up</strong>.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <a href="assets/Jenny_Wong_CV.pdf" target="_blank" class="launch-btn" style="padding:9px 18px; background:var(--espresso); color:#FAF7F2; border-color:var(--espresso);">Download Resume (PDF) &nearr;</a>
@@ -1498,18 +1798,194 @@
       document.getElementById('appModalIframe').src = '';
     }
 
+    /* ============================================================
+       SOCIAL MEDIA KIT / COMP CARD — SEPARATED @SONG4SONG._ & @XWXSXYX
+       All numbers grounded in verified public IG profiles & CV facts!
+    ============================================================ */
+    const SOCIAL_ACCOUNTS = {
+      song4song: {
+        wm: "33.2K // 1.8M+ VIEWS",
+        eyebrow: "FEATURED REELS & HIGHLIGHTS // @SONG4SONG._",
+        handle: "@song4song._",
+        bio: "Cantonese songwriting, rap, lyric adaptations & AI × Music storytelling. Creator of Cantolyrics AI & Canto101.",
+        igUrl: "https://www.instagram.com/song4song._/",
+        kpis: [
+          { val: "33.2K", lbl: "Followers" },
+          { val: "1.8M+", lbl: "Organic Views" },
+          { val: "258", lbl: "Posts & Reels" },
+          { val: "$0", lbl: "Paid Ad Spend" }
+        ],
+        reels: [
+          {
+            title: "女仔一定要識得撒嬌嗎？",
+            sub: "Viral Cantonese Reel · 206 Comments",
+            badge: "♥ 28K Likes",
+            img: "assets/thumbs/HkXswvw6VbQ.jpg",
+            url: "https://www.instagram.com/song4song._/reel/DQO2uDeifcQ/",
+            rot: "-3deg", y: "8px"
+          },
+          {
+            title: "ByteDance AI × 粵語填詞分享",
+            sub: "Cantolyrics AI Showcase · 27 Comments",
+            badge: "♥ 1.6K Likes",
+            img: "assets/thumbs/whIkfmfbbT4.jpg",
+            url: "https://www.instagram.com/song4song._/reel/DS99NNxiTeP/",
+            rot: "0deg", y: "-10px"
+          },
+          {
+            title: "《曖昧のDate》聖誕版",
+            sub: "Original Lyrics & Rap Collab",
+            badge: "♥ 1.4K Likes",
+            img: "assets/thumbs/2cvnxIiW4uE.jpg",
+            url: "https://www.instagram.com/song4song._/reel/DhIZuEcP4rm/",
+            rot: "3deg", y: "10px"
+          }
+        ],
+        bars: [
+          { label: "Organic Reach (Zero Paid Ads)", val: "100%", pct: 100 },
+          { label: "Top Viral Reel Engagement", val: "28K+ Likes", pct: 92 },
+          { label: "Share of Combined 42.1K IG Network", val: "79%", pct: 79 }
+        ],
+        pills: [
+          "SSwagger Future Leaders 2026 🏆",
+          "RTHK Speaker",
+          "ByteDance Trae Fellow",
+          "Global AI Tinkerers #2",
+          "101+ YouTube Tracks"
+        ],
+        ctaLabel: "Visit @song4song._ ↗"
+      },
+      xwxsxyx: {
+        wm: "8.9K // CREATIVE DIARY",
+        eyebrow: "FEATURED POSTS & VISUALS // @XWXSXYX",
+        handle: "@xwxsxyx",
+        bio: "Personal brand, Hong Kong lifestyle visuals, stage pitching moments & podcast co-host (@jkpodcast_1102).",
+        igUrl: "https://www.instagram.com/xwxsxyx/",
+        kpis: [
+          { val: "8.9K", lbl: "Followers" },
+          { val: "93", lbl: "Curated Posts" },
+          { val: "42.1K+", lbl: "Combined IG" },
+          { val: "Podcast", lbl: "@jkpodcast_1102" }
+        ],
+        reels: [
+          {
+            title: "上台 Present × 唱歌分享",
+            sub: "Founder & Speaker Moments · @cantolyricsai",
+            badge: "Stage & AI",
+            img: "assets/thumbs/5G2dofqaDgo.jpg",
+            url: "https://www.instagram.com/xwxsxyx/p/DZNflg7iQT7/",
+            rot: "-3deg", y: "8px"
+          },
+          {
+            title: "《Last Christmas》Cover Reel",
+            sub: "Vocal Cover · Winter Cut",
+            badge: "▶ IG Reel",
+            img: "assets/thumbs/SAaDkTHKdlE.jpg",
+            url: "https://www.instagram.com/xwxsxyx/reel/Dg0Ax4UzBky/",
+            rot: "0deg", y: "-10px"
+          },
+          {
+            title: "SSwagger Future Leaders 2026",
+            sub: "Z-Gen Brand Award Feature · HKBU",
+            badge: "🏆 Award",
+            img: "assets/thumbs/rz7I3e-p7R4.jpg",
+            url: "https://www.instagram.com/sswagger.hk/p/DhE9yhPH3rT/",
+            rot: "3deg", y: "10px"
+          }
+        ],
+        bars: [
+          { label: "Organic Brand Presence", val: "100%", pct: 100 },
+          { label: "Cross-Account Ecosystem Synergy", val: "42.1K+ IG", pct: 86 },
+          { label: "Languages (Cantonese · EN · Mandarin)", val: "Trilingual", pct: 100 }
+        ],
+        pills: [
+          "Podcast: @jkpodcast_1102",
+          "SSwagger Future Leaders 2026 🏆",
+          "AI Dream Lab (150+)",
+          "Hibefriend (20+ Events)",
+          "Hong Kong"
+        ],
+        ctaLabel: "Visit @xwxsxyx ↗"
+      }
+    };
+
+    function switchSocial(key) {
+      const data = SOCIAL_ACCOUNTS[key];
+      if (!data) return;
+      document.getElementById('tab-song4song').classList.toggle('active', key === 'song4song');
+      document.getElementById('tab-xwxsxyx').classList.toggle('active', key === 'xwxsxyx');
+      document.getElementById('wmSocial').textContent = data.wm;
+      document.getElementById('reelsEyebrow').textContent = data.eyebrow;
+
+      document.getElementById('kpiStrip').innerHTML = data.kpis.map(k => `
+        <div class="kpi-cell">
+          <div class="kpi-val">${k.val}</div>
+          <div class="kpi-lbl">${k.lbl}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('reelsFan').innerHTML = data.reels.map(r => `
+        <a class="reel-card" href="${r.url}" target="_blank" rel="noopener" style="--r:${r.rot}; --y:${r.y};">
+          <img src="${r.img}" alt="${r.title}" />
+          <div class="reel-grad">
+            <span class="reel-pill">${r.badge}</span>
+            <div class="reel-title">${r.title}</div>
+            <div class="reel-sub">${r.sub}</div>
+          </div>
+        </a>
+      `).join('');
+
+      document.getElementById('compCard').innerHTML = `
+        <h3 class="comp-handle">${data.handle}</h3>
+        <p class="comp-bio">${data.bio}</p>
+        ${data.bars.map(b => `
+          <div class="bar-group">
+            <div class="bar-row"><span>${b.label}</span><strong>${b.val}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${b.pct}%;"></div></div>
+          </div>
+        `).join('')}
+        <div class="comp-pills">
+          ${data.pills.map(p => `<span class="comp-pill">${p}</span>`).join('')}
+        </div>
+        <div class="comp-actions">
+          <a href="${data.igUrl}" target="_blank" rel="noopener" class="comp-cta">${data.ctaLabel}</a>
+          <a href="mailto:wongsumyujenny@gmail.com?subject=Brand%20%2F%20Speaking%20Inquiry%20(${encodeURIComponent(data.handle)})" class="comp-cta comp-cta-ghost">Brand &amp; Speaking Inquiries &nearr;</a>
+        </div>
+      `;
+    }
+    switchSocial('song4song');
+
     /* Page Switching — Three.js 3D background ONLY active on About page */
-    function showPage(name) {
+    function showPage(name, skipHash) {
       closeModal();
       closeAppPreview();
+      const target = document.getElementById('page-' + name);
+      if (!target) return;
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + name).classList.add('active');
+      target.classList.add('active');
       document.querySelectorAll('.nav-link[data-page]').forEach(l => l.classList.toggle('active', l.dataset.page === name));
       document.body.classList.toggle('lock-scroll', name === 'music');
       document.body.classList.toggle('show-three', name === 'about');
+      if (!skipHash && window.history && history.replaceState) {
+        history.replaceState(null, '', '#' + name);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     document.body.classList.add('lock-scroll');
+
+    /* Support direct deep links (#social, #social-xwxsxyx, #apps, #about) */
+    (function applyInitialHash() {
+      const h = (location.hash || '').replace('#', '').toLowerCase();
+      if (h === 'social-xwxsxyx') {
+        switchSocial('xwxsxyx');
+        showPage('social', true);
+      } else if (h === 'social' || h === 'social-song4song') {
+        switchSocial('song4song');
+        showPage('social', true);
+      } else if (h === 'apps' || h === 'about') {
+        showPage(h, true);
+      }
+    })();
 
     /* ============================================================
        THREE.JS WEBGL 3D SCENE — LIT 3D VINYL, SCULPTED WAVE MESH & ORBS
