@@ -1078,63 +1078,7 @@
     }
     .kpi-card.is-dark .kpi-lbl { color: #D4C9BC; }
 
-    /* Draft 1 Middle Row: Verified Reach & Audience Insights Strip */
-    .insights-strip {
-      position: relative;
-      z-index: 3;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .ins-card {
-      background: rgba(250, 247, 242, 0.94);
-      border: 1px solid rgba(54, 47, 41, 0.14);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: 0 10px 24px rgba(42, 36, 31, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .ins-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .ins-lbl {
-      font-size: 0.67rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .ins-val {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .ins-bar {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(54, 47, 41, 0.11);
-      overflow: hidden;
-    }
-    .ins-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--espresso);
-      transition: width 0.5s var(--ease);
-    }
-    .ins-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    /* Draft 1 Bottom Row: 4 Clean Framed Vertical 9:16 Reels (Expandable to Top 10) */
+    /* Draft 1 Bottom Row: Horizontal Scrollable Top 10 Reels */
     .reels-section {
       position: relative;
       z-index: 3;
@@ -1154,27 +1098,52 @@
       color: var(--muted);
       font-weight: 600;
     }
-    .reels-toggle-btn {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink);
-      background: rgba(250, 247, 242, 0.9);
+    .reels-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reels-scroll-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .reels-arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
       border: 1px solid rgba(54, 47, 41, 0.22);
-      border-radius: 999px;
-      padding: 6px 14px;
+      background: rgba(250, 247, 242, 0.92);
+      color: var(--ink);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.18s ease;
     }
-    .reels-toggle-btn:hover {
+    .reels-arrow-btn:hover {
       background: var(--espresso);
       color: #FAF7F2;
       border-color: var(--espresso);
     }
-    .reels-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+    .reels-track {
+      display: flex;
       gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      padding: 4px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(54, 47, 41, 0.28) transparent;
     }
+    .reels-track::-webkit-scrollbar { height: 6px; }
+    .reels-track::-webkit-scrollbar-track { background: transparent; }
+    .reels-track::-webkit-scrollbar-thumb { background: rgba(54, 47, 41, 0.22); border-radius: 999px; }
+    .reels-track::-webkit-scrollbar-thumb:hover { background: rgba(54, 47, 41, 0.4); }
     .reel-frame {
+      flex: 0 0 calc((100% - 54px) / 4);
+      min-width: 220px;
+      scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       background: rgba(250, 247, 242, 0.96);
@@ -1274,10 +1243,9 @@
 
     @media (max-width: 940px) {
       .apps-row-top, .apps-row-bot, .about-grid, .social-hero { grid-template-columns: 1fr; }
-      .insights-strip { grid-template-columns: repeat(2, 1fr); }
       .d1-comp { grid-template-columns: 1fr; }
       .d1-portrait { max-width: 180px; }
-      .reels-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .reel-frame { flex: 0 0 220px; }
       .nav-inner { gap: 14px; }
     }
   </style>
@@ -1472,7 +1440,7 @@
           <button class="acct-tab active" id="tab-song4song" onclick="switchSocial('song4song')">@song4song._ &middot; 33.2K</button>
           <button class="acct-tab" id="tab-xwxsxyx" onclick="switchSocial('xwxsxyx')">@xwxsxyx &middot; 8.9K</button>
         </div>
-        <div class="combined-pill" id="combinedPill">Combined IG Network: <strong>42.1K+ Followers</strong> &middot; <strong>351 Posts</strong></div>
+        <div class="combined-pill" id="combinedPill">Est. Total Reels Views: <strong>5.0M+</strong></div>
       </div>
 
       <!-- Top Row: Editorial Comp Card (Left) + 2x2 KPI Grid (Right) -->
@@ -1481,22 +1449,18 @@
         <div class="kpi-grid-2x2" id="kpiGrid"></div>
       </div>
 
-      <!-- Middle Row: Verified Reach & Audience Insights -->
-      <div class="insights-strip" id="insightsStrip"></div>
-
-      <!-- Bottom Row: Top 10 Most-Viewed & Liked Reels -->
+      <!-- Bottom Row: Scrollable Top 10 Most-Viewed & Liked Reels -->
       <div class="reels-section">
         <div class="reels-head">
           <div class="reels-eyebrow" id="reelsEyebrow">VIRAL HIGHLIGHTS // TOP 10 REELS &middot; @SONG4SONG._</div>
-          <button class="reels-toggle-btn" id="reelsToggleBtn" onclick="toggleAllReels()">Show All Top 10 Reels &#9662;</button>
+          <div class="reels-nav">
+            <span class="reels-scroll-hint">Scroll to view all 10</span>
+            <button class="reels-arrow-btn" onclick="scrollReels(-1)" aria-label="Scroll left">&larr;</button>
+            <button class="reels-arrow-btn" onclick="scrollReels(1)" aria-label="Scroll right">&rarr;</button>
+          </div>
         </div>
-        <div class="reels-grid-4" id="reelsGrid"></div>
+        <div class="reels-track" id="reelsGrid"></div>
       </div>
-    </div>
-
-    <div class="bottom-strip">
-      <strong>CREATOR MEDIA KIT</strong> &mdash;
-      SSwagger Z-Gen Future Leaders Award 2026 &middot; RTHK Featured Speaker &middot; ByteDance Trae Fellow &middot; Global AI Tinkerers #2
     </div>
   </section>
 
@@ -1938,7 +1902,7 @@
       song4song: {
         eyebrow: "VIRAL HIGHLIGHTS // TOP 10 MOST-VIEWED REELS · @SONG4SONG._",
         handle: "@song4song._",
-        portrait: "assets/thumbs/OH3T5-PKAIc.jpg",
+        portrait: "assets/reels/avatar_song4song.jpg",
         igUrl: "https://www.instagram.com/song4song._/",
         rows: [
           { label: "Channels", val: "@song4song._ · YouTube (101+ Songs) · @cantolyricsai" },
@@ -1947,15 +1911,9 @@
         ],
         kpis: [
           { val: "33.2K", lbl: "IG Followers", dark: true, tip: "33,239 followers" },
-          { val: "717.5K", lbl: "90-Day Views", tip: "717,484 views in last 90 days (186.1K in last 30 days)" },
-          { val: "152.0K", lbl: "90-Day Reach", tip: "151,968 unique viewers reached in last 90 days" },
-          { val: "$0", lbl: "Paid Ad Spend" }
-        ],
-        insights: [
-          { label: "Non-Follower Reach (90D)", val: "73.1%", pct: 73.1, sub: "73.1% New Discovery · 26.9% Followers" },
-          { label: "Reels Format Share (90D)", val: "93.4%", pct: 93.4, sub: "93.4% Reels · 6.2% Stories · 0.3% Posts" },
-          { label: "90D Engagement & Visits", val: "35.4K", pct: 84, sub: "19.4K Engaged · 13.6K Profile Visits" },
-          { label: "Peak Active Hours (HKT)", val: "6–9 PM", pct: 92, sub: "17.2K+ followers active nightly (Cantonese)" }
+          { val: "3.64M+", lbl: "Top 10 Reels Views", tip: "Sum of top 10 most-viewed Reels on @song4song._" },
+          { val: "48.6K", lbl: "Top Reel Likes", tip: "Highest liked Reel (579K views)" },
+          { val: "258", lbl: "Posts & Reels" }
         ],
         reels: [
           {
@@ -2044,7 +2002,7 @@
       xwxsxyx: {
         eyebrow: "VIRAL HIGHLIGHTS // TOP 10 MOST-VIEWED REELS · @XWXSXYX",
         handle: "@xwxsxyx",
-        portrait: "assets/thumbs/rz7I3e-p7R4.jpg",
+        portrait: "assets/reels/avatar_xwxsxyx.jpg",
         igUrl: "https://www.instagram.com/xwxsxyx/",
         rows: [
           { label: "Channels", val: "@xwxsxyx · Podcast @jkpodcast_1102 · @song4song._" },
@@ -2053,15 +2011,9 @@
         ],
         kpis: [
           { val: "8.9K", lbl: "IG Followers", dark: true, tip: "8,857 followers" },
-          { val: "579K", lbl: "Top Reel Views", tip: "Highest Reel on @xwxsxyx (48.6K likes)" },
-          { val: "42.1K+", lbl: "Combined IG" },
+          { val: "1.97M+", lbl: "Top 10 Reels Views", tip: "Sum of top 10 most-viewed Reels on @xwxsxyx" },
+          { val: "210K", lbl: "Solo Top Reel", tip: "Highest solo Reel (鍾意返工嘅自己多d XD)" },
           { val: "93", lbl: "Curated Posts" }
-        ],
-        insights: [
-          { label: "Top Collab Reel Likes", val: "48.6K", pct: 95, sub: "579K Views · 65 Comments (w/ @song4song._)" },
-          { label: "Top 10 Reels Combined", val: "1.97M", pct: 90, sub: "1.97M+ combined views across Top 10 Reels" },
-          { label: "Cross-Account Ecosystem", val: "42.1K+", pct: 86, sub: "@xwxsxyx + @song4song._ + @jkpodcast_1102" },
-          { label: "Organic Brand Reach", val: "100%", pct: 100, sub: "Trilingual · Cantonese · English · Mandarin" }
         ],
         reels: [
           {
@@ -2150,7 +2102,6 @@
     };
 
     let currentSocialKey = 'song4song';
-    let showAllReels = false;
 
     function formatCompact(n) {
       if (typeof n !== 'number' || !isFinite(n)) return '';
@@ -2165,9 +2116,10 @@
       return m ? m[1] : null;
     }
 
-    function toggleAllReels() {
-      showAllReels = !showAllReels;
-      switchSocial(currentSocialKey);
+    function scrollReels(dir) {
+      const track = document.getElementById('reelsGrid');
+      if (!track) return;
+      track.scrollBy({ left: dir * Math.max(track.clientWidth * 0.72, 260), behavior: 'smooth' });
     }
 
     function switchSocial(key) {
@@ -2203,23 +2155,8 @@
         </div>
       `).join('');
 
-      document.getElementById('insightsStrip').innerHTML = data.insights.map(ins => `
-        <div class="ins-card">
-          <div class="ins-top">
-            <span class="ins-lbl">${ins.label}</span>
-            <span class="ins-val">${ins.val}</span>
-          </div>
-          <div class="ins-bar"><div class="ins-fill" style="width:${ins.pct}%;"></div></div>
-          <div class="ins-sub">${ins.sub}</div>
-        </div>
-      `).join('');
-
-      const visibleReels = showAllReels ? data.reels : data.reels.slice(0, 4);
-      document.getElementById('reelsToggleBtn').innerHTML = showAllReels
-        ? 'Show Top 4 Only &#9652;'
-        : `Show All Top ${data.reels.length} Reels &#9662;`;
-
-      document.getElementById('reelsGrid').innerHTML = visibleReels.map(r => `
+      const track = document.getElementById('reelsGrid');
+      track.innerHTML = data.reels.map(r => `
         <a class="reel-frame" href="${r.url}" target="_blank" rel="noopener">
           <div class="reel-media">
             <img src="${r.img}" alt="${r.title}" ${r.pos ? `style="object-position:${r.pos};"` : ''} />
@@ -2232,8 +2169,22 @@
           </div>
         </a>
       `).join('');
+      track.scrollLeft = 0;
     }
     switchSocial('song4song');
+
+    /* Allow vertical mouse wheel on the Top 10 Reels strip to scroll horizontally */
+    document.getElementById('reelsGrid').addEventListener('wheel', (e) => {
+      const el = e.currentTarget;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) {
+        const atStart = el.scrollLeft <= 1 && e.deltaY < 0;
+        const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 && e.deltaY > 0;
+        if (!atStart && !atEnd) {
+          e.preventDefault();
+          el.scrollLeft += e.deltaY;
+        }
+      }
+    }, { passive: false });
 
     /* Real-Time Instagram Stats Hydration via Vercel Serverless API (/api/ig-stats) */
     (async function loadLiveIgStats() {
@@ -2255,6 +2206,7 @@
           const sFmt = formatCompact(s.followers_count);
           SOCIAL_ACCOUNTS.song4song.kpis[0].val = sFmt;
           SOCIAL_ACCOUNTS.song4song.kpis[0].tip = `${s.followers_count.toLocaleString()} followers`;
+          SOCIAL_ACCOUNTS.song4song.kpis[3].val = s.media_count.toLocaleString();
           document.getElementById('tab-song4song').innerHTML = `@song4song._ &middot; ${sFmt}`;
         }
 
@@ -2262,8 +2214,6 @@
           const xFmt = formatCompact(x.followers_count);
           SOCIAL_ACCOUNTS.xwxsxyx.kpis[0].val = xFmt;
           SOCIAL_ACCOUNTS.xwxsxyx.kpis[0].tip = `${x.followers_count.toLocaleString()} followers`;
-          SOCIAL_ACCOUNTS.xwxsxyx.kpis[2].val = combinedStr;
-          SOCIAL_ACCOUNTS.xwxsxyx.kpis[2].tip = `${combinedCount.toLocaleString()} combined IG followers`;
           SOCIAL_ACCOUNTS.xwxsxyx.kpis[3].val = x.media_count.toLocaleString();
           document.getElementById('tab-xwxsxyx').innerHTML = `@xwxsxyx &middot; ${xFmt}`;
         }
@@ -2280,11 +2230,11 @@
           });
         });
 
-        /* Update Combined IG Pill + subtle green Live Sync indicator */
+        /* Update Est. Total Reels Views pill with subtle Live dot if Meta API active */
         const pill = document.getElementById('combinedPill');
-        if (pill && combinedCount) {
+        if (pill) {
           const liveBadge = payload.live ? '<span class="live-dot" title="Synced live with Meta Instagram API"></span>Live · ' : '';
-          pill.innerHTML = `${liveBadge}Combined IG: <strong>${combinedStr} Followers</strong> &middot; <strong>${combinedPosts.toLocaleString()} Posts</strong>`;
+          pill.innerHTML = `${liveBadge}Est. Total Reels Views: <strong>5.0M+</strong>`;
         }
 
         /* Keep Music & About totals synced automatically */
