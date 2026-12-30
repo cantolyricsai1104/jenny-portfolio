@@ -1158,6 +1158,109 @@
       right: 7px;
       background: rgba(54, 47, 41, 0.74);
     }
+
+    /* Editorial Envelope ("信封") Inquiry Modal */
+    .env-card {
+      position: relative;
+      max-width: 520px;
+      width: 100%;
+      background: #E8DFD2;
+      border-radius: 18px;
+      padding: 46px 22px 22px;
+      box-shadow: 0 34px 70px rgba(20, 16, 12, 0.38);
+      border: 1px solid rgba(54, 47, 41, 0.22);
+      overflow: hidden;
+    }
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 118px;
+      background: linear-gradient(180deg, #D9CEBE 0%, #E3D9CA 100%);
+      clip-path: polygon(0 0, 50% 66%, 100% 0);
+      border-bottom: 1px solid rgba(54, 47, 41, 0.14);
+      pointer-events: none;
+    }
+    .env-seal {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #433930 0%, #241E1A 100%);
+      color: #FAF7F2;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(24, 19, 15, 0.3), inset 0 1px 0 rgba(255,255,255,0.22);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .env-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 4;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: rgba(250, 247, 242, 0.8);
+      border: 1px solid rgba(54, 47, 41, 0.18);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+    .env-close:hover { background: var(--espresso); color: #FAF7F2; }
+    .env-letter {
+      position: relative;
+      z-index: 2;
+      background: #FAF7F2;
+      border-radius: 12px;
+      padding: 28px 24px 22px;
+      border: 1px solid rgba(54, 47, 41, 0.14);
+      box-shadow: 0 10px 26px rgba(36, 31, 27, 0.09);
+    }
+    .env-letter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed rgba(54, 47, 41, 0.18);
+    }
+    .env-to {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .env-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .env-stamp {
+      flex-shrink: 0;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px dashed rgba(54, 47, 41, 0.3);
+      padding: 5px 8px;
+      border-radius: 4px;
+      text-align: center;
+      line-height: 1.3;
+    }
     .reel-caption {
       padding: 0 5px;
       text-align: center;
@@ -1402,7 +1505,7 @@
           <button class="acct-tab" id="tab-xwxsxyx" onclick="switchSocial('xwxsxyx')">@xwxsxyx &middot; 8.9K</button>
           <button class="acct-tab" id="tab-podcast" onclick="switchSocial('podcast')">Podcast</button>
         </div>
-        <div class="combined-pill" id="combinedPill">Est. Total Reels Views: <strong>5.0M+</strong></div>
+        <div class="combined-pill" id="combinedPill">Est. Total Reels Views: <strong>7.0M+</strong></div>
       </div>
 
       <!-- Top Row: Editorial Comp Card (Left) + 2x2 KPI Grid (Right) -->
@@ -1420,23 +1523,26 @@
       </div>
     </div>
 
-    <!-- Brand & Speaking Inquiry Modal -->
+    <!-- Editorial Envelope ("信封") Inquiry Modal -->
     <div class="app-modal" id="contactModal" onclick="closeContactModal()">
-      <div class="app-modal-box" style="max-width:520px; height:auto; padding:0;" onclick="event.stopPropagation()">
-        <div class="app-modal-head">
-          <span id="contactModalTitle">Brand &amp; Speaking Inquiries</span>
-          <button class="yt-close" onclick="closeContactModal()">Close &times;</button>
-        </div>
-        <div style="padding:24px 26px 26px; background:var(--paper-card); color:var(--ink);">
-          <p style="font-size:0.9rem; line-height:1.6; color:var(--muted); margin:0 0 18px;">
-            For brand collaborations, music &amp; AI talks, podcast appearances, or media inquiries, reach out directly:
-          </p>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border:1px solid var(--hairline); border-radius:10px; background:rgba(255,255,255,0.65); margin-bottom:16px;">
-            <span style="font-size:0.88rem; font-weight:600;">wongsumyujenny@gmail.com</span>
-            <button id="copyEmailBtn" class="d1-btn" style="padding:6px 12px;" onclick="copyEmail()">Copy Email</button>
+      <div class="env-card" onclick="event.stopPropagation()">
+        <div class="env-flap"></div>
+        <div class="env-seal">JW</div>
+        <button class="env-close" onclick="closeContactModal()">Close &times;</button>
+        <div class="env-letter">
+          <div class="env-letter-head">
+            <div>
+              <div class="env-to" id="contactModalTitle">To: Jenny Wong (@song4song._)</div>
+              <div class="env-sub">Brand Collaborations &middot; Speaking &middot; Music &amp; AI Media</div>
+            </div>
+            <div class="env-stamp">HKG<br/>AIRMAIL</div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border:1px solid var(--hairline); border-radius:9px; background:#F3EDE3; margin-bottom:16px;">
+            <span style="font-size:0.86rem; font-weight:600; color:var(--ink);">wongsumyujenny@gmail.com</span>
+            <button id="copyEmailBtn" class="d1-btn" style="padding:5px 12px;" onclick="copyEmail()">Copy</button>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <a id="contactMailto" href="mailto:wongsumyujenny@gmail.com" class="d1-btn">Open Email App &nearr;</a>
+            <a id="contactMailto" href="mailto:wongsumyujenny@gmail.com" class="d1-btn">Send Email &nearr;</a>
             <a href="https://www.instagram.com/song4song._/" target="_blank" rel="noopener" class="d1-btn d1-btn-ghost">DM @song4song._ &nearr;</a>
             <a href="https://www.instagram.com/xwxsxyx/" target="_blank" rel="noopener" class="d1-btn d1-btn-ghost">DM @xwxsxyx &nearr;</a>
             <a href="https://www.linkedin.com/in/jenny-wong" target="_blank" rel="noopener" class="d1-btn d1-btn-ghost">LinkedIn &nearr;</a>
@@ -1897,7 +2003,7 @@
         ],
         kpis: [
           { val: "33.2K", lbl: "IG Followers", dark: true, tip: "33,239 followers" },
-          { val: "3.16M+", lbl: "Top 10 Reels Views", tip: "Sum of top 10 non-overlapping Reels on @song4song._" },
+          { val: "4.67M+", lbl: "Top 10 Reels Views", tip: "Sum of top 10 non-overlapping Reels on @song4song._" },
           { val: "45.7K", lbl: "Top Reel Likes", tip: "Highest liked Reel (770K views)" },
           { val: "258", lbl: "Posts & Reels" }
         ],
@@ -1911,8 +2017,16 @@
             url: "https://www.instagram.com/song4song._/reel/DP1MsLgCZkE/"
           },
           {
+            title: "《友誼頌》Original Cantonese",
+            sub: "#02 · 179 Comments · 16.3K Shares",
+            views: "553K Views",
+            likes: "♥ 30.9K",
+            img: "assets/reels/DLZ8lcNJ6RZ.jpg",
+            url: "https://www.instagram.com/song4song._/reel/DLZ8lcNJ6RZ/"
+          },
+          {
             title: "《酒局》Cantonese Rap Remix",
-            sub: "#02 · 83 Comments · Original: 落坊",
+            sub: "#03 · 83 Comments · Original: 落坊",
             views: "502K Views",
             likes: "♥ 25.2K",
             img: "assets/reels/DF-Q2_gSxyp.jpg",
@@ -1920,67 +2034,59 @@
           },
           {
             title: "女仔一定要識得撒嬌嗎？",
-            sub: "#03 · 206 Comments · Viral Reel",
+            sub: "#04 · 206 Comments · Viral Reel",
             views: "463K Views",
             likes: "♥ 27.9K",
             img: "assets/reels/DQO2uDeifcQ.jpg",
             url: "https://www.instagram.com/song4song._/reel/DQO2uDeifcQ/"
           },
           {
+            title: "《打工舞》Jenny & Kelly",
+            sub: "#05 · 49 Comments · 12.9K Shares",
+            views: "447K Views",
+            likes: "♥ 13.2K",
+            img: "assets/reels/DOn1UU7CYrH.jpg",
+            url: "https://www.instagram.com/song4song._/reel/DOn1UU7CYrH/"
+          },
+          {
             title: "《速食愛情gang》Cantonese Rewrite",
-            sub: "#04 · 107 Comments · Private Party",
+            sub: "#06 · 107 Comments · Private Party",
             views: "438K Views",
             likes: "♥ 26.1K",
             img: "assets/reels/DHYaB0lJRgr.jpg",
             url: "https://www.instagram.com/song4song._/reel/DHYaB0lJRgr/"
           },
           {
-            title: "當我不再強迫自己在每個場合都化妝",
-            sub: "#05 · 35 Comments · Self-Acceptance",
-            views: "365K Views",
-            likes: "♥ 10.8K",
-            img: "assets/reels/Db8AeadoJ20.jpg",
-            url: "https://www.instagram.com/song4song._/reel/Db8AeadoJ20/"
+            title: "《IG沉船記》Part 1",
+            sub: "#07 · 62 Comments · 12K Shares",
+            views: "408K Views",
+            likes: "♥ 32.1K",
+            img: "assets/reels/DJwu1Tgu8MQ.jpg",
+            url: "https://www.instagram.com/song4song._/reel/DJwu1Tgu8MQ/"
           },
           {
-            title: "《曖昧のdate》Live Session",
-            sub: "#06 · 35 Comments · Original Trio",
-            views: "160K Views",
-            likes: "♥ 9.1K",
-            img: "assets/reels/DRZZwaCib-O.jpg",
-            url: "https://www.instagram.com/song4song._/reel/DRZZwaCib-O/"
+            title: "《我的MK年代》（字幕版）",
+            sub: "#08 · 89 Comments · 17K Shares",
+            views: "390K Views",
+            likes: "♥ 20.4K",
+            img: "assets/reels/DNQa9XFJ2Oa.jpg",
+            url: "https://www.instagram.com/song4song._/reel/DNQa9XFJ2Oa/"
           },
           {
-            title: "女仔一定要識得撒嬌嗎？(Pt. 2)",
-            sub: "#07 · 47 Comments · Vocal Cut",
-            views: "126K Views",
-            likes: "♥ 7.2K",
-            img: "assets/reels/DQPkXVREofG.jpg",
-            url: "https://www.instagram.com/song4song._/reel/DQPkXVREofG/"
+            title: "《曖昧のdate》思緒已被你牽動",
+            sub: "#09 · 53 Comments · 9.5K Shares",
+            views: "375K Views",
+            likes: "♥ 29.0K",
+            img: "assets/reels/DJZic0mOSKG.jpg",
+            url: "https://www.instagram.com/song4song._/reel/DJZic0mOSKG/"
           },
           {
-            title: "粵語填詞AI 0243轉譯器正式上線 ✨",
-            sub: "#08 · 1.2K Comments · Cantolyrics AI",
-            views: "122K Views",
-            likes: "♥ 4.0K",
-            img: "assets/reels/DZcuQBTPxv5.jpg",
-            url: "https://www.instagram.com/song4song._/reel/DZcuQBTPxv5/"
-          },
-          {
-            title: "第一次唱廣東話改詞 + 跳舞 XD",
-            sub: "#09 · 12 Comments · 原曲: 一點點",
-            views: "113K Views",
-            likes: "♥ 2.5K",
-            img: "assets/reels/DQeEKjHkrDd.jpg",
-            url: "https://www.instagram.com/song4song._/reel/DQeEKjHkrDd/"
-          },
-          {
-            title: "《分手只需一人同意》x Jenny",
-            sub: "#10 · 47 Comments · Rap Collab",
-            views: "101K Views",
-            likes: "♥ 3.7K",
-            img: "assets/reels/DPwDa0oE12b.jpg",
-            url: "https://www.instagram.com/song4song._/reel/DPwDa0oE12b/"
+            title: "今日唔唱歌 今日卸妝",
+            sub: "#10 · 374 Comments · Self-Acceptance",
+            views: "322K Views",
+            likes: "♥ 13.7K",
+            img: "assets/reels/DLKw-g9JIST.jpg",
+            url: "https://www.instagram.com/song4song._/reel/DLKw-g9JIST/"
           }
         ],
         ctaLabel: "Visit @song4song._ ↗"
@@ -1997,7 +2103,7 @@
         ],
         kpis: [
           { val: "8.9K", lbl: "IG Followers", dark: true, tip: "8,857 followers" },
-          { val: "1.97M+", lbl: "Top 10 Reels Views", tip: "Sum of top 10 most-viewed Reels on @xwxsxyx" },
+          { val: "1.89M+", lbl: "Top 10 Reels Views", tip: "Sum of top 10 unique Reels on @xwxsxyx" },
           { val: "210K", lbl: "Solo Top Reel", tip: "Highest solo Reel (鍾意返工嘅自己多d XD)" },
           { val: "93", lbl: "Curated Posts" }
         ],
@@ -2035,16 +2141,8 @@
             url: "https://www.instagram.com/xwxsxyx/reel/DXWllGtCSGx/"
           },
           {
-            title: "當你打字嘅時候有人同你講嘢 (Cut 2)",
-            sub: "#05 · 3 Comments · Viral Cut",
-            views: "145K Views",
-            likes: "♥ 3.5K",
-            img: "assets/reels/DXWl-ptiRg0.jpg",
-            url: "https://www.instagram.com/xwxsxyx/reel/DXWl-ptiRg0/"
-          },
-          {
             title: "《青花瓷》粵語版 by Cantolyrics AI",
-            sub: "#06 · 46 Comments · AI Lyric Demo",
+            sub: "#05 · 46 Comments · AI Lyric Demo",
             views: "108K Views",
             likes: "♥ 3.2K",
             img: "assets/reels/DR4jY6mktg_.jpg",
@@ -2052,7 +2150,7 @@
           },
           {
             title: "Best friend: 呢個世界除咗戀愛仲有好多種愛",
-            sub: "#07 · 37 Comments · Friendship",
+            sub: "#06 · 37 Comments · Friendship",
             views: "105K Views",
             likes: "♥ 9.1K",
             img: "assets/reels/DX_m8apph_c.jpg",
@@ -2060,7 +2158,7 @@
           },
           {
             title: "喺香港，我哋唔講做兵，我哋講",
-            sub: "#08 · 11 Comments · HK Culture",
+            sub: "#07 · 11 Comments · HK Culture",
             views: "103K Views",
             likes: "♥ 6.6K",
             img: "assets/reels/DTVOpRQjAff.jpg",
@@ -2068,7 +2166,7 @@
           },
           {
             title: "《Really like you》粵語版",
-            sub: "#09 · 13 Comments · Cantonese Cover",
+            sub: "#08 · 13 Comments · Cantonese Cover",
             views: "99.9K Views",
             likes: "♥ 3.9K",
             img: "assets/reels/DUxm9I8CQWu.jpg",
@@ -2076,11 +2174,19 @@
           },
           {
             title: "《他與我在自修室》by Cantolyrics AI",
-            sub: "#10 · 13 Comments · Study Room Remix",
+            sub: "#09 · 13 Comments · Study Room Remix",
             views: "89.3K Views",
             likes: "♥ 4.2K",
             img: "assets/reels/DR9asHBCQmX.jpg",
             url: "https://www.instagram.com/xwxsxyx/reel/DR9asHBCQmX/"
+          },
+          {
+            title: "我學會了不再用別人的尺去丈量自己",
+            sub: "#10 · 95 Comments · Self-Growth",
+            views: "67.1K Views",
+            likes: "♥ 2.5K",
+            img: "assets/reels/DYxKxCBvCoP.jpg",
+            url: "https://www.instagram.com/xwxsxyx/reel/DYxKxCBvCoP/"
           }
         ],
         ctaLabel: "Visit @xwxsxyx ↗"
@@ -2259,9 +2365,9 @@
     switchSocial('song4song');
 
     function openContactModal(handle) {
-      document.getElementById('contactModalTitle').textContent = `Brand & Speaking Inquiries (${handle})`;
+      document.getElementById('contactModalTitle').textContent = `To: Jenny Wong (${handle})`;
       document.getElementById('contactMailto').href = `mailto:wongsumyujenny@gmail.com?subject=${encodeURIComponent('Brand / Speaking Inquiry (' + handle + ')')}`;
-      document.getElementById('copyEmailBtn').textContent = 'Copy Email';
+      document.getElementById('copyEmailBtn').textContent = 'Copy';
       document.getElementById('contactModal').classList.add('open');
     }
     function closeContactModal() {
@@ -2320,7 +2426,7 @@
         const pill = document.getElementById('combinedPill');
         if (pill) {
           const liveBadge = payload.live ? '<span class="live-dot" title="Synced live with Meta Instagram API"></span>Live · ' : '';
-          pill.innerHTML = `${liveBadge}Est. Total Reels Views: <strong>5.0M+</strong>`;
+          pill.innerHTML = `${liveBadge}Est. Total Reels Views: <strong>7.0M+</strong>`;
         }
 
         /* Keep Music & About totals synced automatically */
