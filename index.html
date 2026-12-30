@@ -171,8 +171,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 22px;
-      padding: 28px 16px 26px;
+      gap: 14px;
+      padding: 16px 16px 18px;
       overflow: hidden;
       cursor: grab;
     }
@@ -193,14 +193,14 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1280px;
+      max-width: 1380px;
       flex: 1;
       min-height: 0;
-      max-height: 480px;
+      max-height: 600px;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1500px;
+      perspective: 1600px;
       transform-style: preserve-3d;
     }
 
@@ -218,14 +218,14 @@
       transform-style: preserve-3d;
     }
 
-    /* Rounded Espresso-Brown 3D Music Player Card — Real 18px-Thick Physical 3D Slab */
+    /* Rounded Espresso-Brown Music Player Card — Larger Hero Proportions */
     .music-card {
       position: absolute;
-      width: clamp(210px, 28svh, 270px);
+      width: clamp(255px, 36svh, 338px);
       background: linear-gradient(160deg, #3C342C 0%, #241E1A 100%);
       color: #FAF7F2;
-      border-radius: 24px;
-      padding: 14px 14px 16px;
+      border-radius: 28px;
+      padding: 17px 17px 19px;
       box-shadow:
         0 34px 66px rgba(24, 19, 15, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.22);
@@ -283,9 +283,9 @@
     }
 
     .track-title {
-      font-size: 0.98rem;
+      font-size: 1.08rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       margin: 0 0 3px;
       color: #FAF7F2;
       white-space: nowrap;
@@ -293,7 +293,7 @@
       text-overflow: ellipsis;
     }
     .track-artist {
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       color: #BDB2A7;
       margin: 0 0 13px;
       white-space: nowrap;
@@ -357,15 +357,15 @@
     .c-icon:hover { opacity: 1; transform: scale(1.15); }
     .c-icon.liked { color: #E07A5F; opacity: 1; }
     .c-play {
-      width: 42px;
-      height: 42px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: #FAF7F2;
       color: var(--espresso);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       box-shadow: 0 6px 18px rgba(0,0,0,0.28);
       transition: transform 0.18s ease;
     }
@@ -1411,11 +1411,11 @@
           continue;
         }
 
-        /* Curved A24 diagonal orbital path — sleek clean perspective without bulky slab extrusion */
+        /* Curved A24 diagonal orbital path — sleek clean perspective scaled for bigger hero cards */
         const spread = isExpanded ? 1.75 : 1;
-        const x = d * 305 * spread;
+        const x = d * 365 * spread;
         const y = -d * 20 + Math.pow(absD, 1.4) * 10 + floatY;
-        const z = (isExpanded ? -180 : 45) - absD * 160;
+        const z = (isExpanded ? -180 : 35) - absD * 175;
         const rotY = -d * 22 + (isCenter ? mouseNX * 8 : 0);
         const rotX = (isCenter ? -mouseNY * 6 : 0);
         const rotZ = -d * 3.6 + floatRot;
