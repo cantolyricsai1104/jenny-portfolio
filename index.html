@@ -2098,7 +2098,7 @@
         igUrl: "https://www.instagram.com/xwxsxyx/",
         rows: [
           { label: "Channels", val: "@xwxsxyx · Podcast @jkpodcast_1102" },
-          { label: "Focus", val: "Personal Brand · 共鳴小劇場 · Hong Kong Lifestyle · Stage & Founder Diary" },
+          { label: "Focus", val: "Personal Brand · Relatable Micro-Skits · Hong Kong Lifestyle · Stage & Founder Diary" },
           { label: "Community & Press", val: "AI Dream Lab (150+) · Hibefriend (20+ Events)" }
         ],
         kpis: [
@@ -2194,7 +2194,8 @@
       podcast: {
         eyebrow: "PODCAST & INTERVIEWS // 《JK PODCAST》 × 《採訪100個JENNY欣賞的人》",
         handle: "Podcast",
-        portrait: "assets/podcast/u7nKd3VRPBg.jpg",
+        portrait: "assets/podcast/3rWy4zwO858.jpg",
+        portraitPos: "26% center",
         igUrl: "https://www.youtube.com/playlist?list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV",
         extraBtn: {
           label: "《採訪100個Jenny欣賞的人》↗",
@@ -2324,7 +2325,7 @@
 
       document.getElementById('d1Comp').innerHTML = `
         <div class="d1-portrait">
-          <img src="${data.portrait}" alt="${data.handle} portrait" />
+          <img src="${data.portrait}" alt="${data.handle} portrait" ${data.portraitPos ? `style="object-position:${data.portraitPos};"` : ''} />
         </div>
         <div class="d1-meta">
           ${data.rows.map(r => `
