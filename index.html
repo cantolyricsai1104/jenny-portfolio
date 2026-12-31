@@ -988,6 +988,15 @@
       justify-content: space-between;
       min-width: 0;
     }
+    .d1-comp.is-wide-portrait {
+      grid-template-columns: 208px 1fr;
+    }
+    .d1-portrait.is-wide {
+      aspect-ratio: 16 / 9;
+    }
+    .d1-portrait.is-wide img {
+      object-position: center center;
+    }
     .d1-row {
       display: grid;
       grid-template-columns: 112px 1fr;
@@ -2194,8 +2203,8 @@
       podcast: {
         eyebrow: "PODCAST & INTERVIEWS // 《JK PODCAST》 × 《採訪100個JENNY欣賞的人》",
         handle: "Podcast",
-        portrait: "assets/podcast/3rWy4zwO858.jpg",
-        portraitPos: "26% center",
+        portrait: "assets/podcast/wBN9eS8sZ-Y.jpg",
+        portraitWide: true,
         igUrl: "https://www.youtube.com/playlist?list=PLpx2vocKsA0DGTOhreWxS6QjEB511lbXV",
         extraBtn: {
           label: "《採訪100個Jenny欣賞的人》↗",
@@ -2323,8 +2332,10 @@
       document.getElementById('tab-podcast').classList.toggle('active', key === 'podcast');
       document.getElementById('reelsEyebrow').textContent = data.eyebrow;
 
-      document.getElementById('d1Comp').innerHTML = `
-        <div class="d1-portrait">
+      const compEl = document.getElementById('d1Comp');
+      compEl.classList.toggle('is-wide-portrait', Boolean(data.portraitWide));
+      compEl.innerHTML = `
+        <div class="d1-portrait ${data.portraitWide ? 'is-wide' : ''}">
           <img src="${data.portrait}" alt="${data.handle} portrait" ${data.portraitPos ? `style="object-position:${data.portraitPos};"` : ''} />
         </div>
         <div class="d1-meta">
