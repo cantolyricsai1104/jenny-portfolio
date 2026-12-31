@@ -989,13 +989,34 @@
       min-width: 0;
     }
     .d1-comp.is-wide-portrait {
-      grid-template-columns: 208px 1fr;
+      grid-template-columns: 260px 1fr;
+      align-items: center;
     }
     .d1-portrait.is-wide {
-      aspect-ratio: 16 / 9;
+      aspect-ratio: auto;
+      background: #F4EFE7;
+      display: flex;
+      flex-direction: column;
     }
     .d1-portrait.is-wide img {
+      aspect-ratio: 16 / 9;
+      height: auto;
       object-position: center center;
+    }
+    .d1-portrait-cap {
+      padding: 8px 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+      border-top: 1px solid rgba(54, 47, 41, 0.08);
+      line-height: 1.3;
+    }
+    .kpi-grid-2x2.is-3col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .kpi-grid-2x2.is-3col .kpi-card:first-child {
+      grid-column: span 2;
     }
     .d1-row {
       display: grid;
@@ -2217,10 +2238,10 @@
         ],
         kpis: [
           { val: "19", lbl: "Video Episodes", dark: true, tip: "9 JK Podcast + 10 Interview episodes on YouTube" },
-          { val: "100", lbl: "Guest Goal · 採訪100人", tip: "Interviewing 100 inspiring founders & creators in Hong Kong" },
           { val: "9 Eps", lbl: "《JK Podcast》" },
           { val: "10 Eps", lbl: "《採訪100個Jenny欣賞的人》" }
         ],
+        portraitCap: "EP.7 深度剖析香港填詞行業 · Hariah",
         wideMedia: true,
         reels: [
           {
@@ -2337,6 +2358,7 @@
       compEl.innerHTML = `
         <div class="d1-portrait ${data.portraitWide ? 'is-wide' : ''}">
           <img src="${data.portrait}" alt="${data.handle} portrait" ${data.portraitPos ? `style="object-position:${data.portraitPos};"` : ''} />
+          ${data.portraitCap ? `<div class="d1-portrait-cap">${data.portraitCap}</div>` : ''}
         </div>
         <div class="d1-meta">
           ${data.rows.map(r => `
@@ -2353,7 +2375,9 @@
         </div>
       `;
 
-      document.getElementById('kpiGrid').innerHTML = data.kpis.map(k => `
+      const kpiEl = document.getElementById('kpiGrid');
+      kpiEl.classList.toggle('is-3col', data.kpis.length === 3);
+      kpiEl.innerHTML = data.kpis.map(k => `
         <div class="kpi-card ${k.dark ? 'is-dark' : ''}" ${k.tip ? `title="${k.tip}"` : ''}>
           <div class="kpi-val">${k.val}</div>
           <div class="kpi-lbl">${k.lbl}</div>
