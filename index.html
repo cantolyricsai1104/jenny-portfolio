@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jenny Wong — Music &amp; AI Apps</title>
-  <meta name="description" content="Jenny Wong (Wong Sum Yu) — Hong Kong AI Product Builder & Cantonese Songwriter/Rapper. 101+ songs on YouTube, 34K+ IG followers, and 4 shipped AI & iOS apps." />
+  <title>Jenny Wong — AI Apps &amp; Music</title>
+  <meta name="description" content="Jenny Wong (Wong Sum Yu) — Hong Kong AI Product Builder & Cantonese Songwriter/Rapper. 104+ songs on YouTube, 34K+ IG followers, and 4 shipped AI & iOS apps." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1084,10 +1084,12 @@
       box-shadow: 0 16px 34px rgba(36, 31, 27, 0.2);
     }
     .kpi-card .kpi-val {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.0rem, 3.2vw, 2.7rem);
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.95rem, 3.1vw, 2.55rem);
       font-weight: 500;
-      line-height: 1.05;
+      letter-spacing: -0.025em;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.06;
       color: var(--ink);
       margin-bottom: 5px;
     }
@@ -1305,29 +1307,497 @@
     }
 
     /* ============================================================
-       PAGE 3: ABOUT — True Airy Frosted Glass (半透明) over 3D Scene
+       PAGE 3: ABOUT — VISUALIZED CV (3D 工牌 + TIMELINE + SKILLS + CONTACT)
     ============================================================ */
     .about-wrap {
-      max-width: 780px;
+      max-width: 980px;
       width: calc(100% - 40px);
-      margin: 44px auto 44px;
-      padding: 40px 44px;
+      margin: 24px auto 48px;
+      padding: 12px 0 24px;
       position: relative;
       z-index: 4;
-      background: rgba(246, 242, 235, 0.48);
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      border: 1px solid rgba(255, 255, 255, 0.58);
-      border-radius: 24px;
-      box-shadow:
-        0 24px 60px rgba(42, 36, 31, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
-    .about-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.4rem, 4.6vw, 3.8rem); font-weight: 400; line-height: 1.05; margin: 0 0 20px; }
-    .about-grid { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--hairline); }
+    .about-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 400;
+      font-variant-numeric: lining-nums;
+      line-height: 1.08;
+      margin: 0 0 14px;
+    }
+    .about-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .about-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .about-sec-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.05;
+      margin: 4px 0 0;
+      color: var(--ink);
+    }
+    .about-sec-title em { font-style: italic; font-weight: 400; color: var(--muted); font-size: 0.78em; margin-left: 6px; }
+    .about-divider {
+      margin: 38px 0 32px;
+      border: 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* 1. 3D Hanging ID Badge (工牌) Hero */
+    .cv-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .cv-hero-stage {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      padding: 6px 0 26px;
+    }
+    .cv-name-left, .cv-name-right {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.8rem, 6vw, 4.7rem);
+      font-weight: 400;
+      line-height: 0.95;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .cv-name-left { text-align: right; }
+    .cv-name-right { text-align: left; font-style: italic; }
+
+    .lanyard-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1100px;
+      padding-top: 4px;
+    }
+    .lanyard-strap {
+      width: 24px;
+      height: 52px;
+      background: linear-gradient(90deg, #241E1A 0%, #3A312A 50%, #241E1A 100%);
+      border-radius: 0 0 3px 3px;
+      box-shadow: 0 6px 14px rgba(36, 31, 27, 0.22);
+      position: relative;
+      z-index: 2;
+    }
+    .lanyard-clasp {
+      width: 30px;
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #D5CFC5 0%, #8E8478 55%, #5A5147 100%);
+      border: 1px solid rgba(36, 31, 27, 0.28);
+      margin-top: -2px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 3px 8px rgba(36, 31, 27, 0.22);
+    }
+    .lanyard-ring {
+      width: 18px;
+      height: 10px;
+      border: 2px solid #8E8478;
+      border-top: 0;
+      border-radius: 0 0 10px 10px;
+      margin-top: -1px;
+      z-index: 3;
+    }
+    .id-badge-3d {
+      width: 222px;
+      background: linear-gradient(160deg, #FFFDF9 0%, #F4EFE6 100%);
+      border: 1px solid rgba(54, 47, 41, 0.16);
+      border-radius: 16px;
+      padding: 14px 14px 15px;
+      margin-top: -4px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      box-shadow:
+        0 22px 44px rgba(36, 31, 27, 0.14),
+        0 4px 12px rgba(36, 31, 27, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      cursor: grab;
+      user-select: none;
+      overflow: hidden;
+    }
+    .id-badge-3d::before {
+      display: none;
+    }
+    .id-slot {
+      width: 44px;
+      height: 7px;
+      border-radius: 999px;
+      background: #E2DACD;
+      border: 1px solid rgba(54, 47, 41, 0.18);
+      margin: 0 auto 10px;
+    }
+    .id-photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(54, 47, 41, 0.1);
+      margin-bottom: 11px;
+    }
+    .id-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .id-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .id-badge-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    .id-badge-role {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .id-badge-code {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-variant-numeric: lining-nums tabular-nums;
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .cv-bio-box {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      text-shadow: 0 1px 16px rgba(246, 242, 235, 0.96);
+    }
+    .cv-bio-text {
+      font-size: 0.95rem;
+      line-height: 1.72;
+      color: var(--ink);
+      margin: 0 0 18px;
+    }
+
+    /* 2. Work Experience Alternating Timeline */
+    .tl-timeline {
+      position: relative;
+      padding: 8px 0;
+    }
+    .tl-timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: var(--hairline);
+      transform: translateX(-50%);
+    }
+    .tl-row {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .tl-row:last-child { margin-bottom: 0; }
+    .tl-card {
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(54, 47, 41, 0.14);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(36, 31, 27, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .tl-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(54, 47, 41, 0.28);
+      box-shadow: 0 14px 30px rgba(36, 31, 27, 0.08);
+    }
+    .tl-node {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--espresso);
+      color: #FAF7F2;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 0 5px rgba(246, 242, 235, 0.9);
+    }
+    .tl-date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .tl-date.align-right { text-align: right; }
+    .tl-date.align-left { text-align: left; }
+    .tl-company {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .tl-role {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #6B5C4E;
+      margin-bottom: 8px;
+    }
+    .tl-desc {
+      font-size: 0.81rem;
+      line-height: 1.56;
+      color: var(--muted);
+      margin: 0;
+    }
+    .cv-edu-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .cv-edu-card {
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(54, 47, 41, 0.12);
+      border-radius: 13px;
+      padding: 13px 15px;
+    }
+    .cv-edu-k {
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .cv-edu-v {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .cv-edu-s {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-variant-numeric: lining-nums;
+    }
+
+    /* 3. Skills / Capabilities Interactive Split Showcase */
+    .skills-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .skill-row {
+      display: grid;
+      grid-template-columns: 32px 1fr 18px;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--hairline);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, padding-left 0.18s ease;
+    }
+    .skill-row:first-child { border-top: 1px solid var(--hairline); }
+    .skill-row:hover, .skill-row.active {
+      background: rgba(255, 253, 249, 0.72);
+      padding-left: 16px;
+    }
+    .skill-num {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding-top: 4px;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .skill-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.34rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+    .skill-brief {
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+    }
+    .skill-arrow {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 4px;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .skill-row.active .skill-arrow, .skill-row:hover .skill-arrow {
+      color: var(--ink);
+      transform: translate(2px, -2px);
+    }
+
+    /* Editorial Dossier Binder Card */
+    .dossier-card {
+      background: linear-gradient(155deg, #FFFDF9 0%, #EFE8DB 100%);
+      border: 1px solid rgba(54, 47, 41, 0.18);
+      border-radius: 18px;
+      padding: 22px 22px 20px;
+      box-shadow:
+        0 18px 40px rgba(36, 31, 27, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      position: relative;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dossier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(54, 47, 41, 0.2);
+      margin-bottom: 14px;
+      font-variant-numeric: lining-nums;
+    }
+    .dossier-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.12;
+      margin: 0 0 8px;
+    }
+    .dossier-body {
+      font-size: 0.82rem;
+      line-height: 1.58;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .dossier-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .dossier-tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(54, 47, 41, 0.14);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+    .dossier-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(54, 47, 41, 0.12);
+    }
+
+    /* 4. Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .contact-box {
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(54, 47, 41, 0.14);
+      border-radius: 14px;
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .contact-box:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .contact-k {
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .contact-v {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
     @media (max-width: 940px) {
-      .apps-row-top, .apps-row-bot, .about-grid, .social-hero { grid-template-columns: 1fr; }
+      .apps-row-top, .apps-row-bot, .social-hero, .skills-split, .cv-edu-strip, .contact-grid { grid-template-columns: 1fr; }
+      .about-wrap { padding: 26px 20px 30px; }
+      .cv-hero-stage { grid-template-columns: 1fr; gap: 10px; text-align: center; }
+      .cv-name-left, .cv-name-right { text-align: center; }
+      .tl-timeline::before { left: 15px; transform: none; }
+      .tl-row { grid-template-columns: 32px 1fr; gap: 10px; }
+      .tl-row .tl-node { grid-column: 1; grid-row: 1; }
+      .tl-row .tl-date { grid-column: 2; grid-row: 1; text-align: left !important; margin-bottom: -4px; }
+      .tl-row .tl-card { grid-column: 2; grid-row: 2; }
       .d1-comp { grid-template-columns: 1fr; }
       .d1-portrait { max-width: 180px; }
       .reels-grid-5 { grid-template-columns: repeat(2, 1fr); }
@@ -1342,38 +1812,38 @@
   <!-- CENTERED MINIMAL NAV -->
   <header class="site-header">
     <nav class="nav-inner">
-      <button class="nav-brand" onclick="showPage('music')">JENNY WONG</button>
+      <button class="nav-brand" onclick="showPage('about')">JENNY WONG</button>
       <span class="nav-sep"></span>
-      <button class="nav-link active" data-page="music" onclick="showPage('music')">Music</button>
-      <span class="nav-sep"></span>
-      <button class="nav-link" data-page="apps" onclick="showPage('apps')">AI Apps</button>
+      <button class="nav-link active" data-page="about" onclick="showPage('about')">About</button>
       <span class="nav-sep"></span>
       <button class="nav-link" data-page="social" onclick="showPage('social')">Media Kit</button>
       <span class="nav-sep"></span>
-      <button class="nav-link" data-page="about" onclick="showPage('about')">About</button>
+      <button class="nav-link" data-page="music" onclick="showPage('music')">Music</button>
+      <span class="nav-sep"></span>
+      <button class="nav-link" data-page="apps" onclick="showPage('apps')">AI Apps</button>
     </nav>
   </header>
 
   <!-- ============================================================
        PAGE 1: MUSIC — CONTINUOUS 3D PHYSICS ORBITAL CAROUSEL
   ============================================================ -->
-  <section id="page-music" class="page-view active">
+  <section id="page-music" class="page-view">
     <div class="music-wrap" id="musicWrap">
-      <div class="watermark wm-music-top" id="wmTop">JENNY WONG // SOUND &amp; CODE<br/>101 SONGS &amp; AI</div>
+      <div class="watermark wm-music-top" id="wmTop">JENNY WONG // SOUND &amp; CODE<br/>104 SONGS &amp; AI</div>
       <div class="watermark wm-music-bot" id="wmBot">CANTOLYRICS<br/>MUSIC &amp; AI</div>
 
       <div class="carousel-stage" id="carouselStage"></div>
 
       <div class="music-caption">
         <div class="music-stats">
-          <a href="https://www.youtube.com/playlist?list=PLpx2vocKsA0AgmRb8Cbn1pWz3PT84rLvX" target="_blank" rel="noopener">All 101 Songs on YouTube &nearr;</a>
+          <a href="https://www.youtube.com/playlist?list=PLpx2vocKsA0AgmRb8Cbn1pWz3PT84rLvX" target="_blank" rel="noopener">All 104 Songs on YouTube &nearr;</a>
           &nbsp;&middot;&nbsp;
           <a href="https://open.spotify.com/artist/4NB6MnJ9Lafmk9COCPxDLC?si=zFUgVaU7SmifnqFhwRYGpw&utm_source=copy-link" target="_blank" rel="noopener">Spotify &nearr;</a>
         </div>
         <div class="scroll-hint">
           <button class="hint-btn" onclick="nudgeTrack(-1)" aria-label="Previous track">&larr;</button>
-          <span class="track-counter" id="trackCounter">01 / 94</span>
-          <button class="tracklist-btn" id="tracklistBtn" onclick="toggleTracklist()">Tracklist (94) &#9662;</button>
+          <span class="track-counter" id="trackCounter">01 / 104</span>
+          <button class="tracklist-btn" id="tracklistBtn" onclick="toggleTracklist()">Tracklist (104) &#9662;</button>
           <span>Scroll or Drag &middot; Click &#9654; to Play</span>
           <button class="hint-btn" onclick="nudgeTrack(1)" aria-label="Next track">&rarr;</button>
         </div>
@@ -1383,7 +1853,7 @@
     <!-- Tracklist Search & Jump Popover -->
     <div class="tl-drawer" id="tlDrawer" onclick="event.stopPropagation()">
       <div class="tl-top">
-        <input type="text" class="tl-search" id="tlSearch" placeholder="Search 94 Cantonese songs &amp; raps..." oninput="renderTracklist(this.value)" />
+        <input type="text" class="tl-search" id="tlSearch" placeholder="Search 104 Cantonese songs &amp; raps..." oninput="renderTracklist(this.value)" />
         <button class="tracklist-btn" onclick="toggleTracklist()">Close &times;</button>
       </div>
       <div class="tl-list" id="tlList"></div>
@@ -1573,36 +2043,224 @@
   <!-- ============================================================
        PAGE 3: ABOUT
   ============================================================ -->
-  <section id="page-about" class="page-view">
+  <section id="page-about" class="page-view active">
     <div class="about-wrap">
-      <div style="font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;">Hong Kong &middot; AI Product Builder &amp; Cantonese Songwriter</div>
-      <h1 class="about-title">Building AI products from 0 &rarr; 1, and writing 101+ Cantonese songs for <span data-live-followers-short>42K+</span> people.</h1>
+      <!-- 1. HERO + 3D HANGING ID BADGE (工牌) -->
+      <div class="cv-hero-stage">
+        <div class="cv-name-left">Jenny</div>
 
-      <div class="about-grid">
+        <div class="lanyard-wrap">
+          <div class="lanyard-strap" aria-hidden="true"></div>
+          <div class="lanyard-clasp" aria-hidden="true"></div>
+          <div class="lanyard-ring" aria-hidden="true"></div>
+          <div class="id-badge-3d" id="idBadge3d" title="Move cursor to tilt 3D badge">
+            <div class="id-slot" aria-hidden="true"></div>
+            <div class="id-photo-box">
+              <img src="assets/jenny-id.jpg" alt="Jenny Wong ID Portrait" />
+            </div>
+            <div class="id-meta-row">
+              <div>
+                <div class="id-badge-name">Jenny Wong</div>
+                <div class="id-badge-role">AI Product &middot; Growth &middot; B2B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-name-right">Wong</div>
+      </div>
+
+      <div class="cv-bio-box">
+        <p class="cv-bio-text">
+          Hi, I&rsquo;m <strong>Jenny Wong</strong> &mdash; a Hong Kong AI product builder and Cantonese songwriter turning code and culture into things people actually love. I&rsquo;ve shipped <strong>4 live web &amp; iOS apps</strong> (including <strong>Cantolyrics AI</strong> with <strong>2,500+ users</strong>), released <strong>104+ songs</strong> for <strong><span data-live-followers-short>42K+</span> followers (7M+ views)</strong>, won <strong>Runner-Up at Global AI Tinkerers</strong>, and was invited onto <strong>RTHK</strong> as a speaker on Cantolyrics AI.
+        </p>
+        <div class="contact-pills" style="justify-content:center;">
+          <a href="#cv-contact" onclick="document.getElementById('cvContact').scrollIntoView({behavior:'smooth'}); return false;" class="launch-btn" style="padding:9px 18px;">Contact Me &darr;</a>
+        </div>
+      </div>
+
+      <hr class="about-divider" />
+
+      <!-- 2. WORK EXPERIENCE TIMELINE -->
+      <div class="about-sec-head">
         <div>
-          <p style="font-size:0.98rem; line-height:1.72; color:var(--ink); margin:0 0 22px;">
-            Hi, I&rsquo;m <strong>Jenny Wong</strong> &mdash; a Hong Kong AI product builder and Cantonese songwriter turning code and culture into things people actually love. I&rsquo;ve shipped <strong>4 live web &amp; iOS apps</strong> (including <strong>Cantolyrics AI</strong> with <strong>2,500+ users</strong> at $0 ad spend), released <strong>101+ songs</strong> for <strong><span data-live-followers-short>42K+</span> followers (7M+ views)</strong>, and been featured on <strong>RTHK</strong> as a <strong>Global AI Tinkerers Runner-Up</strong>.
-          </p>
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="assets/Jenny_Wong_CV.pdf" target="_blank" class="launch-btn" style="padding:9px 18px; background:var(--espresso); color:#FAF7F2; border-color:var(--espresso);">Download Resume (PDF) &nearr;</a>
-            <a href="mailto:wongsumyujenny@gmail.com" class="launch-btn" style="padding:9px 18px;">wongsumyujenny@gmail.com</a>
-            <a href="https://www.linkedin.com/in/jenny-wong" target="_blank" rel="noopener" class="launch-btn" style="padding:9px 18px;">LinkedIn &nearr;</a>
-            <a href="https://www.instagram.com/song4song._/" target="_blank" rel="noopener" class="launch-btn" style="padding:9px 18px;">@song4song._</a>
-            <a href="https://www.instagram.com/xwxsxyx/" target="_blank" rel="noopener" class="launch-btn" style="padding:9px 18px;">@xwxsxyx</a>
+          <div class="about-eyebrow">The Journey</div>
+          <h2 class="about-sec-title">Work Experience <em>Timeline</em></h2>
+        </div>
+      </div>
+
+      <div class="tl-timeline">
+        <div class="tl-row">
+          <div class="tl-card">
+            <div class="tl-company">GOIP Secunet (Goip Aula Limited)</div>
+            <div class="tl-role">Sales Executive &middot; Enterprise ICT &amp; AI Solutions</div>
+            <p class="tl-desc">Full-cycle B2B discovery &amp; pitching across HK &amp; Greater Bay Area; built custom AI prototypes &amp; PoC demos with Pre-Sales/CTO teams plus an LLM-powered sales intelligence workflow.</p>
+          </div>
+          <div class="tl-node">01</div>
+          <div class="tl-date align-left">Oct 2026 &mdash; Present</div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-date align-right">2025 &mdash; Present</div>
+          <div class="tl-node">02</div>
+          <div class="tl-card">
+            <div class="tl-company">Cantolyrics AI</div>
+            <div class="tl-role">Founder &amp; Commercial Lead</div>
+            <p class="tl-desc">Secured institutional B2B licensing &amp; SLAs; scaled full-stack Cantonese GenAI platform to 2,500+ users; Global AI Tinkerers Runner-Up, invited onto RTHK for Cantolyrics AI, and 500+ dev community.</p>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-card">
+            <div class="tl-company">AI Dream Lab &amp; ByteDance</div>
+            <div class="tl-role">Community Founder &amp; Trae Fellow</div>
+            <p class="tl-desc">Partnered with ByteDance to drive Trae adoption across HK engineering networks; founded AI Dream Lab (150+ engineers, founders &amp; PMs) hosting hands-on GenAI hack nights.</p>
+          </div>
+          <div class="tl-node">03</div>
+          <div class="tl-date align-left">2026 &mdash; Present</div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-date align-right">Mar 2025 &mdash; Aug 2026</div>
+          <div class="tl-node">04</div>
+          <div class="tl-card">
+            <div class="tl-company">Heng An Standard Life (Asia)</div>
+            <div class="tl-role">Digital Marketing Assistant &middot; Digital Transformation &amp; UX</div>
+            <p class="tl-desc">Delivered corporate AI enablement workshops across business units and spearheaded UI/UX modernization for enterprise customer portals with external software vendors.</p>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="bottom-strip">
-      &copy; 2026 Wong Sum Yu, Jenny &middot; Crafted in Hong Kong
+      <div class="cv-edu-strip">
+        <div class="cv-edu-card">
+          <div class="cv-edu-k">Education</div>
+          <div class="cv-edu-v">Hong Kong Baptist University</div>
+          <div class="cv-edu-s">BA Creative &amp; Professional Writing (2020&ndash;2024) &middot; Cantonese, English, Mandarin</div>
+        </div>
+        <div class="cv-edu-card">
+          <div class="cv-edu-k">Creator Ecosystem</div>
+          <div class="cv-edu-v">@song4song._ &amp; YouTube</div>
+          <div class="cv-edu-s">2020&ndash;Present &middot; 34K+ IG followers, 1.8M+ organic impressions, 104+ songs</div>
+        </div>
+        <div class="cv-edu-card">
+          <div class="cv-edu-k">Youth Leadership</div>
+          <div class="cv-edu-v">Hibefriend (Founder)</div>
+          <div class="cv-edu-s">2024&ndash;Present &middot; 20+ community events &amp; strategic brand partnerships</div>
+        </div>
+      </div>
+
+      <hr class="about-divider" />
+
+      <!-- 3. SKILLS / CAPABILITIES INTERACTIVE SPLIT -->
+      <div class="about-sec-head">
+        <div>
+          <div class="about-eyebrow">Core Competencies</div>
+          <h2 class="about-sec-title">Skills &amp; Craft <em>Selected Capabilities</em></h2>
+        </div>
+      </div>
+
+      <div class="skills-split">
+        <div id="skillsList">
+          <div class="skill-row active" data-skill="0" onmouseenter="selectSkill(0)" onclick="selectSkill(0)">
+            <span class="skill-num">01</span>
+            <div>
+              <div class="skill-name">Product Marketing &amp; Growth</div>
+              <p class="skill-brief">Product-led growth, B2B content strategy, user acquisition funnels, 500+ dev community &amp; multi-channel video campaigns.</p>
+            </div>
+            <span class="skill-arrow">&nearr;</span>
+          </div>
+          <div class="skill-row" data-skill="1" onmouseenter="selectSkill(1)" onclick="selectSkill(1)">
+            <span class="skill-num">02</span>
+            <div>
+              <div class="skill-name">Commercial Strategy &amp; B2B Pre-Sales</div>
+              <p class="skill-brief">Enterprise ICT &amp; AI solution sales, technical discovery, PoC walkthroughs, ROI narratives &amp; institutional licensing.</p>
+            </div>
+            <span class="skill-arrow">&nearr;</span>
+          </div>
+          <div class="skill-row" data-skill="2" onmouseenter="selectSkill(2)" onclick="selectSkill(2)">
+            <span class="skill-num">03</span>
+            <div>
+              <div class="skill-name">Applied GenAI &amp; Full-Stack Prototyping</div>
+              <p class="skill-brief">GenAI enablement, UI/UX redesign, prompt engineering &amp; RAG, Google Gemini, FastAPI, React, Supabase &amp; Stripe.</p>
+            </div>
+            <span class="skill-arrow">&nearr;</span>
+          </div>
+          <div class="skill-row" data-skill="3" onmouseenter="selectSkill(3)" onclick="selectSkill(3)">
+            <span class="skill-num">04</span>
+            <div>
+              <div class="skill-name">Video Content Creation &amp; Operations</div>
+              <p class="skill-brief">Topic &amp; storyboard to shooting and editing, turning Cantonese culture into 42K+ followers &amp; 7M+ cross-platform views.</p>
+            </div>
+            <span class="skill-arrow">&nearr;</span>
+          </div>
+        </div>
+
+        <div class="dossier-card" id="skillDossier">
+          <div>
+            <div class="dossier-top">
+              <span id="dossierIndex">CAPABILITY · 01</span>
+              <span>JENNY WONG // DOSSIER</span>
+            </div>
+            <h3 class="dossier-title" id="dossierTitle">Product Marketing &amp; Growth</h3>
+            <p class="dossier-body" id="dossierBody">Scaled Cantolyrics AI to 2,500+ users via organic content distribution and built a 500+ member developer &amp; creator community.</p>
+          </div>
+          <div class="dossier-foot">
+            <span class="about-eyebrow" id="dossierProof">2,500+ Users · 150+ AI Dream Lab</span>
+            <button class="launch-btn" id="dossierCta" style="display:none;" onclick="showPage('apps')">View Work &nearr;</button>
+          </div>
+        </div>
+      </div>
+
+      <hr class="about-divider" />
+
+      <!-- 4. CONTACT SECTION -->
+      <div id="cvContact">
+        <div class="about-sec-head">
+          <div>
+            <div class="about-eyebrow">Get In Touch</div>
+            <h2 class="about-sec-title">Contact <em>&amp; Links</em></h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <a href="mailto:wongsumyujenny@gmail.com" class="contact-box">
+            <div>
+              <div class="contact-k">Email</div>
+              <div class="contact-v">wongsumyujenny@gmail.com</div>
+            </div>
+            <span>&nearr;</span>
+          </a>
+          <a href="tel:+85257028160" class="contact-box">
+            <div>
+              <div class="contact-k">Phone (Hong Kong)</div>
+              <div class="contact-v">+852 5702 8160</div>
+            </div>
+            <span>&nearr;</span>
+          </a>
+        </div>
+
+        <div class="contact-pills">
+          <a href="https://www.linkedin.com/in/jenny-wong" target="_blank" rel="noopener" class="launch-btn" style="padding:9px 18px; display:inline-flex; align-items:center; gap:7px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn &nearr;</span>
+          </a>
+          <a href="https://www.instagram.com/song4song._/" target="_blank" rel="noopener" class="launch-btn" style="padding:9px 18px; display:inline-flex; align-items:center; gap:7px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span>@song4song._</span>
+          </a>
+          <a href="https://www.instagram.com/xwxsxyx/" target="_blank" rel="noopener" class="launch-btn" style="padding:9px 18px; display:inline-flex; align-items:center; gap:7px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span>@xwxsxyx</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
   <script>
     /* ============================================================
-       94 CLEAN TRACKS FROM JENNY'S YOUTUBE PLAYLIST (HR-SAFE CURATION)
-       Best 16 featured first, followed by all 78 remaining clean songs!
+       104 TRACKS FROM JENNY'S YOUTUBE PLAYLIST
+       Best 16 featured first, followed by all 88 remaining songs!
     ============================================================ */
     const TRACKS = [
       { id: "whIkfmfbbT4", title: "《戀愛鈴》AI MV", sub: "Jenny Wong · AI Music Video", dur: "3:01" },
@@ -1698,7 +2356,17 @@
       { id: "GL8zY_-GQBk", title: "《酒局》Original: Private Party", sub: "Cantonese Rewrite · @song4song._", dur: "3:02" },
       { id: "asyHEAutKos", title: "《Your Face Your Fate》Ver. 2", sub: "Jenny Wong · @song4song._", dur: "3:05" },
       { id: "YsDZwRbnAGw", title: "戀愛六個階段", sub: "Jenny Wong · @song4song._", dur: "3:01" },
-      { id: "rz7I3e-p7R4", title: "《友誼頌》Studio Ver.", sub: "Jenny Wong · @song4song._", dur: "3:02" }
+      { id: "rz7I3e-p7R4", title: "《友誼頌》Studio Ver.", sub: "Jenny Wong · @song4song._", dur: "3:02" },
+      { id: "S7EVrE-mc9o", title: "《在平行時空愛你》", sub: "Jenny Wong · @song4song._", dur: "3:13" },
+      { id: "E7qI4B8k60M", title: "《IG沉船記》渣女版", sub: "Jenny Wong · by cantolyrics.ai", dur: "2:07" },
+      { id: "VBDJcqDELQ8", title: "《快啲覆機！》原創歌", sub: "Jenny Wong · Original Cantonese", dur: "1:03" },
+      { id: "LcNxyvVmauo", title: "《香港女仔唔係雞》Barbie Girl Remix", sub: "Aqua Remix · @song4song._", dur: "2:15" },
+      { id: "E8x0Jk-lKV4", title: "《Rock哥 vs 劉馬車》", sub: "Jenny Wong · @song4song._", dur: "1:28" },
+      { id: "lMS0ysu32aA", title: "《今晚扑嘢夜唔夜》", sub: "Jenny Wong · @song4song._", dur: "2:36" },
+      { id: "6iZ7F4rftAE", title: "Seven-day-goal result + song (lung talk)", sub: "Jenny Wong · @song4song._", dur: "3:26" },
+      { id: "ytzbi_nLiyc", title: "《香港女仔唔係雞》Barbie Girl Remix (Ver. 2)", sub: "Aqua Remix · @song4song._", dur: "2:13" },
+      { id: "s3XKpF5vCG4", title: "《渣女四式》", sub: "Jenny Wong · @song4song._", dur: "0:25" },
+      { id: "B0MJJKLEoY4", title: "一次過鋪幾首（YouTube / IG 精選合輯）", sub: "Jenny Wong · Medley", dur: "6:07" }
     ];
 
     const N = TRACKS.length;
@@ -2005,7 +2673,7 @@
           url: "https://open.spotify.com/artist/4NB6MnJ9Lafmk9COCPxDLC?si=zFUgVaU7SmifnqFhwRYGpw&utm_source=copy-link"
         },
         rows: [
-          { label: "Channels", val: "@song4song._ · Spotify · YouTube (101+ Songs) · @cantolyricsai" },
+          { label: "Channels", val: "@song4song._ · Spotify · YouTube (104+ Songs) · @cantolyricsai" },
           { label: "Focus", val: "Cantonese Songwriting · Rap · Lyric Rewrites · AI × Music" },
           { label: "Press & Collabs", val: "SSwagger Future Leaders 2026 🏆 · RTHK · ByteDance Trae Fellow · Global AI Tinkerers #2" }
         ],
@@ -2454,6 +3122,82 @@
       }
     })();
 
+    /* About Visualized CV: 3D Hanging ID Badge (工牌) & Interactive Skills Dossier */
+    (function initCvInteractions() {
+      const badge = document.getElementById('idBadge3d');
+      if (badge) {
+        badge.addEventListener('mousemove', e => {
+          const r = badge.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rx = (0.5 - py) * 20;
+          const ry = (px - 0.5) * 24;
+          badge.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.02)`;
+          badge.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+          badge.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+        });
+        badge.addEventListener('mouseleave', () => {
+          badge.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+          badge.style.setProperty('--mx', '50%');
+          badge.style.setProperty('--my', '30%');
+        });
+      }
+    })();
+
+    const CV_SKILLS = [
+      {
+        idx: 'CAPABILITY · 01',
+        title: 'Product Marketing & Growth',
+        body: 'Scaled Cantolyrics AI to 2,500+ users via organic content distribution and built a 500+ member developer & creator community.',
+        tags: ['PLG', 'B2B Content', '500+ Dev Community'],
+        proof: '2,500+ Users · 150+ AI Dream Lab',
+        page: null
+      },
+      {
+        idx: 'CAPABILITY · 02',
+        title: 'Commercial Strategy & B2B Pre-Sales',
+        body: 'Full-cycle enterprise ICT & AI solution sales across HK & GBA, institutional B2B licensing, SLAs, and custom PoC walkthroughs.',
+        tags: ['Enterprise B2B', 'PoC Demos', 'ROI Narratives'],
+        proof: 'GOIP Secunet · Cantolyrics Licensing',
+        page: null
+      },
+      {
+        idx: 'CAPABILITY · 03',
+        title: 'Applied GenAI & Full-Stack Prototyping',
+        body: 'Shipped 4 live web & iOS apps using Google Gemini, FastAPI, React, Supabase, and Stripe Webhooks alongside corporate AI training.',
+        tags: ['Google Gemini', 'FastAPI · React', 'RAG · UI/UX'],
+        proof: '4 Shipped Apps · Global AI Tinkerers Runner-Up',
+        page: 'apps'
+      },
+      {
+        idx: 'CAPABILITY · 04',
+        title: 'Video Content Creation & Operations',
+        body: 'End-to-end storytelling, songwriting, and Reels production reaching 42K+ followers, 7M+ views, and an RTHK Cantolyrics AI feature.',
+        tags: ['@song4song._', '104+ Songs', 'RTHK Speaker'],
+        proof: '42K+ Followers · 7M+ Reels Views',
+        page: 'social'
+      }
+    ];
+
+    function selectSkill(i) {
+      const s = CV_SKILLS[i];
+      if (!s) return;
+      document.querySelectorAll('#skillsList .skill-row').forEach((el, idx) => {
+        el.classList.toggle('active', idx === i);
+      });
+      document.getElementById('dossierIndex').textContent = s.idx;
+      document.getElementById('dossierTitle').textContent = s.title;
+      document.getElementById('dossierBody').textContent = s.body;
+      document.getElementById('dossierProof').textContent = s.proof;
+      const cta = document.getElementById('dossierCta');
+      if (s.page) {
+        cta.style.display = 'inline-flex';
+        cta.onclick = () => showPage(s.page);
+      } else {
+        cta.style.display = 'none';
+      }
+    }
+
     /* Page Switching — Three.js 3D background ONLY active on About page */
     function showPage(name, skipHash) {
       closeModal();
@@ -2470,9 +3214,9 @@
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    document.body.classList.add('lock-scroll');
+    document.body.classList.add('show-three');
 
-    /* Support direct deep links (#mediakit, #social, #social-xwxsxyx, #podcast, #apps, #about) */
+    /* Support direct deep links (#mediakit, #social, #social-xwxsxyx, #podcast, #music, #apps, #about) */
     (function applyInitialHash() {
       const h = (location.hash || '').replace('#', '').toLowerCase();
       if (h === 'social-xwxsxyx' || h === 'xwxsxyx') {
@@ -2484,7 +3228,7 @@
       } else if (h === 'social' || h === 'social-song4song' || h === 'mediakit' || h === 'media-kit') {
         switchSocial('song4song');
         showPage('social', true);
-      } else if (h === 'apps' || h === 'about') {
+      } else if (h === 'music' || h === 'apps' || h === 'about') {
         showPage(h, true);
       }
     })();
@@ -2530,8 +3274,8 @@
       });
       const waveMesh = new THREE.Mesh(planeGeo, planeMat);
       waveMesh.rotation.x = -Math.PI * 0.38;
-      waveMesh.position.set(0, -3.1, -2.5);
-      planeMat.opacity = 0.2;
+      waveMesh.position.set(0, -3.4, -3.2);
+      planeMat.opacity = 0.14;
       scene.add(waveMesh);
       const baseZ = new Float32Array(planeGeo.attributes.position.count);
       for (let i = 0; i < baseZ.length; i++) baseZ[i] = planeGeo.attributes.position.getZ(i);
@@ -2562,26 +3306,13 @@
       label.rotation.x = Math.PI / 2;
       vinylGroup.add(label);
 
-      vinylGroup.position.set(-6.5, 1.9, -2.2);
+      vinylGroup.position.set(-7.6, 2.5, -3.2);
       scene.add(vinylGroup);
 
-      /* 3. Sculptural 3D Glassy-Bronze Sound Knot (right-side depth accent) */
-      const knotGeo = new THREE.TorusKnotGeometry(0.95, 0.2, 120, 20, 2, 3);
-      const knotMat = new THREE.MeshStandardMaterial({
-        color: 0x8f7760,
-        roughness: 0.22,
-        metalness: 0.72,
-        transparent: true,
-        opacity: 0.85
-      });
-      const knot = new THREE.Mesh(knotGeo, knotMat);
-      knot.position.set(6.5, -0.5, -2.2);
-      scene.add(knot);
-
-      /* 4. Floating 3D Metallic Beads Orbiting Gently */
+      /* 3. Floating 3D Metallic Beads Orbiting Gently in Margins */
       const orbs = [];
       const orbGeo = new THREE.SphereGeometry(0.16, 24, 24);
-      const orbCoords = [[-3.4, -1.9, -0.6], [3.6, 2.3, -1.2], [-1.8, 2.7, -2.4], [2.4, -2.2, -0.9], [0.2, 2.9, -3.0]];
+      const orbCoords = [[-6.2, -2.1, -1.6], [6.4, 2.4, -2.0], [-5.4, 2.9, -3.0], [6.1, -2.2, -1.8]];
       orbCoords.forEach(([ox, oy, oz], idx) => {
         const oMat = new THREE.MeshStandardMaterial({
           color: idx % 2 === 0 ? 0x3a2f27 : 0xc49e76,
@@ -2623,16 +3354,11 @@
         pos.needsUpdate = true;
         planeGeo.computeVertexNormals();
 
-        /* Spin 3D Vinyl & Sculptural Knot with Scroll + Mouse */
+        /* Spin 3D Vinyl with Scroll + Mouse */
         vinylGroup.rotation.z = -time * 0.9 - scrollCurrent * 1.2;
         vinylGroup.rotation.y = 0.42 + mouseNX * 0.35;
         vinylGroup.rotation.x = 0.25 - mouseNY * 0.25;
-        vinylGroup.position.y = 1.85 + Math.sin(time * 1.2) * 0.22;
-
-        knot.rotation.x = time * 0.45 + mouseNY * 0.4;
-        knot.rotation.y = time * 0.65 + scrollCurrent * 0.9 + mouseNX * 0.4;
-        knot.position.y = -0.4 + Math.cos(time * 1.1) * 0.25;
-        knot.scale.setScalar(1 + scrollEnergy * 0.12);
+        vinylGroup.position.y = 2.4 + Math.sin(time * 1.2) * 0.2;
 
         orbs.forEach(o => {
           o.mesh.position.y = o.oy + Math.sin(time * 1.4 + o.phase) * 0.28;
